@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { App } from '../src/App';
 import { PricingSection } from '../src/components/PricingSection';
 import { IconTile } from '../src/components/ui/IconTile';
+import { MobileColophon } from '../src/components/ui/Colophon';
 import { proIcons } from '../src/data/proCatalog';
 import { signatures, type Theme } from '../src/data/signature';
 
@@ -43,6 +44,23 @@ it('keeps the compact sampler and its click hint without a large showcase', () =
   expect(hint).toContain('class="play-arrow-wide"');
   expect(hint).toContain('class="play-arrow-mobile"');
   expect(html).not.toContain('data-complete');
+});
+
+it('includes a real, initially unsaved button to try an icon in context', () => {
+  vi.stubGlobal('location', { pathname: '/', hash: '' });
+  vi.stubGlobal('matchMedia', () => ({ matches: false }));
+  const html = renderToStaticMarkup(<App />);
+  expect(html).toContain('aria-label="Try an icon in a button"');
+  expect(html).toContain('class="context-demo-button" aria-pressed="false"');
+  expect(html).toContain('Save for later');
+});
+
+it('keeps the mobile footer credit and project links together', () => {
+  const html = renderToStaticMarkup(<MobileColophon />);
+  expect(html.indexOf('Made by')).toBeLessThan(html.indexOf('GitHub'));
+  for (const href of ['/llms.txt', '/privacy/', '/terms/', '/license/']) {
+    expect(html).toContain(`href="${href}"`);
+  }
 });
 
 it.each([

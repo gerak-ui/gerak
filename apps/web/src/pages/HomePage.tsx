@@ -1,8 +1,8 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
 import { Tabs } from '@base-ui/react/tabs';
 import { getIcon, type IconName, type IconStyle } from 'gerak';
-import { GerakProvider } from 'gerak/react';
+import { GerakIcon, GerakProvider, type GerakHandle } from 'gerak/react';
 import { IconDrawer } from '@/components/IconDrawer';
 import { PricingSection } from '@/components/PricingSection';
 import { CodeBlock, CodeMark, Highlighter, IconTile, TabList } from '@/components/ui';
@@ -27,6 +27,38 @@ const sampler = [
   'check',
   'toggle',
 ] as const satisfies readonly IconName[];
+
+function ContextDemo() {
+  const [saved, setSaved] = useState(false);
+  const icon = useRef<GerakHandle>(null);
+  return (
+    <section className="context-demo" aria-label="Try an icon in a button">
+      <div>
+        <span className="context-demo-label">A little interaction</span>
+        <p>Motion feels better in context.</p>
+      </div>
+      <button
+        type="button"
+        className="context-demo-button"
+        aria-pressed={saved}
+        onClick={() => {
+          const next = !saved;
+          setSaved(next);
+          icon.current?.play({ state: next ? 'saved' : 'unsaved', gesture: true });
+        }}
+      >
+        <GerakIcon
+          ref={icon}
+          name="bookmark"
+          size={20}
+          state={saved ? 'saved' : 'unsaved'}
+          trigger="manual"
+        />
+        {saved ? 'Saved' : 'Save for later'}
+      </button>
+    </section>
+  );
+}
 type Manager = keyof typeof commands;
 
 function Install() {
@@ -204,6 +236,7 @@ export function HomePage({ settings }: { settings: ColorSettings }) {
         </p>
         <Install />
       </section>
+      <ContextDemo />
       <PricingSection />
     </main>
   );

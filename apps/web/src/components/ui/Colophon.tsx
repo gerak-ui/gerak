@@ -40,7 +40,24 @@ function Byline() {
 
 /** The trailing colophon both pages show below their content on mobile. */
 export function MobileColophon() {
-  return <Colophon sidebar className="colophon-mobile" />;
+  return (
+    <footer className="colophon colophon-mobile">
+      <Byline />
+      <nav aria-label="Project resources">
+        <div className="colophon-mobile-row">
+          <a href="https://github.com/gerak-ui/gerak">GitHub</a>
+          <a href="/llms.txt">llms.txt</a>
+        </div>
+        <div className="colophon-mobile-row">
+          {legalLinks.map(({ path, title }) => (
+            <a href={path} key={path}>
+              {title}
+            </a>
+          ))}
+        </div>
+      </nav>
+    </footer>
+  );
 }
 
 export function Colophon({

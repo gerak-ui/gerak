@@ -1855,8 +1855,55 @@ pre {
   background: linear-gradient(transparent, var(--progressive-blur-surface));
 }
 .library-content .icon-grid {
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
   gap: 12px;
+}
+.library-content .tile-trigger {
+  aspect-ratio: 1.08;
+}
+.context-demo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 36px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--soft);
+}
+.context-demo-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.context-demo p {
+  margin-top: 3px;
+  font-size: 14px;
+}
+.context-demo-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  --gerak-primary: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .context-demo-button {
+    transition: transform 160ms var(--ease-detent);
+  }
+  .context-demo-button:active {
+    transform: scale(0.97);
+  }
 }
 .library-empty {
   display: flex;
@@ -2675,22 +2722,23 @@ html {
   }
   .colophon-mobile {
     display: block;
-    padding-top: 16px;
+    padding: 20px 0 calc(32px + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--line);
   }
   .colophon-mobile nav {
+    display: grid;
+    gap: 0;
+    margin-top: 8px;
+  }
+  .colophon-mobile-row {
     display: flex;
     flex-wrap: wrap;
+    gap: 0 16px;
+  }
+  .colophon-mobile-row a {
+    display: inline-flex;
     align-items: center;
-    gap: 2px 14px;
-  }
-  .colophon-mobile nav a {
     min-height: 36px;
-    padding-inline: 0;
-  }
-  .colophon-mobile .colophon-policies {
-    flex-basis: 100%;
-    gap: 4px 14px;
   }
   .library-filters {
     grid-template-columns: minmax(0, 1fr);
