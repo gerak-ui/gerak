@@ -39,6 +39,7 @@ export { default as SkipNext, default as SkipNextIcon } from './SkipNext.svelte'
 export { default as Minus, default as MinusIcon } from './Minus.svelte';
 export { default as MoreHorizontal, default as MoreHorizontalIcon } from './MoreHorizontal.svelte';
 export { default as ClockTick, default as ClockTickIcon } from './ClockTick.svelte';
+export { default as Video, default as VideoIcon } from './Video.svelte';
 export { default as Zap, default as ZapIcon } from './Zap.svelte';
 export { default as Phone, default as PhoneIcon } from './Phone.svelte';
 export { default as Megaphone, default as MegaphoneIcon } from './Megaphone.svelte';

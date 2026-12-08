@@ -420,6 +420,16 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Vanilla: `<gerak-icon name="clock-tick"></gerak-icon>`
 - shadcn: https://gerak.dev/r/clock-tick.json
 
+### Video (`video`)
+
+- Description: The lens blooms into an open eye and the camera settles on its beat.
+- States: idle, recording
+- Keywords: camera, record, film, movie, clip, call
+- Manifest: default import from `gerak/icons/video`
+- Components: `Video` and `VideoIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="video"></gerak-icon>`
+- shadcn: https://gerak.dev/r/video.json
+
 ### Zap (`zap`)
 
 - Description: The bolt recoils off its mark, strikes through, and throws off sparks.

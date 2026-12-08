@@ -79,6 +79,7 @@ describe('original icon manifests', () => {
       'minus',
       'more-horizontal',
       'clock-tick',
+      'video',
       'zap',
       'phone',
       'megaphone',

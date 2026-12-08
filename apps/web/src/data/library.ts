@@ -47,6 +47,7 @@ export const iconCategories = {
   'minus': 'Interface',
   'more-horizontal': 'Interface',
   'clock-tick': 'Interface',
+  video: 'Media',
   zap: 'Interface',
 } as const satisfies Record<IconName, string>;
 

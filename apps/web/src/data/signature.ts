@@ -59,5 +59,6 @@ export const signatures = {
   'minus': gerakBlueColors,
   'more-horizontal': gerakBlueColors,
   'clock-tick': gerakBlueColors,
+  video: gerakBlueColors,
   zap: gerakBlueColors,
 } as const satisfies Record<IconName, Record<Theme, Colors>>;
