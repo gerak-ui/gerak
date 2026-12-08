@@ -61,7 +61,7 @@ it('shows a contextual preview with accessible like and save actions', () => {
   expect(html.match(/aria-pressed="false"/g)).toHaveLength(2);
   expect(html).toContain('>Like</span>');
   expect(html).toContain('>Save</span>');
-  expect(html).toContain('aria-label="12 likes"');
+  expect(html).toContain('Made for real interfaces.');
 });
 
 it.each([
@@ -119,7 +119,7 @@ it('keeps only pricing below the homepage install strip', () => {
   expect(html).not.toContain('Styles &amp; colors');
   expect(html).not.toContain('In a real interface');
   expect(html).toContain('>Core</h3>');
-  expect(html).not.toContain('MIT license');
+  expect(html).toContain('MIT licensed · no runtime dependencies');
   expect(html).toContain('>$0</p>');
   expect(html).toContain('>@gerak/pro</h3>');
   expect(html).toContain('>$19 <span>one time');
@@ -134,5 +134,5 @@ it('keeps only pricing below the homepage install strip', () => {
   expect(html).not.toContain('Locked Pro icon previews');
   expect(html).toContain('id="pricing"');
   expect(html).toContain('Price preview');
-  expect(html).toContain('aria-expanded="false" aria-controls="pricing-status"');
+  expect(html).toContain('disabled="">Coming soon</button>');
 });

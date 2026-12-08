@@ -1,9 +1,7 @@
-import { useState } from 'react';
 import { iconNames } from 'gerak';
 import { proIcons } from '@/data/proCatalog';
 
 export function PricingSection() {
-  const [preview, setPreview] = useState(false);
   return (
     <section className="home-section pro" id="pricing" aria-labelledby="pricing-title">
       <h2 className="specimen-title" id="pricing-title">
@@ -19,6 +17,7 @@ export function PricingSection() {
             <li>{iconNames.length} animated icons in outline, solid, and duotone</li>
             <li>Matched sound for every action</li>
             <li>React, Vue, Svelte, HTML, and shadcn</li>
+            <li>MIT licensed · no runtime dependencies</li>
           </ul>
           <a className="button" href="/library/">
             Browse library
@@ -41,18 +40,9 @@ export function PricingSection() {
             <li>Matched motion and sound</li>
             <li>Lifetime updates</li>
           </ul>
-          <button
-            className="button strong"
-            type="button"
-            aria-expanded={preview}
-            aria-controls="pricing-status"
-            onClick={() => setPreview((open) => !open)}
-          >
-            Get Pro
+          <button className="button" type="button" disabled>
+            Coming soon
           </button>
-          <p id="pricing-status" role="status">
-            {preview ? 'Checkout opens at launch. No payment was taken.' : ''}
-          </p>
         </article>
       </div>
     </section>

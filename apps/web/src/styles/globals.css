@@ -549,11 +549,6 @@ a:is(:hover, :focus-visible) .highlighter-underline > svg {
 .product-preview-actions button[aria-pressed='true'] {
   color: var(--accent);
 }
-.product-preview-count {
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
-}
 @media (hover: hover) and (pointer: fine) {
   .product-preview-actions button:hover {
     background: var(--soft);
@@ -1252,14 +1247,6 @@ pre {
 }
 .pricing-plan li::marker {
   color: var(--accent);
-}
-#pricing-status {
-  max-width: 26ch;
-  color: var(--muted);
-  font-size: 12px;
-}
-#pricing-status:empty {
-  position: absolute;
 }
 @media (max-width: 540px) {
   .pricing-plans {

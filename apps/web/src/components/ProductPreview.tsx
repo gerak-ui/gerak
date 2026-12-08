@@ -27,7 +27,7 @@ export function ProductPreview() {
   return (
     <section className="product-preview" aria-labelledby="product-preview-title">
       <div className="product-preview-intro">
-        <h2 id="product-preview-title">See them in action.</h2>
+        <h2 id="product-preview-title">Made for real interfaces.</h2>
       </div>
       <div className="product-preview-stage">
         <div ref={card} className="product-preview-card" aria-label="Interactive example">
@@ -74,9 +74,6 @@ export function ProductPreview() {
                 />
                 <span key={liked ? 'liked' : 'like'} className="product-preview-action-label">
                   {liked ? 'Liked' : 'Like'}
-                </span>
-                <span className="product-preview-count" aria-label={`${liked ? 13 : 12} likes`}>
-                  {liked ? 13 : 12}
                 </span>
               </button>
               <button
