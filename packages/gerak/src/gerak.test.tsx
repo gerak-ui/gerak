@@ -78,6 +78,8 @@ describe('original icon manifests', () => {
       'skip-next',
       'minus',
       'more-horizontal',
+      'clock-tick',
+      'zap',
       'phone',
       'megaphone',
     ]);

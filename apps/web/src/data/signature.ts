@@ -58,4 +58,6 @@ export const signatures = {
   megaphone: gerakBlueColors,
   'minus': gerakBlueColors,
   'more-horizontal': gerakBlueColors,
+  'clock-tick': gerakBlueColors,
+  zap: gerakBlueColors,
 } as const satisfies Record<IconName, Record<Theme, Colors>>;

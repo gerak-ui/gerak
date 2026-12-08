@@ -46,6 +46,8 @@ export const iconCategories = {
   megaphone: 'Communication',
   'minus': 'Interface',
   'more-horizontal': 'Interface',
+  'clock-tick': 'Interface',
+  zap: 'Interface',
 } as const satisfies Record<IconName, string>;
 
 export const categories = ['All', ...new Set(Object.values(iconCategories))] as const;
@@ -73,6 +75,7 @@ export function nextPose(name: IconName, state?: string) {
   if (name === 'heart') return state === 'liked' ? 'unliked' : 'liked';
   if (name === 'play-pause') return state === 'playing' ? 'paused' : 'playing';
   if (name === 'record') return state === 'recording' ? 'idle' : 'recording';
+  if (name === 'clock-tick') return state === 'ticking' ? 'idle' : 'ticking';
   return getIcon(name).preview;
 }
 

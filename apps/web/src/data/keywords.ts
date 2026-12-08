@@ -39,4 +39,6 @@ export const keywords = {
   megaphone: ['announce', 'broadcast', 'loudspeaker', 'promotion', 'voice'],
   'minus': ['remove', 'subtract', 'decrease', 'delete', 'zoom out'],
   'more-horizontal': ['ellipsis', 'options', 'menu', 'dots', 'overflow'],
+  'clock-tick': ['time', 'schedule', 'timer', 'watch', 'hour'],
+  zap: ['bolt', 'lightning', 'flash', 'power', 'energy', 'fast'],
 };

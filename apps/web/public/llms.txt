@@ -410,6 +410,26 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Vanilla: `<gerak-icon name="more-horizontal"></gerak-icon>`
 - shadcn: https://gerak.dev/r/more-horizontal.json
 
+### Clock tick (`clock-tick`)
+
+- Description: The dial breathes in, then the hand ticks forward and settles.
+- States: idle, ticking
+- Keywords: time, schedule, timer, watch, hour
+- Manifest: default import from `gerak/icons/clock-tick`
+- Components: `Clock tick` and `Clock tickIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="clock-tick"></gerak-icon>`
+- shadcn: https://gerak.dev/r/clock-tick.json
+
+### Zap (`zap`)
+
+- Description: The bolt recoils off its mark, strikes through, and throws off sparks.
+- States: idle, charged
+- Keywords: bolt, lightning, flash, power, energy, fast
+- Manifest: default import from `gerak/icons/zap`
+- Components: `Zap` and `ZapIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="zap"></gerak-icon>`
+- shadcn: https://gerak.dev/r/zap.json
+
 ### Phone (`phone`)
 
 - Description: The handset rocks into a single warm ring pulse, then settles quietly.

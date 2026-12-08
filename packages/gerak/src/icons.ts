@@ -35,6 +35,8 @@ import { record } from './icons/record';
 import { skipNext } from './icons/skip-next';
 import { minus } from './icons/minus';
 import { moreHorizontal } from './icons/more-horizontal';
+import { clockTick } from './icons/clock-tick';
+import { zap } from './icons/zap';
 import { phone } from './icons/phone';
 import { megaphone } from './icons/megaphone';
 import type { Icon } from './icon';
@@ -86,6 +88,8 @@ export const icons = {
   'skip-next': skipNext,
   minus,
   'more-horizontal': moreHorizontal,
+  'clock-tick': clockTick,
+  zap,
   phone,
   megaphone,
 };

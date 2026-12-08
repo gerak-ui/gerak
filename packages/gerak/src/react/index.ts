@@ -42,6 +42,8 @@ import record from '../icons/record';
 import skipNext from '../icons/skip-next';
 import minus from '../icons/minus';
 import moreHorizontal from '../icons/more-horizontal';
+import clockTick from '../icons/clock-tick';
+import zap from '../icons/zap';
 import phone from '../icons/phone';
 import megaphone from '../icons/megaphone';
 
@@ -84,6 +86,8 @@ export const Record = /* @__PURE__ */ reactIcon(record);
 export const SkipNext = /* @__PURE__ */ reactIcon(skipNext);
 export const Minus = /* @__PURE__ */ reactIcon(minus);
 export const MoreHorizontal = /* @__PURE__ */ reactIcon(moreHorizontal);
+export const ClockTick = /* @__PURE__ */ reactIcon(clockTick);
+export const Zap = /* @__PURE__ */ reactIcon(zap);
 export const Phone = /* @__PURE__ */ reactIcon(phone);
 export const Megaphone = /* @__PURE__ */ reactIcon(megaphone);
 export {
@@ -125,6 +129,8 @@ export {
   SkipNext as SkipNextIcon,
   Minus as MinusIcon,
   MoreHorizontal as MoreHorizontalIcon,
+  ClockTick as ClockTickIcon,
+  Zap as ZapIcon,
   Phone as PhoneIcon,
   Megaphone as MegaphoneIcon,
 };
