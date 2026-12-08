@@ -479,3 +479,13 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Components: `Share` and `ShareIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
 - Vanilla: `<gerak-icon name="share"></gerak-icon>`
 - shadcn: https://gerak.dev/r/share.json
+
+### File (`file`)
+
+- Description: A page lifts and lands; its folded corner follows.
+- States: idle, pat
+- Keywords: document, page, paper, sheet
+- Manifest: default import from `gerak/icons/file`
+- Components: `File` and `FileIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="file"></gerak-icon>`
+- shadcn: https://gerak.dev/r/file.json

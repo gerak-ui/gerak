@@ -44,4 +44,5 @@ export const keywords = {
   zap: ['bolt', 'lightning', 'flash', 'power', 'energy', 'fast'],
   link: ['chain', 'url', 'connection', 'attach'],
   share: ['send', 'export', 'forward', 'post'],
+  file: ['document', 'page', 'paper', 'sheet'],
 };

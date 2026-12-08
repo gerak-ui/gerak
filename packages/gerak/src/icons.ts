@@ -42,6 +42,7 @@ import { phone } from './icons/phone';
 import { megaphone } from './icons/megaphone';
 import { link } from './icons/link';
 import { share } from './icons/share';
+import { file } from './icons/file';
 import type { Icon } from './icon';
 export {
   colorTokens,
@@ -98,6 +99,7 @@ export const icons = {
   megaphone,
   link,
   share,
+  file,
 };
 export type IconName = keyof typeof icons;
 export const iconNames = Object.keys(icons) as IconName[];

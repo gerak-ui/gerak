@@ -66,6 +66,7 @@ import phone from '../icons/phone';
 import megaphone from '../icons/megaphone';
 import link from '../icons/link';
 import share from '../icons/share';
+import file from '../icons/file';
 
 const scope: InjectionKey<Ref<GerakOptions>> = Symbol('gerak');
 const props = {
@@ -200,6 +201,7 @@ export const Phone = /* @__PURE */ vueIcon(phone);
 export const Megaphone = /* @__PURE__ */ vueIcon(megaphone);
 export const Link = /* @__PURE__ */ vueIcon(link);
 export const Share = /* @__PURE__ */ vueIcon(share);
+export const File = /* @__PURE__ */ vueIcon(file);
 export {
   Bell as BellIcon,
   Bookmark as BookmarkIcon,
@@ -245,4 +247,5 @@ export {
   Megaphone as MegaphoneIcon,
   Link as LinkIcon,
   Share as ShareIcon,
+  File as FileIcon,
 };
