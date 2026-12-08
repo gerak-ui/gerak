@@ -38,4 +38,5 @@ export const keywords = {
   phone: ['call', 'handset', 'mobile', 'telephone', 'contact'],
   megaphone: ['announce', 'broadcast', 'loudspeaker', 'promotion', 'voice'],
   'minus': ['remove', 'subtract', 'decrease', 'delete', 'zoom out'],
+  'more-horizontal': ['ellipsis', 'options', 'menu', 'dots', 'overflow'],
 };

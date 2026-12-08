@@ -400,6 +400,16 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Vanilla: `<gerak-icon name="minus"></gerak-icon>`
 - shadcn: https://gerak.dev/r/minus.json
 
+### More horizontal (`more-horizontal`)
+
+- Description: The pips hop in sequence and the last one lands late.
+- States: idle, menu
+- Keywords: ellipsis, options, menu, dots, overflow
+- Manifest: default import from `gerak/icons/more-horizontal`
+- Components: `More horizontal` and `More horizontalIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="more-horizontal"></gerak-icon>`
+- shadcn: https://gerak.dev/r/more-horizontal.json
+
 ### Phone (`phone`)
 
 - Description: The handset rocks into a single warm ring pulse, then settles quietly.

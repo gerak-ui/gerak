@@ -34,6 +34,7 @@ import { playPause } from './icons/play-pause';
 import { record } from './icons/record';
 import { skipNext } from './icons/skip-next';
 import { minus } from './icons/minus';
+import { moreHorizontal } from './icons/more-horizontal';
 import { phone } from './icons/phone';
 import { megaphone } from './icons/megaphone';
 import type { Icon } from './icon';
@@ -84,6 +85,7 @@ export const icons = {
   record,
   'skip-next': skipNext,
   minus,
+  'more-horizontal': moreHorizontal,
   phone,
   megaphone,
 };

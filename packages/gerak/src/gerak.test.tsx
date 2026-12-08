@@ -77,6 +77,7 @@ describe('original icon manifests', () => {
       'record',
       'skip-next',
       'minus',
+      'more-horizontal',
       'phone',
       'megaphone',
     ]);
