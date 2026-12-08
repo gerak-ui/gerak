@@ -43,6 +43,8 @@ import share from "./share";
 import skipNext from "./skip-next";
 import star from "./star";
 import sun from "./sun";
+import thumbsUp2 from "./thumbs-up-2";
+import thumbsUp from "./thumbs-up";
 import toggleOff2 from "./toggle-off-2";
 import toggleOff from "./toggle-off";
 import toggleOn2 from "./toggle-on-2";
@@ -55,7 +57,7 @@ import volume from "./volume";
 import warning from "./warning";
 import zap from "./zap";
 
-export { bell, bookmarkRemove2, bookmarkRemove, bookmarkSave2, bookmarkSave, calendar, chat, check, clockTick, close, copy, download, edit, file, filter, folder, gear, gift, heart, help, home, info, link2, link, lock, mail, megaphone, menu, minus, moon, moreHorizontal, phone, playPause, plus, record, refresh, search, send, share2, share, skipNext, star, sun, toggleOff2, toggleOff, toggleOn2, toggleOn, trash, upload, user, video, volume, warning, zap };
+export { bell, bookmarkRemove2, bookmarkRemove, bookmarkSave2, bookmarkSave, calendar, chat, check, clockTick, close, copy, download, edit, file, filter, folder, gear, gift, heart, help, home, info, link2, link, lock, mail, megaphone, menu, minus, moon, moreHorizontal, phone, playPause, plus, record, refresh, search, send, share2, share, skipNext, star, sun, thumbsUp2, thumbsUp, toggleOff2, toggleOff, toggleOn2, toggleOn, trash, upload, user, video, volume, warning, zap };
 export function registerAllSounds() {
   registerSound("bell", bell);
   registerSound("bookmark-remove-2", bookmarkRemove2);
@@ -100,6 +102,8 @@ export function registerAllSounds() {
   registerSound("skip-next", skipNext);
   registerSound("star", star);
   registerSound("sun", sun);
+  registerSound("thumbs-up-2", thumbsUp2);
+  registerSound("thumbs-up", thumbsUp);
   registerSound("toggle-off-2", toggleOff2);
   registerSound("toggle-off", toggleOff);
   registerSound("toggle-on-2", toggleOn2);

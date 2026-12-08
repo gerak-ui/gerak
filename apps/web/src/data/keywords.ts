@@ -45,4 +45,5 @@ export const keywords = {
   link: ['chain', 'url', 'connection', 'attach'],
   share: ['send', 'export', 'forward', 'post'],
   file: ['document', 'page', 'paper', 'sheet'],
+  'thumbs-up': ['approve', 'like', 'reaction', 'positive'],
 };

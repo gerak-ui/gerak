@@ -50,6 +50,7 @@ import megaphone from '../icons/megaphone';
 import link from '../icons/link';
 import share from '../icons/share';
 import file from '../icons/file';
+import thumbsUp from '../icons/thumbs-up';
 
 export { GerakProvider, IconView, reactIcon, type GerakIconProps, type GerakHandle };
 export const Bell = /* @__PURE__ */ reactIcon(bell);
@@ -98,6 +99,7 @@ export const Megaphone = /* @__PURE__ */ reactIcon(megaphone);
 export const Link = /* @__PURE__ */ reactIcon(link);
 export const Share = /* @__PURE__ */ reactIcon(share);
 export const File = /* @__PURE__ */ reactIcon(file);
+export const ThumbsUp = /* @__PURE__ */ reactIcon(thumbsUp);
 export {
   Bell as BellIcon,
   Bookmark as BookmarkIcon,
@@ -145,6 +147,7 @@ export {
   Link as LinkIcon,
   Share as ShareIcon,
   File as FileIcon,
+  ThumbsUp as ThumbsUpIcon,
 };
 export const GerakIcon = /* @__PURE__ */ forwardRef<
   GerakHandle,

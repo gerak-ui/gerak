@@ -489,3 +489,13 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Components: `File` and `FileIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
 - Vanilla: `<gerak-icon name="file"></gerak-icon>`
 - shadcn: https://gerak.dev/r/file.json
+
+### ThumbsUp (`thumbs-up`)
+
+- Description: A hand lifts into a thumbs-up while the cuff catches up.
+- States: idle, approve
+- Keywords: approve, like, reaction, positive
+- Manifest: default import from `gerak/icons/thumbs-up`
+- Components: `ThumbsUp` and `ThumbsUpIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="thumbs-up"></gerak-icon>`
+- shadcn: https://gerak.dev/r/thumbs-up.json

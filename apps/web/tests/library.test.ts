@@ -70,10 +70,10 @@ it('omits an unset accent without emitting undefined into any framework', () => 
 it('keeps catalog category totals when a search returns no matches', () => {
   expect(searchIcons('dsjiao')).toEqual([]);
   expect(Object.fromEntries(categoryTotals)).toEqual({
-    All: 46,
+    All: 47,
     Communication: 8,
     'Files & saving': 6,
-    Interface: 28,
+    Interface: 29,
     Media: 4,
   });
 });
@@ -86,7 +86,7 @@ it('finds Volume by mute and toggles its persistent pose', () => {
 
 it("finds the new icons by action and cycles Heart's like state", () => {
   expect(searchIcons('clipboard')).toEqual(['copy']);
-  expect(searchIcons('reaction')).toEqual(['heart']);
+  expect(searchIcons('reaction')).toEqual(['heart', 'thumbs-up']);
   expect(nextPose('heart')).toBe('liked');
   expect(nextPose('heart', 'liked')).toBe('unliked');
 });

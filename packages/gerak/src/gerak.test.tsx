@@ -86,6 +86,7 @@ describe('original icon manifests', () => {
       'link',
       'share',
       'file',
+      'thumbs-up',
     ]);
     for (const name of iconNames) {
       const icon = getIcon(name);
