@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { Tabs } from '@base-ui/react/tabs';
 import { getIcon, iconStyles, type IconName, type IconStyle } from 'gerak';
 import { GerakIcon, type GerakHandle } from 'gerak/react';
@@ -119,6 +119,11 @@ export function CopyCode({
   const [result, setResult] = useState<{ text: string; message: string }>();
   const { copy, write } = useCopyMotion();
   const message = result?.text === text ? result.message : '';
+  useEffect(() => {
+    if (message !== 'Copied') return;
+    const timer = window.setTimeout(() => setResult(undefined), 2000);
+    return () => window.clearTimeout(timer);
+  }, [message, result]);
   return (
     <span className="copy-action">
       <button
@@ -139,7 +144,11 @@ export function CopyCode({
         <span className="copy-symbol" aria-hidden="true">
           <GerakIcon ref={copy} name="copy" size={16} trigger="manual" />
         </span>
-        {!iconOnly && <span aria-hidden="true">{message === 'Copied' ? 'Copied' : 'Copy'}</span>}
+        {!iconOnly && (
+          <span className="copy-label" aria-hidden="true">
+            {message === 'Copied' ? 'Copied' : 'Copy'}
+          </span>
+        )}
       </button>
       <span role="status" className={message && message !== 'Copied' ? 'copy-error' : 'sr-only'}>
         {message}

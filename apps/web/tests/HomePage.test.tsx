@@ -4,6 +4,7 @@ import { App } from '../src/App';
 import { PricingSection } from '../src/components/PricingSection';
 import { IconTile } from '../src/components/ui/IconTile';
 import { MobileColophon } from '../src/components/ui/Colophon';
+import { ProductPreview } from '../src/components/ProductPreview';
 import { proIcons } from '../src/data/proCatalog';
 import { signatures, type Theme } from '../src/data/signature';
 
@@ -46,21 +47,21 @@ it('keeps the compact sampler and its click hint without a large showcase', () =
   expect(html).not.toContain('data-complete');
 });
 
-it('includes a real, initially unsaved button to try an icon in context', () => {
-  vi.stubGlobal('location', { pathname: '/', hash: '' });
-  vi.stubGlobal('matchMedia', () => ({ matches: false }));
-  const html = renderToStaticMarkup(<App />);
-  expect(html).toContain('aria-label="Try an icon in a button"');
-  expect(html).toContain('class="context-demo-button" aria-pressed="false"');
-  expect(html).toContain('Save for later');
-});
-
 it('keeps the mobile footer credit and project links together', () => {
   const html = renderToStaticMarkup(<MobileColophon />);
   expect(html.indexOf('Made by')).toBeLessThan(html.indexOf('GitHub'));
   for (const href of ['/llms.txt', '/privacy/', '/terms/', '/license/']) {
     expect(html).toContain(`href="${href}"`);
   }
+});
+
+it('shows a contextual preview with accessible like and save actions', () => {
+  const html = renderToStaticMarkup(<ProductPreview />);
+  expect(html).toContain('Interactive example');
+  expect(html.match(/aria-pressed="false"/g)).toHaveLength(2);
+  expect(html).toContain('>Like</span>');
+  expect(html).toContain('>Save</span>');
+  expect(html).toContain('aria-label="12 likes"');
 });
 
 it.each([
@@ -80,19 +81,23 @@ it("can omit a tile's visible name without removing its playback control", () =>
   expect(renderToStaticMarkup(<IconTile {...tile} />)).toContain('class="tile-label">Bell');
 });
 
-it('presents the homepage introduction as one paragraph with both developer links', () => {
+it('introduces the icons before the preview and keeps developer links by installation', () => {
   vi.stubGlobal('location', { pathname: '/', hash: '' });
   vi.stubGlobal('matchMedia', () => ({ matches: false }));
   const html = renderToStaticMarkup(<App />);
   const intro = html.match(/<p class="intro">(.+?)<\/p>/)?.[1];
   expect(intro).toMatch(
-    /<mark class="highlighter-highlight" style="--highlighter-delay:610ms">soft, tactile sound\.<svg aria-hidden="true" focusable="false"[^>]*><path [^>]+><\/path><\/svg><\/mark> Use them/,
+    /<mark class="highlighter-highlight" style="--highlighter-delay:610ms">optional sound<svg aria-hidden="true" focusable="false"[^>]*><path [^>]+><\/path><\/svg><\/mark>\./,
+  );
+  const installSection = html.split('class="home-get-started"')[1]?.split('</section>')[0];
+  expect(html.indexOf('class="product-preview"')).toBeLessThan(
+    html.indexOf('class="home-get-started"'),
   );
   for (const [href, label, delay] of [
     ['/docs/#shadcn', 'shadcn registry', 1040],
     ['/llms.txt', 'llms.txt', 1220],
   ] as const) {
-    const link = intro?.split(`<a href="${href}">`)[1]?.split('</a>')[0];
+    const link = installSection?.split(`<a href="${href}">`)[1]?.split('</a>')[0];
     expect(link).toContain(
       `<span class="highlighter-underline" style="--highlighter-delay:${delay}ms">${label}`,
     );

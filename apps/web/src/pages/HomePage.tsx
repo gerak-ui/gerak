@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
 import { Tabs } from '@base-ui/react/tabs';
 import { getIcon, type IconName, type IconStyle } from 'gerak';
-import { GerakIcon, GerakProvider, type GerakHandle } from 'gerak/react';
+import { GerakProvider } from 'gerak/react';
 import { IconDrawer } from '@/components/IconDrawer';
 import { PricingSection } from '@/components/PricingSection';
+import { ProductPreview } from '@/components/ProductPreview';
 import { CodeBlock, CodeMark, Highlighter, IconTile, TabList } from '@/components/ui';
 import { registry } from '@/data/library';
 import { signatures } from '@/data/signature';
@@ -28,37 +29,6 @@ const sampler = [
   'toggle',
 ] as const satisfies readonly IconName[];
 
-function ContextDemo() {
-  const [saved, setSaved] = useState(false);
-  const icon = useRef<GerakHandle>(null);
-  return (
-    <section className="context-demo" aria-label="Try an icon in a button">
-      <div>
-        <span className="context-demo-label">A little interaction</span>
-        <p>Motion feels better in context.</p>
-      </div>
-      <button
-        type="button"
-        className="context-demo-button"
-        aria-pressed={saved}
-        onClick={() => {
-          const next = !saved;
-          setSaved(next);
-          icon.current?.play({ state: next ? 'saved' : 'unsaved', gesture: true });
-        }}
-      >
-        <GerakIcon
-          ref={icon}
-          name="bookmark"
-          size={20}
-          state={saved ? 'saved' : 'unsaved'}
-          trigger="manual"
-        />
-        {saved ? 'Saved' : 'Save for later'}
-      </button>
-    </section>
-  );
-}
 type Manager = keyof typeof commands;
 
 function Install() {
@@ -84,14 +54,12 @@ function IconTiles({
   variant,
   setVariant,
   settings,
-  onPlay,
 }: {
   names: readonly IconName[];
   size: number;
   variant: IconStyle;
   setVariant: (value: IconStyle) => void;
   settings: ColorSettings;
-  onPlay: () => void;
 }) {
   return (
     <Dialog.Root<IconName>>
@@ -107,7 +75,6 @@ function IconTiles({
                     size={size}
                     colors={signatures[name][settings.theme]}
                     previewOnEnter
-                    onPlay={onPlay}
                     showLabel={false}
                     inspect={
                       <Dialog.Trigger
@@ -146,7 +113,6 @@ function IconTiles({
 
 export function HomePage({ settings }: { settings: ColorSettings }) {
   const [variant, setVariant] = useState<IconStyle>('duotone');
-  const [hintComplete, setHintComplete] = useState(false);
   const [entrance, setEntrance] = useState(
     () => matchMedia('(prefers-reduced-motion: no-preference)').matches,
   );
@@ -169,7 +135,6 @@ export function HomePage({ settings }: { settings: ColorSettings }) {
         <div className="home-sampler">
           <p
             className="play-annotation"
-            data-complete={hintComplete || undefined}
             aria-hidden="true"
           >
             <svg
@@ -211,16 +176,22 @@ export function HomePage({ settings }: { settings: ColorSettings }) {
             variant={variant}
             setVariant={setVariant}
             settings={settings}
-            onPlay={() => setHintComplete(true)}
           />
         </div>
         <p className="intro">
-          Gerak makes animated SVG icons with three styles, colors you can set in CSS, and optional{' '}
+          Gerak is a library of animated SVG icons for React, Vue, Svelte, and the web. Each icon
+          comes in three styles, with customizable colors and{' '}
           <Highlighter action="highlight" delayMs={610}>
-            soft, tactile sound.
-          </Highlighter>{' '}
-          Use them in React, Vue, Svelte, or plain HTML with no runtime dependencies. Install from
-          the{' '}
+            optional sound
+          </Highlighter>
+          .
+        </p>
+      </section>
+      <ProductPreview />
+      <section className="home-get-started" aria-labelledby="get-started-title">
+        <h2 id="get-started-title">Add Gerak to your project.</h2>
+        <p>
+          Install with your package manager, use the{' '}
           <a href="/docs/#shadcn">
             <Highlighter action="underline" delayMs={1040}>
               shadcn registry
@@ -236,7 +207,6 @@ export function HomePage({ settings }: { settings: ColorSettings }) {
         </p>
         <Install />
       </section>
-      <ContextDemo />
       <PricingSection />
     </main>
   );

@@ -174,6 +174,8 @@ export function LibraryPage({
   const inspecting = Boolean(selectedPro || iconNames.includes(route.page as IconName));
   const browsing = useRef<HTMLElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  const tilePositions = useRef(new Map<Element, DOMRect>());
   const inspectorTrigger = useRef<HTMLElement | null>(null);
   const skipNavigation = useRef(false);
   const [query, setQuery] = useState('');
@@ -183,6 +185,25 @@ export function LibraryPage({
   const [tier, setTier] = useState<(typeof tiers)[number]>('All');
   const [category, setCategory] = useState<(typeof categories)[number]>('All');
   const hasPro = proIcons.length > 0;
+  useLayoutEffect(() => {
+    const tiles = Array.from(grid.current?.children ?? []);
+    const next = new Map<Element, DOMRect>();
+    const animate = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+    for (const tile of tiles) {
+      const rect = tile.getBoundingClientRect();
+      const previous = tilePositions.current.get(tile);
+      next.set(tile, rect);
+      if (!animate || !previous || !(tile instanceof HTMLElement)) continue;
+      const x = previous.left - rect.left;
+      const y = previous.top - rect.top;
+      if (Math.abs(x) < 1 && Math.abs(y) < 1) continue;
+      tile.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], {
+        duration: 200,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      });
+    }
+    tilePositions.current = next;
+  }, [query, tier, category]);
   const matches = searchIcons(query);
   const freeNames =
     tier === 'Pro'
@@ -384,7 +405,7 @@ export function LibraryPage({
               : `${resultCount} ${resultCount === 1 ? 'icon' : 'icons'} shown.`}
           </p>
           {freeNames.length || visiblePro.length ? (
-            <div className="icon-grid">
+            <div ref={grid} className="icon-grid">
               {freeNames.map((name) => (
                 <IconTile
                   key={name}

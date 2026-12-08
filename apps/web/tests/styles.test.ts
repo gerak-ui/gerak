@@ -13,7 +13,7 @@ it('uses the same sidebar track in Library and Docs', () => {
     /\.docs \{[^}]*grid-template-columns: var\(--sidebar-width\) minmax\(0, 1fr\) clamp\(/,
   );
   expect(css).toMatch(
-    /\.page-sidebar \{[^}]*position: sticky;[^}]*max-height: calc\(100dvh - 88px\);/,
+    /\.page-sidebar \{[^}]*position: sticky;[^}]*max-height: calc\(100dvh - 98px - env\(safe-area-inset-top, 0px\)\);/,
   );
 });
 
@@ -44,7 +44,7 @@ it('puts homepage breathing room below the shared navbar', () => {
   const header = css.match(/^\.site-header\.home-header \{([^}]*)\}/m)?.[1];
   expect(header).toBeDefined();
   expect(header).not.toMatch(/\bpadding(?:-[\w-]+)?\s*:/);
-  expect(css).toMatch(/main\.home-column \{\s*padding-block: calc\(/);
+  expect(css).toMatch(/main\.home-column \{\s*padding-block: clamp\(34px, 5vh, 48px\) 32px;/);
 });
 
 it('tightens the mobile homepage gap and floats the click hint outside the grid flow', () => {
@@ -101,6 +101,9 @@ it('keeps homepage entrance motion opt-in and off the tile buttons', () => {
   const entrance = css.slice(start, end);
   expect(entrance).toContain('@keyframes home-arrow-draw');
   expect(entrance).toMatch(/\.icon-card \{\s*animation: home-tile-enter .* backwards;/);
+  expect(entrance).toMatch(/:is\([^)]*\.product-preview[^)]*\)\s*\{\s*animation: home-rise/);
+  expect(entrance).toMatch(/\.product-preview\s*\{\s*animation-delay: 480ms;/);
+  expect(entrance).toMatch(/\.home-get-started\s*\{\s*animation-delay: 560ms;/);
   expect(entrance).toMatch(
     /\.home-header:has\(~ main\[data-home-entrance\]\) \.topbar \{\s*animation: home-rise 520ms var\(--ease-out\) backwards;/,
   );
