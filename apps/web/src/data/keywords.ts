@@ -43,4 +43,5 @@ export const keywords = {
   video: ['camera', 'record', 'film', 'movie', 'clip', 'call'],
   zap: ['bolt', 'lightning', 'flash', 'power', 'energy', 'fast'],
   link: ['chain', 'url', 'connection', 'attach'],
+  share: ['send', 'export', 'forward', 'post'],
 };

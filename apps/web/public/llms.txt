@@ -469,3 +469,13 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Components: `Link` and `LinkIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
 - Vanilla: `<gerak-icon name="link"></gerak-icon>`
 - shadcn: https://gerak.dev/r/link.json
+
+### Share (`share`)
+
+- Description: An arrow springs out of its tray and returns as the tray flexes.
+- States: idle, share
+- Keywords: send, export, forward, post
+- Manifest: default import from `gerak/icons/share`
+- Components: `Share` and `ShareIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="share"></gerak-icon>`
+- shadcn: https://gerak.dev/r/share.json

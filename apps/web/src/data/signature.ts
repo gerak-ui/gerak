@@ -62,4 +62,5 @@ export const signatures = {
   video: gerakBlueColors,
   zap: gerakBlueColors,
   link: gerakBlueColors,
+  share: gerakBlueColors,
 } as const satisfies Record<IconName, Record<Theme, Colors>>;

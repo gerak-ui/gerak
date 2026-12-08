@@ -44,3 +44,4 @@ export { default as Zap, default as ZapIcon } from './Zap.svelte';
 export { default as Phone, default as PhoneIcon } from './Phone.svelte';
 export { default as Megaphone, default as MegaphoneIcon } from './Megaphone.svelte';
 export { default as Link, default as LinkIcon } from './Link.svelte';
+export { default as Share, default as ShareIcon } from './Share.svelte';

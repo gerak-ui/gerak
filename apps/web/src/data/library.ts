@@ -50,6 +50,7 @@ export const iconCategories = {
   video: 'Media',
   zap: 'Interface',
   link: 'Communication',
+  share: 'Communication',
 } as const satisfies Record<IconName, string>;
 
 export const categories = ['All', ...new Set(Object.values(iconCategories))] as const;

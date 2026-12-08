@@ -38,3 +38,4 @@ export { Icon as Filter, Icon as FilterIcon };
 export { Icon as Phone, Icon as PhoneIcon };
 export { Icon as Megaphone, Icon as MegaphoneIcon };
 export { Icon as Link, Icon as LinkIcon };
+export { Icon as Share, Icon as ShareIcon };

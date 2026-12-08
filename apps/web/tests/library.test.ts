@@ -70,8 +70,8 @@ it('omits an unset accent without emitting undefined into any framework', () => 
 it('keeps catalog category totals when a search returns no matches', () => {
   expect(searchIcons('dsjiao')).toEqual([]);
   expect(Object.fromEntries(categoryTotals)).toEqual({
-    All: 44,
-    Communication: 7,
+    All: 45,
+    Communication: 8,
     'Files & saving': 5,
     Interface: 28,
     Media: 4,
