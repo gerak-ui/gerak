@@ -37,4 +37,5 @@ export const keywords = {
   'skip-next': ['forward', 'next', 'skip', 'advance', 'track'],
   phone: ['call', 'handset', 'mobile', 'telephone', 'contact'],
   megaphone: ['announce', 'broadcast', 'loudspeaker', 'promotion', 'voice'],
+  'minus': ['remove', 'subtract', 'decrease', 'delete', 'zoom out'],
 };

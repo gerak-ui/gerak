@@ -57,6 +57,7 @@ import close from '../icons/plus';
 import playPause from '../icons/play-pause';
 import record from '../icons/record';
 import skipNext from '../icons/skip-next';
+import minus from '../icons/minus';
 import phone from '../icons/phone';
 import megaphone from '../icons/megaphone';
 
@@ -184,6 +185,7 @@ export const Close = /* @__PURE__ */ vueIcon(close);
 export const PlayPause = /* @__PURE__ */ vueIcon(playPause);
 export const Record = /* @__PURE__ */ vueIcon(record);
 export const SkipNext = /* @__PURE__ */ vueIcon(skipNext);
+export const Minus = /* @__PURE__ */ vueIcon(minus);
 export const Phone = /* @__PURE */ vueIcon(phone);
 export const Megaphone = /* @__PURE__ */ vueIcon(megaphone);
 export {
@@ -223,5 +225,6 @@ export {
   PlayPause as PlayPauseIcon,
   Record as RecordIcon,
   SkipNext as SkipNextIcon,
+  Minus as MinusIcon,
   Megaphone as MegaphoneIcon,
 };

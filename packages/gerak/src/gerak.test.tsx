@@ -76,6 +76,7 @@ describe('original icon manifests', () => {
       'play-pause',
       'record',
       'skip-next',
+      'minus',
       'phone',
       'megaphone',
     ]);

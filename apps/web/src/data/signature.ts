@@ -56,4 +56,5 @@ export const signatures = {
   'skip-next': gerakBlueColors,
   phone: gerakBlueColors,
   megaphone: gerakBlueColors,
+  'minus': gerakBlueColors,
 } as const satisfies Record<IconName, Record<Theme, Colors>>;

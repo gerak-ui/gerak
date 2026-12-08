@@ -36,5 +36,6 @@ export { default as Close, default as CloseIcon } from './Close.svelte';
 export { default as PlayPause, default as PlayPauseIcon } from './PlayPause.svelte';
 export { default as Record, default as RecordIcon } from './Record.svelte';
 export { default as SkipNext, default as SkipNextIcon } from './SkipNext.svelte';
+export { default as Minus, default as MinusIcon } from './Minus.svelte';
 export { default as Phone, default as PhoneIcon } from './Phone.svelte';
 export { default as Megaphone, default as MegaphoneIcon } from './Megaphone.svelte';

@@ -44,6 +44,7 @@ export const iconCategories = {
   'skip-next': 'Media',
   phone: 'Communication',
   megaphone: 'Communication',
+  'minus': 'Interface',
 } as const satisfies Record<IconName, string>;
 
 export const categories = ['All', ...new Set(Object.values(iconCategories))] as const;

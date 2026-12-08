@@ -33,6 +33,7 @@ import { close, plus } from './icons/plus';
 import { playPause } from './icons/play-pause';
 import { record } from './icons/record';
 import { skipNext } from './icons/skip-next';
+import { minus } from './icons/minus';
 import { phone } from './icons/phone';
 import { megaphone } from './icons/megaphone';
 import type { Icon } from './icon';
@@ -82,6 +83,7 @@ export const icons = {
   'play-pause': playPause,
   record,
   'skip-next': skipNext,
+  minus,
   phone,
   megaphone,
 };

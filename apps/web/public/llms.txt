@@ -390,6 +390,16 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Vanilla: `<gerak-icon name="skip-next"></gerak-icon>`
 - shadcn: https://gerak.dev/r/skip-next.json
 
+### Minus (`minus`)
+
+- Description: The bar pinches, then stretches past full width and rebounds.
+- States: idle, subtracted
+- Keywords: remove, subtract, decrease, delete, zoom out
+- Manifest: default import from `gerak/icons/minus`
+- Components: `Minus` and `MinusIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="minus"></gerak-icon>`
+- shadcn: https://gerak.dev/r/minus.json
+
 ### Phone (`phone`)
 
 - Description: The handset rocks into a single warm ring pulse, then settles quietly.

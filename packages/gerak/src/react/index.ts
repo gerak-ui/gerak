@@ -40,6 +40,7 @@ import close from '../icons/plus';
 import playPause from '../icons/play-pause';
 import record from '../icons/record';
 import skipNext from '../icons/skip-next';
+import minus from '../icons/minus';
 import phone from '../icons/phone';
 import megaphone from '../icons/megaphone';
 
@@ -80,6 +81,7 @@ export const Close = /* @__PURE__ */ reactIcon(close);
 export const PlayPause = /* @__PURE__ */ reactIcon(playPause);
 export const Record = /* @__PURE__ */ reactIcon(record);
 export const SkipNext = /* @__PURE__ */ reactIcon(skipNext);
+export const Minus = /* @__PURE__ */ reactIcon(minus);
 export const Phone = /* @__PURE__ */ reactIcon(phone);
 export const Megaphone = /* @__PURE__ */ reactIcon(megaphone);
 export {
@@ -119,6 +121,7 @@ export {
   PlayPause as PlayPauseIcon,
   Record as RecordIcon,
   SkipNext as SkipNextIcon,
+  Minus as MinusIcon,
   Phone as PhoneIcon,
   Megaphone as MegaphoneIcon,
 };
