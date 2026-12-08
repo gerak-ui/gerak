@@ -459,3 +459,13 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Components: `Megaphone` and `MegaphoneIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
 - Vanilla: `<gerak-icon name="megaphone"></gerak-icon>`
 - shadcn: https://gerak.dev/r/megaphone.json
+
+### Link (`link`)
+
+- Description: Two rounded links draw together and catch before easing apart.
+- States: idle, connect
+- Keywords: chain, url, connection, attach
+- Manifest: default import from `gerak/icons/link`
+- Components: `Link` and `LinkIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="link"></gerak-icon>`
+- shadcn: https://gerak.dev/r/link.json

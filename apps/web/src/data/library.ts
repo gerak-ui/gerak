@@ -49,6 +49,7 @@ export const iconCategories = {
   'clock-tick': 'Interface',
   video: 'Media',
   zap: 'Interface',
+  link: 'Communication',
 } as const satisfies Record<IconName, string>;
 
 export const categories = ['All', ...new Set(Object.values(iconCategories))] as const;

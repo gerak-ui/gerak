@@ -40,6 +40,7 @@ import { video } from './icons/video';
 import { zap } from './icons/zap';
 import { phone } from './icons/phone';
 import { megaphone } from './icons/megaphone';
+import { link } from './icons/link';
 import type { Icon } from './icon';
 export {
   colorTokens,
@@ -94,6 +95,7 @@ export const icons = {
   zap,
   phone,
   megaphone,
+  link,
 };
 export type IconName = keyof typeof icons;
 export const iconNames = Object.keys(icons) as IconName[];

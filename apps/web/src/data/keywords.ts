@@ -42,4 +42,5 @@ export const keywords = {
   'clock-tick': ['time', 'schedule', 'timer', 'watch', 'hour'],
   video: ['camera', 'record', 'film', 'movie', 'clip', 'call'],
   zap: ['bolt', 'lightning', 'flash', 'power', 'energy', 'fast'],
+  link: ['chain', 'url', 'connection', 'attach'],
 };

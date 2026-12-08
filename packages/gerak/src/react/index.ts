@@ -47,6 +47,7 @@ import video from '../icons/video';
 import zap from '../icons/zap';
 import phone from '../icons/phone';
 import megaphone from '../icons/megaphone';
+import link from '../icons/link';
 
 export { GerakProvider, IconView, reactIcon, type GerakIconProps, type GerakHandle };
 export const Bell = /* @__PURE__ */ reactIcon(bell);
@@ -92,6 +93,7 @@ export const Video = /* @__PURE__ */ reactIcon(video);
 export const Zap = /* @__PURE__ */ reactIcon(zap);
 export const Phone = /* @__PURE__ */ reactIcon(phone);
 export const Megaphone = /* @__PURE__ */ reactIcon(megaphone);
+export const Link = /* @__PURE__ */ reactIcon(link);
 export {
   Bell as BellIcon,
   Bookmark as BookmarkIcon,
@@ -136,6 +138,7 @@ export {
   Zap as ZapIcon,
   Phone as PhoneIcon,
   Megaphone as MegaphoneIcon,
+  Link as LinkIcon,
 };
 export const GerakIcon = /* @__PURE__ */ forwardRef<
   GerakHandle,

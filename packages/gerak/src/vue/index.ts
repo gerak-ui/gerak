@@ -64,6 +64,7 @@ import video from '../icons/video';
 import zap from '../icons/zap';
 import phone from '../icons/phone';
 import megaphone from '../icons/megaphone';
+import link from '../icons/link';
 
 const scope: InjectionKey<Ref<GerakOptions>> = Symbol('gerak');
 const props = {
@@ -196,6 +197,7 @@ export const Video = /* @__PURE__ */ vueIcon(video);
 export const Zap = /* @__PURE__ */ vueIcon(zap);
 export const Phone = /* @__PURE */ vueIcon(phone);
 export const Megaphone = /* @__PURE__ */ vueIcon(megaphone);
+export const Link = /* @__PURE__ */ vueIcon(link);
 export {
   Bell as BellIcon,
   Bookmark as BookmarkIcon,
@@ -239,4 +241,5 @@ export {
   Video as VideoIcon,
   Zap as ZapIcon,
   Megaphone as MegaphoneIcon,
+  Link as LinkIcon,
 };
