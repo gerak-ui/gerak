@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "types": ["vite/client"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "gerak": ["../../packages/gerak/src/index.ts"],
+      "gerak/react": ["../../packages/gerak/src/react/index.ts"],
+      "gerak/sounds": ["../../packages/gerak/src/sounds/index.ts"]
+    }
+  },
+  "include": ["src", "tests"]
+}

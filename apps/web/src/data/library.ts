@@ -1,0 +1,168 @@
+import { getIcon, iconNames, staticSvg, type IconName, type IconStyle } from 'gerak';
+import { keywords } from '@/data/keywords';
+
+export const formats = ['React', 'Vue', 'Svelte', 'Vanilla', 'shadcn', 'SVG'] as const;
+export type Format = (typeof formats)[number];
+export const registry = (name: IconName) => 'npx shadcn add https://gerak.dev/r/' + name + '.json';
+
+export const iconCategories = {
+  bell: 'Communication',
+  send: 'Communication',
+  bookmark: 'Files & saving',
+  upload: 'Files & saving',
+  copy: 'Files & saving',
+  check: 'Interface',
+  toggle: 'Interface',
+  volume: 'Interface',
+  heart: 'Interface',
+  trash: 'Files & saving',
+  lock: 'Interface',
+  search: 'Interface',
+  star: 'Interface',
+  mail: 'Communication',
+  gear: 'Interface',
+  gift: 'Interface',
+  refresh: 'Files & saving',
+  home: 'Interface',
+  sun: 'Interface',
+  moon: 'Interface',
+  info: 'Interface',
+  warning: 'Interface',
+  help: 'Interface',
+  calendar: 'Interface',
+  user: 'Interface',
+  download: 'Interface',
+  folder: 'Interface',
+  edit: 'Interface',
+  filter: 'Interface',
+  menu: 'Interface',
+  chat: 'Communication',
+  plus: 'Interface',
+  close: 'Interface',
+  'play-pause': 'Media',
+  record: 'Media',
+  'skip-next': 'Media',
+  phone: 'Communication',
+  megaphone: 'Communication',
+} as const satisfies Record<IconName, string>;
+
+export const categories = ['All', ...new Set(Object.values(iconCategories))] as const;
+export const categoryTotals = new Map(
+  categories.map((category) => [
+    category,
+    iconNames.filter((name) => category === 'All' || iconCategories[name] === category).length,
+  ]),
+);
+
+export function searchIcons(query: string) {
+  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  return iconNames.filter((name) => {
+    const icon = getIcon(name);
+    const text = [name, icon.label, icon.description, ...icon.states, ...keywords[name]]
+      .join(' ')
+      .toLowerCase();
+    return words.every((word) => text.includes(word));
+  });
+}
+
+export function nextPose(name: IconName, state?: string) {
+  if (name === 'toggle' || name === 'volume') return state === 'on' ? 'off' : 'on';
+  if (name === 'bookmark') return state === 'saved' ? 'unsaved' : 'saved';
+  if (name === 'heart') return state === 'liked' ? 'unliked' : 'liked';
+  if (name === 'play-pause') return state === 'playing' ? 'paused' : 'playing';
+  if (name === 'record') return state === 'recording' ? 'idle' : 'recording';
+  return getIcon(name).preview;
+}
+
+export function example(
+  format: Format,
+  options: {
+    name: IconName;
+    state: string;
+    variant: IconStyle;
+    size: number;
+    primaryColor: string;
+    accentColor?: string;
+    surfaceColor?: string;
+  },
+) {
+  const { name, state, size, variant, primaryColor, accentColor } = options;
+  const component = getIcon(name).name;
+  if (format === 'React')
+    return [
+      `import { ${component} } from "gerak/react";`,
+      '',
+      `export function ${component}Example() {`,
+      '  return (',
+      `    <${component}`,
+      `      state=${JSON.stringify(state)}`,
+      `      size={${size}}`,
+      `      primaryColor=${JSON.stringify(primaryColor)}`,
+      ...(accentColor ? [`      accentColor=${JSON.stringify(accentColor)}`] : []),
+      ...(variant !== 'duotone' ? [`      variant=${JSON.stringify(variant)}`] : []),
+      '    />',
+      '  );',
+      '}',
+    ].join('\n');
+  if (format === 'SVG') {
+    let depth = 0;
+    return (staticSvg(options).match(/<[^>]+>|[^<]+/g) ?? [])
+      .map((part) => {
+        if (part.startsWith('</')) depth--;
+        const line = '  '.repeat(Math.max(0, depth)) + part;
+        if (part.startsWith('<') && !part.startsWith('</') && !part.endsWith('/>')) depth++;
+        return line;
+      })
+      .join('\n');
+  }
+  if (format === 'shadcn') return `npx shadcn add \\\n  https://gerak.dev/r/${name}.json`;
+  if (format === 'Vue')
+    return [
+      '<script setup>',
+      `  import { ${component} } from "gerak/vue";`,
+      '</script>',
+      '',
+      '<template>',
+      `  <${component}`,
+      `    :size="${size}"`,
+      `    state="${state}"`,
+      `    variant="${variant}"`,
+      `    primary-color="${primaryColor}"`,
+      ...(accentColor ? [`    accent-color="${accentColor}"`] : []),
+      '  />',
+      '</template>',
+    ].join('\n');
+  if (format === 'Svelte')
+    return [
+      '<script>',
+      `  import { ${component} } from "gerak/svelte";`,
+      '</script>',
+      '',
+      `<${component}`,
+      `  size={${size}}`,
+      `  state="${state}"`,
+      `  variant="${variant}"`,
+      `  primaryColor="${primaryColor}"`,
+      ...(accentColor ? [`  accentColor="${accentColor}"`] : []),
+      '/>',
+    ].join('\n');
+  return [
+    '<gerak-icon',
+    `  name="${name}"`,
+    `  size="${size}"`,
+    `  state="${state}"`,
+    `  variant="${variant}"`,
+    '  style="',
+    `    --gerak-primary: ${primaryColor};`,
+    ...(accentColor ? [`    --gerak-accent: ${accentColor};`] : []),
+    '  "',
+    '></gerak-icon>',
+    '',
+    '<script type="module">',
+    '  import {',
+    '    defineGerakElement,',
+    '  } from "gerak/element";',
+    '  defineGerakElement();',
+    '</script>',
+  ].join('\n');
+}

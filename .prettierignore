@@ -1,0 +1,7 @@
+dist
+node_modules
+coverage
+apps/web/public/r
+apps/web/public/llms.txt
+packages/gerak/src/sounds
+package-lock.json

@@ -1,0 +1,19 @@
+{
+  "name": "@gerak/web",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "geist": "^1.9.2",
+    "gerak": "*",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
+    "build": "vite build"
+  }
+}

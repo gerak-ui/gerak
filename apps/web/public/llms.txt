@@ -1,0 +1,411 @@
+# Gerak
+
+> Original 24×24 SVG icons that move on click with Web Animations. Each has three styles and an optional sound cue.
+
+- [Icon library](https://gerak.dev/library/): Find an icon by name, state, or action, then copy the code.
+- [Documentation](https://gerak.dev/docs/): Ring your first bell, tune sound and styles, or install via the registry.
+
+## Install
+
+```sh
+bun add gerak
+npm i gerak
+pnpm add gerak
+npx shadcn add https://gerak.dev/r/bell.json
+```
+
+## Usage
+
+- React: `import { Bell, GerakProvider } from "gerak/react"`; render `<GerakProvider><Bell /></GerakProvider>`.
+- Vue: `import { Bell, GerakProvider } from "gerak/vue"`; render `<GerakProvider><Bell /></GerakProvider>` in a template.
+- Svelte: `import { Bell, GerakProvider } from "gerak/svelte"`; render `<GerakProvider><Bell /></GerakProvider>` in a Svelte component.
+- Vanilla: `import { defineGerakElement, gerak } from "gerak/element"`; call `defineGerakElement()` and add `<gerak-icon name="bell"></gerak-icon>`. Use a bundler or import map for bare imports.
+- shadcn: Run the registry install command for the desired icon and import the copied component from `components/icons/`.
+
+## Options
+
+- Sound is off by default in the SDK. Opt in with `<GerakProvider sound volume={0.45}>`, the icon's own options, or `gerak.set({ sound: true, volume: 0.45 })` for Vanilla. Call `registerAllSounds()` from `gerak/sounds` for the bundled recordings.
+- Set `--gerak-primary` (defaults to `#00B2FF`) and `--gerak-accent` (optional, defaults to a tint of the primary color). Use `variant="duotone"`, `"outline"`, or `"solid"`, with `size` and `state` as needed.
+- For keyboard-friendly controls, use `trigger="manual"` and call the icon handle's `play()` from a button. Reduced motion skips animation without hiding explicit states.
+
+## Free icons
+
+### Bell (`bell`)
+
+- Description: A crown-led swing with a little brass clapper.
+- States: idle, ring
+- Keywords: notification, alert, reminder, ring
+- Manifest: default import from `gerak/icons/bell`
+- Components: `Bell` and `BellIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="bell"></gerak-icon>`
+- shadcn: https://gerak.dev/r/bell.json
+
+### Bookmark (`bookmark`)
+
+- Description: A soft ribbon with a star that appears when saved.
+- States: unsaved, saved
+- Keywords: save, favorite, reading list, ribbon
+- Manifest: default import from `gerak/icons/bookmark`
+- Components: `Bookmark` and `BookmarkIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="bookmark"></gerak-icon>`
+- shadcn: https://gerak.dev/r/bookmark.json
+
+### Send (`send`)
+
+- Description: A folded paper dart leans back, then takes off.
+- States: idle, sending, sent
+- Keywords: paper plane, message, share, dispatch
+- Manifest: default import from `gerak/icons/send`
+- Components: `Send` and `SendIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="send"></gerak-icon>`
+- shadcn: https://gerak.dev/r/send.json
+
+### Upload (`upload`)
+
+- Description: A springy tray and an arrow that rises and lands.
+- States: idle, uploading, done
+- Keywords: cloud, file, import, transfer
+- Manifest: default import from `gerak/icons/upload`
+- Components: `Upload` and `UploadIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="upload"></gerak-icon>`
+- shadcn: https://gerak.dev/r/upload.json
+
+### Check (`check`)
+
+- Description: A stamped badge, a drawn check, and four tiny sparks.
+- States: idle, success
+- Keywords: confirm, success, done, complete, tick
+- Manifest: default import from `gerak/icons/check`
+- Components: `Check` and `CheckIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="check"></gerak-icon>`
+- shadcn: https://gerak.dev/r/check.json
+
+### Toggle (`toggle`)
+
+- Description: A soft, weighted thumb lands in either detent.
+- States: off, on
+- Keywords: switch, settings, enable, disable, on off
+- Manifest: default import from `gerak/icons/toggle`
+- Components: `Toggle` and `ToggleIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="toggle"></gerak-icon>`
+- shadcn: https://gerak.dev/r/toggle.json
+
+### Heart (`heart`)
+
+- Description: A stitched felt heart compresses, pops up and blushes.
+- States: unliked, liked
+- Keywords: like, love, reaction
+- Manifest: default import from `gerak/icons/heart`
+- Components: `Heart` and `HeartIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="heart"></gerak-icon>`
+- shadcn: https://gerak.dev/r/heart.json
+
+### Copy (`copy`)
+
+- Description: A dog-eared duplicate peels off the stack, then snaps into place.
+- States: idle, copied
+- Keywords: clipboard, duplicate, link, document
+- Manifest: default import from `gerak/icons/copy`
+- Components: `Copy` and `CopyIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="copy"></gerak-icon>`
+- shadcn: https://gerak.dev/r/copy.json
+
+### Trash (`trash`)
+
+- Description: The bin lid lands with a cushioned thock, tips up on the rebound, and settles.
+- States: idle, drop
+- Keywords: delete, remove, discard, recycle bin
+- Manifest: default import from `gerak/icons/trash`
+- Components: `Trash` and `TrashIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="trash"></gerak-icon>`
+- shadcn: https://gerak.dev/r/trash.json
+
+### Lock (`lock`)
+
+- Description: A spring shackle lifts and clicks back into the padlock.
+- States: idle, latch
+- Keywords: secure, private, padlock, password
+- Manifest: default import from `gerak/icons/lock`
+- Components: `Lock` and `LockIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="lock"></gerak-icon>`
+- shadcn: https://gerak.dev/r/lock.json
+
+### Search (`search`)
+
+- Description: A magnifier sweeps across a spot, catches the light and eases to a stop.
+- States: idle, scan
+- Keywords: find, look up, magnifier, query
+- Manifest: default import from `gerak/icons/search`
+- Components: `Search` and `SearchIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="search"></gerak-icon>`
+- shadcn: https://gerak.dev/r/search.json
+
+### Star (`star`)
+
+- Description: A frosted glass star springs up with a reflection that follows its wobble.
+- States: idle, shine
+- Keywords: favorite, rating, feature, pin
+- Manifest: default import from `gerak/icons/star`
+- Components: `Star` and `StarIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="star"></gerak-icon>`
+- shadcn: https://gerak.dev/r/star.json
+
+### Mail (`mail`)
+
+- Description: A wax-sealed envelope flips its flap and lands with a soft paper pat.
+- States: idle, seal
+- Keywords: email, letter, envelope, inbox
+- Manifest: default import from `gerak/icons/mail`
+- Components: `Mail` and `MailIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="mail"></gerak-icon>`
+- shadcn: https://gerak.dev/r/mail.json
+
+### Volume (`volume`)
+
+- Description: A rounded speaker lets two sound waves bloom, then folds back into mute.
+- States: off, on
+- Keywords: speaker, sound, audio, mute, unmute, on off
+- Manifest: default import from `gerak/icons/volume`
+- Components: `Volume` and `VolumeIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="volume"></gerak-icon>`
+- shadcn: https://gerak.dev/r/volume.json
+
+### Gear (`gear`)
+
+- Description: A cushioned cog clicks over one notch and the light sweeps across its face.
+- States: idle, turn
+- Keywords: preferences, settings, cog, configuration
+- Manifest: default import from `gerak/icons/gear`
+- Components: `Gear` and `GearIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="gear"></gerak-icon>`
+- shadcn: https://gerak.dev/r/gear.json
+
+### Gift (`gift`)
+
+- Description: The lid pops up, the ribbon flicks after it, and the paper box softly settles.
+- States: idle, unwrap
+- Keywords: present, reward, birthday, surprise
+- Manifest: default import from `gerak/icons/gift`
+- Components: `Gift` and `GiftIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="gift"></gerak-icon>`
+- shadcn: https://gerak.dev/r/gift.json
+
+### Refresh (`refresh`)
+
+- Description: A circular arrow snaps one crisp turn and rocks to a stop.
+- States: idle, turn
+- Keywords: reload, sync, update, retry, rotate
+- Manifest: default import from `gerak/icons/refresh`
+- Components: `Refresh` and `RefreshIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="refresh"></gerak-icon>`
+- shadcn: https://gerak.dev/r/refresh.json
+
+### Home (`home`)
+
+- Description: A roof drops onto its house, the body dips, and the door swings open and stays open.
+- States: idle, settle
+- Keywords: house, start, dashboard, landing, main
+- Manifest: default import from `gerak/icons/home`
+- Components: `Home` and `HomeIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="home"></gerak-icon>`
+- shadcn: https://gerak.dev/r/home.json
+
+### Sun (`sun`)
+
+- Description: The sun pulls in and blooms while its rays lift off and a sparkle rides the rim.
+- States: idle, shine
+- Keywords: light, theme, day, bright, warm
+- Manifest: default import from `gerak/icons/sun`
+- Components: `Sun` and `SunIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="sun"></gerak-icon>`
+- shadcn: https://gerak.dev/r/sun.json
+
+### Moon (`moon`)
+
+- Description: A crescent swings on its horn like a lantern while a small star lights up.
+- States: idle, night
+- Keywords: dark, night, theme, sleep, dim
+- Manifest: default import from `gerak/icons/moon`
+- Components: `Moon` and `MoonIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="moon"></gerak-icon>`
+- shadcn: https://gerak.dev/r/moon.json
+
+### Info (`info`)
+
+- Description: The dot hops off its stem and lands back while the disc absorbs the bounce.
+- States: idle, note
+- Keywords: about, details, note, notice
+- Manifest: default import from `gerak/icons/info`
+- Components: `Info` and `InfoIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="info"></gerak-icon>`
+- shadcn: https://gerak.dev/r/info.json
+
+### Warning (`warning`)
+
+- Description: The triangle shakes on its base while the exclamation drops and bounces still.
+- States: idle, alert
+- Keywords: alert, caution, danger, error
+- Manifest: default import from `gerak/icons/warning`
+- Components: `Warning` and `WarningIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="warning"></gerak-icon>`
+- shadcn: https://gerak.dev/r/warning.json
+
+### Help (`help`)
+
+- Description: The question mark nods while its dot taps a beat later.
+- States: idle, ask
+- Keywords: question, support, faq, learn
+- Manifest: default import from `gerak/icons/help`
+- Components: `Help` and `HelpIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="help"></gerak-icon>`
+- shadcn: https://gerak.dev/r/help.json
+
+### Calendar (`calendar`)
+
+- Description: The top page peels back from the spine and drops flat again.
+- States: idle, flip
+- Keywords: date, schedule, event, day
+- Manifest: default import from `gerak/icons/calendar`
+- Components: `Calendar` and `CalendarIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="calendar"></gerak-icon>`
+- shadcn: https://gerak.dev/r/calendar.json
+
+### User (`user`)
+
+- Description: The head nods and the shoulders settle a beat behind it.
+- States: idle, hello
+- Keywords: account, profile, person, avatar
+- Manifest: default import from `gerak/icons/user`
+- Components: `User` and `UserIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="user"></gerak-icon>`
+- shadcn: https://gerak.dev/r/user.json
+
+### Download (`download`)
+
+- Description: An arrow drops into the tray, which cushions it and settles.
+- States: idle, drop
+- Keywords: save, get, export, file
+- Manifest: default import from `gerak/icons/download`
+- Components: `Download` and `DownloadIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="download"></gerak-icon>`
+- shadcn: https://gerak.dev/r/download.json
+
+### Folder (`folder`)
+
+- Description: The tab lifts and the front flap peeks open before settling flat.
+- States: idle, peek
+- Keywords: directory, files, group, archive
+- Manifest: default import from `gerak/icons/folder`
+- Components: `Folder` and `FolderIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="folder"></gerak-icon>`
+- shadcn: https://gerak.dev/r/folder.json
+
+### Edit (`edit`)
+
+- Description: The pencil tips down onto the line and draws a short stroke.
+- States: idle, write
+- Keywords: write, pencil, compose, modify
+- Manifest: default import from `gerak/icons/edit`
+- Components: `Edit` and `EditIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="edit"></gerak-icon>`
+- shadcn: https://gerak.dev/r/edit.json
+
+### Filter (`filter`)
+
+- Description: The funnel tilts as the slider bars shift out of step.
+- States: idle, shift
+- Keywords: sort, funnel, refine, options
+- Manifest: default import from `gerak/icons/filter`
+- Components: `Filter` and `FilterIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="filter"></gerak-icon>`
+- shadcn: https://gerak.dev/r/filter.json
+
+### Menu (`menu`)
+
+- Description: The three bars settle out of step, then line back up.
+- States: idle, open
+- Keywords: hamburger, bars, navigation, options
+- Manifest: default import from `gerak/icons/menu`
+- Components: `Menu` and `MenuIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="menu"></gerak-icon>`
+- shadcn: https://gerak.dev/r/menu.json
+
+### Chat (`chat`)
+
+- Description: The bubble pops open and three typing dots answer in turn.
+- States: idle, typing
+- Keywords: message, comment, bubble, conversation, typing
+- Manifest: default import from `gerak/icons/chat`
+- Components: `Chat` and `ChatIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="chat"></gerak-icon>`
+- shadcn: https://gerak.dev/r/chat.json
+
+### Plus (`plus`)
+
+- Description: The cross draws itself on from the centre, then seats.
+- States: idle, added
+- Keywords: add, new, create, math, increase
+- Manifest: default import from `gerak/icons/plus`
+- Components: `Plus` and `PlusIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="plus"></gerak-icon>`
+- shadcn: https://gerak.dev/r/plus.json
+
+### Close (`close`)
+
+- Description: The X draws itself on from the centre, then seats.
+- States: idle, dismissed
+- Keywords: dismiss, x, cancel, exit, remove
+- Manifest: default import from `gerak/icons/close`
+- Components: `Close` and `CloseIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="close"></gerak-icon>`
+- shadcn: https://gerak.dev/r/close.json
+
+### Play and pause (`play-pause`)
+
+- Description: The play wedge folds into two bars and unfolds back.
+- States: paused, playing
+- Keywords: play, pause, media, toggle, start, stop
+- Manifest: default import from `gerak/icons/play-pause`
+- Components: `Play and pause` and `Play and pauseIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="play-pause"></gerak-icon>`
+- shadcn: https://gerak.dev/r/play-pause.json
+
+### Record (`record`)
+
+- Description: The record button latches into a stop square and springs back round.
+- States: idle, recording
+- Keywords: recording, capture, stop, red, voice
+- Manifest: default import from `gerak/icons/record`
+- Components: `Record` and `RecordIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="record"></gerak-icon>`
+- shadcn: https://gerak.dev/r/record.json
+
+### Skip next (`skip-next`)
+
+- Description: The wedge pulls back, glides into the bar, and the bar gives.
+- States: idle, skipped
+- Keywords: forward, next, skip, advance, track
+- Manifest: default import from `gerak/icons/skip-next`
+- Components: `Skip next` and `Skip nextIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="skip-next"></gerak-icon>`
+- shadcn: https://gerak.dev/r/skip-next.json
+
+### Phone (`phone`)
+
+- Description: The handset rocks into a single warm ring pulse, then settles quietly.
+- States: idle, ring
+- Keywords: call, handset, mobile, telephone, contact
+- Manifest: default import from `gerak/icons/phone`
+- Components: `Phone` and `PhoneIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="phone"></gerak-icon>`
+- shadcn: https://gerak.dev/r/phone.json
+
+### Megaphone (`megaphone`)
+
+- Description: The cone tilts forward and sends out a soft burst that ripples after it.
+- States: idle, announce
+- Keywords: announce, broadcast, loudspeaker, promotion, voice
+- Manifest: default import from `gerak/icons/megaphone`
+- Components: `Megaphone` and `MegaphoneIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="megaphone"></gerak-icon>`
+- shadcn: https://gerak.dev/r/megaphone.json

@@ -1,0 +1,227 @@
+import {
+  computed,
+  defineComponent,
+  h,
+  inject,
+  onBeforeUnmount,
+  provide,
+  ref,
+  watch,
+  type InjectionKey,
+  type PropType,
+  type Ref,
+} from 'vue';
+import { resolveOptions, type GerakOptions, type Trigger } from '../config';
+import type { Icon, IconStyle } from '../icon';
+import {
+  cancelAudio,
+  iconAttributes,
+  playIcon,
+  prepareIcon,
+  stopIcon,
+  type PlayOptions,
+} from '../runtime';
+import bell from '../icons/bell';
+import bookmark from '../icons/bookmark';
+import send from '../icons/send';
+import upload from '../icons/upload';
+import check from '../icons/check';
+import toggle from '../icons/toggle';
+import volume from '../icons/volume';
+import heart from '../icons/heart';
+import copy from '../icons/copy';
+import trash from '../icons/trash';
+import lock from '../icons/lock';
+import search from '../icons/search';
+import star from '../icons/star';
+import mail from '../icons/mail';
+import gear from '../icons/gear';
+import gift from '../icons/gift';
+import refresh from '../icons/refresh';
+import home from '../icons/home';
+import sun from '../icons/sun';
+import moon from '../icons/moon';
+import info from '../icons/info';
+import warning from '../icons/warning';
+import help from '../icons/help';
+import calendar from '../icons/calendar';
+import user from '../icons/user';
+import download from '../icons/download';
+import folder from '../icons/folder';
+import edit from '../icons/edit';
+import filter from '../icons/filter';
+import menu from '../icons/menu';
+import chat from '../icons/chat';
+import plus from '../icons/plus';
+import close from '../icons/plus';
+import playPause from '../icons/play-pause';
+import record from '../icons/record';
+import skipNext from '../icons/skip-next';
+import phone from '../icons/phone';
+import megaphone from '../icons/megaphone';
+
+const scope: InjectionKey<Ref<GerakOptions>> = Symbol('gerak');
+const props = {
+  sound: { type: Boolean, default: undefined },
+  volume: Number,
+  variant: String as PropType<IconStyle>,
+  trigger: String as PropType<Trigger>,
+  soundBaseUrl: String,
+};
+export const GerakProvider = defineComponent({
+  name: 'GerakProvider',
+  props,
+  setup(props, { slots }) {
+    const parent = inject(scope, ref({}));
+    provide(
+      scope,
+      computed(() => resolveOptions(parent.value, props)),
+    );
+    return () => slots.default?.();
+  },
+});
+
+function vueIcon(icon: Icon) {
+  return defineComponent({
+    name: `${icon.name}Icon`,
+    inheritAttrs: false,
+    props: {
+      ...props,
+      state: String,
+      size: Number,
+      label: String,
+      primaryColor: String,
+      accentColor: String,
+    },
+    setup(props, { attrs, expose }) {
+      const node = ref<SVGSVGElement>();
+      const parent = inject(scope, ref({}));
+      const options = computed(() => ({ ...props, ...resolveOptions(parent.value, props) }));
+      const play = (value?: string | PlayOptions) => {
+        if (node.value) playIcon(node.value, icon, options.value, value);
+      };
+      const stop = () => {
+        if (node.value) stopIcon(node.value);
+      };
+      expose({ play, stop });
+      onBeforeUnmount(stop);
+      watch(
+        () => [options.value.sound, options.value.volume, options.value.soundBaseUrl],
+        () => {
+          if (node.value) cancelAudio(node.value);
+          prepareIcon(icon, options.value);
+        },
+        { immediate: true },
+      );
+      watch(() => options.value.variant, stop);
+      watch(
+        () => props.state,
+        (state) => {
+          if (options.value.trigger !== 'manual') play({ state: state ?? icon.states[0] });
+        },
+        { flush: 'post' },
+      );
+      return () => {
+        const { style, ...attributes } = iconAttributes(icon, options.value);
+        return h('svg', {
+          ...attributes,
+          ...attrs,
+          style: [style, attrs.style],
+          ref: node,
+          innerHTML: icon.art(options.value.variant),
+          onClick: [
+            (e: MouseEvent) => {
+              if (!e.defaultPrevented && options.value.trigger === 'click') play({ gesture: true });
+            },
+            attrs.onClick,
+          ],
+          onPointerenter: [
+            (e: PointerEvent) => {
+              if (e.pointerType !== 'touch' && options.value.trigger === 'hover')
+                play({ sound: false });
+            },
+            attrs.onPointerenter,
+          ],
+        });
+      };
+    },
+  });
+}
+
+export const Bell = /* @__PURE__ */ vueIcon(bell);
+export const Bookmark = /* @__PURE__ */ vueIcon(bookmark);
+export const Send = /* @__PURE__ */ vueIcon(send);
+export const Upload = /* @__PURE__ */ vueIcon(upload);
+export const Check = /* @__PURE__ */ vueIcon(check);
+export const Toggle = /* @__PURE__ */ vueIcon(toggle);
+export const Volume = /* @__PURE__ */ vueIcon(volume);
+export const Heart = /* @__PURE__ */ vueIcon(heart);
+export const Copy = /* @__PURE__ */ vueIcon(copy);
+export const Trash = /* @__PURE__ */ vueIcon(trash);
+export const Lock = /* @__PURE__ */ vueIcon(lock);
+export const Search = /* @__PURE__ */ vueIcon(search);
+export const Star = /* @__PURE__ */ vueIcon(star);
+export const Mail = /* @__PURE__ */ vueIcon(mail);
+export const Gear = /* @__PURE__ */ vueIcon(gear);
+export const Gift = /* @__PURE__ */ vueIcon(gift);
+export const Refresh = /* @__PURE__ */ vueIcon(refresh);
+export const Home = /* @__PURE__ */ vueIcon(home);
+export const Sun = /* @__PURE__ */ vueIcon(sun);
+export const Moon = /* @__PURE__ */ vueIcon(moon);
+export const Info = /* @__PURE__ */ vueIcon(info);
+export const Warning = /* @__PURE__ */ vueIcon(warning);
+export const Help = /* @__PURE__ */ vueIcon(help);
+export const Calendar = /* @__PURE__ */ vueIcon(calendar);
+export const User = /* @__PURE__ */ vueIcon(user);
+export const Download = /* @__PURE__ */ vueIcon(download);
+export const Folder = /* @__PURE__ */ vueIcon(folder);
+export const Edit = /* @__PURE__ */ vueIcon(edit);
+export const Filter = /* @__PURE__ */ vueIcon(filter);
+export const Menu = /* @__PURE__ */ vueIcon(menu);
+export const Chat = /* @__PURE__ */ vueIcon(chat);
+export const Plus = /* @__PURE__ */ vueIcon(plus);
+export const Close = /* @__PURE__ */ vueIcon(close);
+export const PlayPause = /* @__PURE__ */ vueIcon(playPause);
+export const Record = /* @__PURE__ */ vueIcon(record);
+export const SkipNext = /* @__PURE__ */ vueIcon(skipNext);
+export const Phone = /* @__PURE */ vueIcon(phone);
+export const Megaphone = /* @__PURE__ */ vueIcon(megaphone);
+export {
+  Bell as BellIcon,
+  Bookmark as BookmarkIcon,
+  Send as SendIcon,
+  Upload as UploadIcon,
+  Check as CheckIcon,
+  Toggle as ToggleIcon,
+  Volume as VolumeIcon,
+  Heart as HeartIcon,
+  Copy as CopyIcon,
+  Trash as TrashIcon,
+  Lock as LockIcon,
+  Search as SearchIcon,
+  Star as StarIcon,
+  Mail as MailIcon,
+  Gear as GearIcon,
+  Gift as GiftIcon,
+  Refresh as RefreshIcon,
+  Home as HomeIcon,
+  Sun as SunIcon,
+  Moon as MoonIcon,
+  Info as InfoIcon,
+  Warning as WarningIcon,
+  Help as HelpIcon,
+  Calendar as CalendarIcon,
+  User as UserIcon,
+  Download as DownloadIcon,
+  Folder as FolderIcon,
+  Edit as EditIcon,
+  Filter as FilterIcon,
+  Menu as MenuIcon,
+  Chat as ChatIcon,
+  Plus as PlusIcon,
+  Close as CloseIcon,
+  PlayPause as PlayPauseIcon,
+  Record as RecordIcon,
+  SkipNext as SkipNextIcon,
+  Megaphone as MegaphoneIcon,
+};

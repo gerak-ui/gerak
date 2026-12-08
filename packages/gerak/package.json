@@ -1,0 +1,149 @@
+{
+  "name": "gerak",
+  "version": "0.1.0",
+  "description": "Original, themeable animated SVG icons with optional sound",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gerak-ui/gerak.git",
+    "directory": "packages/gerak"
+  },
+  "homepage": "https://github.com/gerak-ui/gerak#readme",
+  "bugs": {
+    "url": "https://github.com/gerak-ui/gerak/issues"
+  },
+  "keywords": [
+    "animated-icons",
+    "svg",
+    "web-animations",
+    "react",
+    "vue",
+    "svelte",
+    "web-components",
+    "sound-effects"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react/index.d.ts",
+        "default": "./dist/react/index.js"
+      },
+      "require": {
+        "types": "./dist/react/index.d.cts",
+        "default": "./dist/react/index.cjs"
+      }
+    },
+    "./element": {
+      "import": {
+        "types": "./dist/element/index.d.ts",
+        "default": "./dist/element/index.js"
+      },
+      "require": {
+        "types": "./dist/element/index.d.cts",
+        "default": "./dist/element/index.cjs"
+      }
+    },
+    "./vue": {
+      "import": {
+        "types": "./dist/vue/index.d.ts",
+        "default": "./dist/vue/index.js"
+      },
+      "require": {
+        "types": "./dist/vue/index.d.cts",
+        "default": "./dist/vue/index.cjs"
+      }
+    },
+    "./svelte": {
+      "svelte": {
+        "types": "./dist/svelte-components/index.d.ts",
+        "default": "./dist/svelte-components/index.js"
+      },
+      "import": {
+        "types": "./dist/svelte/index.d.ts",
+        "default": "./dist/svelte/index.js"
+      },
+      "require": {
+        "types": "./dist/svelte/index.d.cts",
+        "default": "./dist/svelte/index.cjs"
+      }
+    },
+    "./svelte/action": {
+      "import": {
+        "types": "./dist/svelte/index.d.ts",
+        "default": "./dist/svelte/index.js"
+      },
+      "require": {
+        "types": "./dist/svelte/index.d.cts",
+        "default": "./dist/svelte/index.cjs"
+      }
+    },
+    "./icons/*": {
+      "import": {
+        "types": "./dist/icons/*.d.ts",
+        "default": "./dist/icons/*.js"
+      },
+      "require": {
+        "types": "./dist/icons/*.d.cts",
+        "default": "./dist/icons/*.cjs"
+      }
+    },
+    "./sounds": {
+      "import": {
+        "types": "./dist/sounds/index.d.ts",
+        "default": "./dist/sounds/index.js"
+      },
+      "require": {
+        "types": "./dist/sounds/index.d.cts",
+        "default": "./dist/sounds/index.cjs"
+      }
+    },
+    "./sounds/*": {
+      "import": {
+        "types": "./dist/sounds/*.d.ts",
+        "default": "./dist/sounds/*.js"
+      },
+      "require": {
+        "types": "./dist/sounds/*.d.cts",
+        "default": "./dist/sounds/*.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "vue": ">=3.3",
+    "svelte": ">=4"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "prepack": "npm run build"
+  }
+}

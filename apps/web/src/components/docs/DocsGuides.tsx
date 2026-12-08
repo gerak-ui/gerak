@@ -1,0 +1,288 @@
+import { useState } from 'react';
+import { Tabs } from '@base-ui/react/tabs';
+import { getIcon, iconNames, type IconStyle } from 'gerak';
+import { GerakProvider } from 'gerak/react';
+import { CodeBlock, CopyCode, CopyPage, TabList, TryIcon, Variants } from '@/components/ui';
+import { guides, type Guide } from '@/data/guideCatalog';
+import { registry } from '@/data/library';
+import { docsCodeLanguage } from '@/utils/docsMarkdown';
+
+const snippets = {
+  React: `import { useRef } from "react";
+import { Bell, GerakProvider, type GerakHandle } from "gerak/react";
+import { registerAllSounds } from "gerak/sounds";
+
+registerAllSounds();
+
+export function Notifications() {
+  const bell = useRef<GerakHandle>(null);
+  return (
+    <GerakProvider sound volume={0.45}>
+      <button aria-label="Ring the bell" onClick={() => bell.current?.play()}>
+        <Bell ref={bell} trigger="manual" />
+      </button>
+    </GerakProvider>
+  );
+}`,
+  Vue: `<script setup>
+import { ref } from "vue";
+import { Bell, GerakProvider } from "gerak/vue";
+import { registerAllSounds } from "gerak/sounds";
+registerAllSounds();
+const bell = ref(null);
+</script>
+
+<template>
+  <GerakProvider sound :volume="0.45">
+    <button aria-label="Ring the bell" @click="bell?.play()">
+      <Bell ref="bell" trigger="manual" />
+    </button>
+  </GerakProvider>
+</template>`,
+  Svelte: `<script>
+  import { Bell, GerakProvider } from "gerak/svelte";
+  import { registerAllSounds } from "gerak/sounds";
+  registerAllSounds();
+  let bell;
+</script>
+
+<GerakProvider sound volume={0.45}>
+  <button aria-label="Ring the bell" on:click={() => bell?.play()}>
+    <Bell bind:this={bell} trigger="manual" />
+  </button>
+</GerakProvider>`,
+  Vanilla: `<button id="ring" aria-label="Ring the bell">
+  <gerak-icon name="bell" trigger="manual"></gerak-icon>
+</button>
+<script type="module">
+  import { defineGerakElement, gerak } from "gerak/element";
+  import { registerAllSounds } from "gerak/sounds";
+  defineGerakElement();
+  registerAllSounds();
+  gerak.set({ sound: true, volume: 0.45 });
+  const button = document.querySelector("#ring");
+  button.addEventListener("click", () => button.firstElementChild.play());
+</script>`,
+};
+type Framework = keyof typeof snippets;
+
+export function GuideContent({ guide, audible }: { guide: Guide; audible: boolean }) {
+  const [volume, setVolume] = useState(0.45);
+  const [sound, setSound] = useState(true);
+  const [variant, setVariant] = useState<IconStyle>('duotone');
+  return (
+    <>
+      <div className="eyebrow">GUIDES</div>
+      <div className="docs-page-heading">
+        <h1>{guides[guide].title}</h1>
+        <CopyPage path={`/docs/#${guide}`} prompt="Help me use this Gerak guide." />
+      </div>
+      <p className="docs-intro">{guides[guide].summary}</p>
+      {guide === 'api' && (
+        <>
+          <section aria-labelledby="icon-props-heading">
+            <h2 id="icon-props-heading">Props</h2>
+            <dl className="icon-props">
+              <div>
+                <dt>state</dt>
+                <dd>
+                  Icon-specific. Pick a state in the <a href="/library/">Library inspector</a>.
+                </dd>
+              </div>
+              <div>
+                <dt>variant</dt>
+                <dd>duotone (default), outline, or solid.</dd>
+              </div>
+              <div>
+                <dt>size</dt>
+                <dd>24 px by default.</dd>
+              </div>
+              <div>
+                <dt>trigger</dt>
+                <dd>click (default), hover, manual, or state. Hover is silent.</dd>
+              </div>
+              <div>
+                <dt>sound / volume</dt>
+                <dd>Sound is off by default; volume defaults to 0.45.</dd>
+              </div>
+              <div>
+                <dt>primaryColor / accentColor</dt>
+                <dd>Override the inherited CSS color tokens.</dd>
+              </div>
+              <div>
+                <dt>label</dt>
+                <dd>Decorative by default. Add a label to expose the icon as an image.</dd>
+              </div>
+            </dl>
+          </section>
+          <section aria-labelledby="icon-playback-heading">
+            <h2 id="icon-playback-heading">Playback</h2>
+            <p>
+              Use a containing button for keyboard access. Set <code>trigger="manual"</code> and
+              call <code>play()</code> from its click handler. Pass a state to play that pose; call{' '}
+              <code>stop()</code> to stop playback.
+            </p>
+            <p>
+              Per-icon settings override the nearest provider. Reduced motion skips animation
+              without hiding the selected state. See <a href="#install">Quick Start</a> for
+              framework examples and <a href="#sound">Sound &amp; Motion</a> for audio setup.
+            </p>
+          </section>
+        </>
+      )}
+      {guide === 'install' && (
+        <section aria-label="Install and try Gerak">
+          <div className="install">
+            <CodeBlock
+              code="bun add gerak"
+              copyLabel="Copy install command"
+              markdownLanguage="sh"
+              inline
+            />
+          </div>
+          <div className="doc-example">
+            <TryIcon name="bell" size={34} className="button" label="Try the quick-start bell" />
+            <span data-markdown>Try the bell, then copy the example for your framework.</span>
+          </div>
+          <Tabs.Root defaultValue="React" className="code-box docs-code">
+            <TabList label="Framework" values={Object.keys(snippets)} />
+            {(Object.keys(snippets) as Framework[]).map((framework) => (
+              <Tabs.Panel key={framework} value={framework} className="snippet" keepMounted>
+                <pre
+                  tabIndex={0}
+                  aria-label={`${framework} quick start`}
+                  data-markdown-heading={framework}
+                  data-language={docsCodeLanguage[framework]}
+                >
+                  <code>{snippets[framework]}</code>
+                </pre>
+                <CopyCode text={snippets[framework]} label="Copy example" iconOnly />
+              </Tabs.Panel>
+            ))}
+          </Tabs.Root>
+          <p>
+            Use a bundler or import map for bare imports. Names like <code>Bell</code> and{' '}
+            <code>BellIcon</code> are aliases. A component’s settings override its nearest provider;
+            Vanilla uses <code>gerak.set()</code>.
+          </p>
+        </section>
+      )}
+      {guide === 'sound' && (
+        <section aria-label="Sound and motion demo">
+          <p>
+            The SDK is silent by default. Opt in with <code>sound</code> and call{' '}
+            <code>registerAllSounds()</code> to register the bundled recordings. Use{' '}
+            <code>volume</code> from 0 to 1; synthesized cues cover unavailable recordings.
+          </p>
+          <GerakProvider sound={sound && audible} volume={volume}>
+            <div className="doc-example">
+              <TryIcon name="check" size={34} className="button" label="Play sound demo" />
+              <button
+                type="button"
+                className="button compact"
+                aria-pressed={sound && audible}
+                disabled={!audible}
+                onClick={() => setSound(!sound)}
+              >
+                {!audible ? 'Site sound off' : sound ? 'Demo sound on' : 'Demo sound off'}
+              </button>
+              <label>
+                Volume{' '}
+                <input
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.05}
+                  value={volume}
+                  onChange={(event) => setVolume(Number(event.target.value))}
+                />{' '}
+                <output>{volume.toFixed(2)}</output>
+              </label>
+            </div>
+          </GerakProvider>
+          <p>
+            Icons play on click by default, not hover. Use <code>trigger="manual"</code> and call{' '}
+            <code>play()</code> from a button so keyboard activation works.{' '}
+            <code>prefers-reduced-motion</code> skips animation; an explicit state still renders.
+          </p>
+        </section>
+      )}
+      {guide === 'styles' && (
+        <section aria-label="Style demo">
+          <p>
+            Primary defaults to Gerak blue (<code>#00B2FF</code>). Set <code>--gerak-primary</code>{' '}
+            and <code>--gerak-accent</code> with CSS, Tailwind utilities, or the adapter color
+            props. Leave the accent unset for a tint of the primary color.
+          </p>
+          <Variants variant={variant} setVariant={setVariant}>
+            {(tabs, panel) => (
+              <div className="doc-example">
+                {tabs}
+                {panel(
+                  <TryIcon
+                    name="bookmark"
+                    size={36}
+                    variant={variant}
+                    className="button"
+                    label="Play style demo"
+                  />,
+                )}
+              </div>
+            )}
+          </Variants>
+          <pre tabIndex={0} data-language="tsx">
+            <code>{`<Bookmark variant="${variant}"\n  className="[--gerak-primary:#00B2FF] [--gerak-accent:#baeaff]" />`}</code>
+          </pre>
+        </section>
+      )}
+      {guide === 'shadcn' && (
+        <section aria-label="Registry commands">
+          <p>Use shadcn to add each icon to your project as an editable React component.</p>
+          <div className="registry-list">
+            {iconNames.map((name) => (
+              <div key={name}>
+                <TryIcon name={name} size={20} className="button compact" />
+                <span>{getIcon(name).name}</span>
+                <CopyCode
+                  text={registry(name)}
+                  label={`Copy ${getIcon(name).name} command`}
+                  iconOnly
+                />
+                <pre hidden data-language="sh" data-markdown-heading={getIcon(name).name}>
+                  <code>{registry(name)}</code>
+                </pre>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+      {guide === 'custom' && (
+        <section aria-label="Build a custom icon">
+          <div className="doc-example">
+            <TryIcon name="upload" className="button" label="Play upload example" />
+            <span data-markdown>Split the tray and arrow into separate moving layers.</span>
+          </div>
+          <ol>
+            <li>
+              Draw an original 24×24 SVG with a clear silhouette and named{' '}
+              <code>data-rig-layer</code> groups.
+            </li>
+            <li>
+              Anchor each moving group in SVG coordinates. Author short click-triggered tracks and
+              keep a recognizable reduced-motion pose.
+            </li>
+            <li>
+              Bring any short MP3 you have permission to share, map it as an <code>effectUrl</code>{' '}
+              on the first cue, and keep a synthetic fallback.
+            </li>
+          </ol>
+          <p>
+            <a href="https://github.com/gerak-ui/gerak/blob/main/CONTRIBUTING.md">
+              Read the contribution guide ↗
+            </a>
+          </p>
+        </section>
+      )}
+    </>
+  );
+}

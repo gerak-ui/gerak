@@ -1,0 +1,37 @@
+{
+  "name": "gerak-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p packages/gerak && tsc --noEmit -p apps/web",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build": "npm run build:registry && npm run build:llms && npm run build -w gerak && npm run build -w @gerak/web",
+    "build:llms": "node scripts/build-llms.ts",
+    "build:sounds": "node scripts/build-sounds.ts",
+    "build:registry": "node scripts/build-registry.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "esbuild": "^0.25.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-svelte": "^4.2.0",
+    "svelte": "^5.0.0",
+    "tsup": "^9.0.0",
+    "typescript": "~5.8.3",
+    "vite": "^6.4.0",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.0"
+  }
+}

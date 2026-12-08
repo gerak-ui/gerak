@@ -1,0 +1,130 @@
+'use client';
+
+import { createElement, forwardRef } from 'react';
+import { GerakProvider, IconView, reactIcon, type GerakIconProps } from '../ReactIcon';
+import { getIcon, type IconName } from '../icons';
+import type { GerakHandle } from '../runtime';
+import bell from '../icons/bell';
+import bookmark from '../icons/bookmark';
+import send from '../icons/send';
+import upload from '../icons/upload';
+import check from '../icons/check';
+import toggle from '../icons/toggle';
+import volume from '../icons/volume';
+import heart from '../icons/heart';
+import copy from '../icons/copy';
+import trash from '../icons/trash';
+import lock from '../icons/lock';
+import search from '../icons/search';
+import star from '../icons/star';
+import mail from '../icons/mail';
+import gear from '../icons/gear';
+import gift from '../icons/gift';
+import refresh from '../icons/refresh';
+import home from '../icons/home';
+import sun from '../icons/sun';
+import moon from '../icons/moon';
+import info from '../icons/info';
+import warning from '../icons/warning';
+import help from '../icons/help';
+import calendar from '../icons/calendar';
+import user from '../icons/user';
+import download from '../icons/download';
+import folder from '../icons/folder';
+import edit from '../icons/edit';
+import filter from '../icons/filter';
+import menu from '../icons/menu';
+import chat from '../icons/chat';
+import plus from '../icons/plus';
+import close from '../icons/plus';
+import playPause from '../icons/play-pause';
+import record from '../icons/record';
+import skipNext from '../icons/skip-next';
+import phone from '../icons/phone';
+import megaphone from '../icons/megaphone';
+
+export { GerakProvider, IconView, reactIcon, type GerakIconProps, type GerakHandle };
+export const Bell = /* @__PURE__ */ reactIcon(bell);
+export const Bookmark = /* @__PURE__ */ reactIcon(bookmark);
+export const Send = /* @__PURE__ */ reactIcon(send);
+export const Upload = /* @__PURE__ */ reactIcon(upload);
+export const Check = /* @__PURE__ */ reactIcon(check);
+export const Toggle = /* @__PURE__ */ reactIcon(toggle);
+export const Volume = /* @__PURE__ */ reactIcon(volume);
+export const Heart = /* @__PURE__ */ reactIcon(heart);
+export const Copy = /* @__PURE__ */ reactIcon(copy);
+export const Trash = /* @__PURE__ */ reactIcon(trash);
+export const Lock = /* @__PURE__ */ reactIcon(lock);
+export const Search = /* @__PURE__ */ reactIcon(search);
+export const Star = /* @__PURE__ */ reactIcon(star);
+export const Mail = /* @__PURE__ */ reactIcon(mail);
+export const Gear = /* @__PURE__ */ reactIcon(gear);
+export const Gift = /* @__PURE__ */ reactIcon(gift);
+export const Refresh = /* @__PURE__ */ reactIcon(refresh);
+export const Home = /* @__PURE__ */ reactIcon(home);
+export const Sun = /* @__PURE__ */ reactIcon(sun);
+export const Moon = /* @__PURE__ */ reactIcon(moon);
+export const Info = /* @__PURE__ */ reactIcon(info);
+export const Warning = /* @__PURE__ */ reactIcon(warning);
+export const Help = /* @__PURE__ */ reactIcon(help);
+export const Calendar = /* @__PURE__ */ reactIcon(calendar);
+export const User = /* @__PURE__ */ reactIcon(user);
+export const Download = /* @__PURE__ */ reactIcon(download);
+export const Folder = /* @__PURE__ */ reactIcon(folder);
+export const Edit = /* @__PURE__ */ reactIcon(edit);
+export const Filter = /* @__PURE__ */ reactIcon(filter);
+export const Menu = /* @__PURE__ */ reactIcon(menu);
+export const Chat = /* @__PURE__ */ reactIcon(chat);
+export const Plus = /* @__PURE__ */ reactIcon(plus);
+export const Close = /* @__PURE__ */ reactIcon(close);
+export const PlayPause = /* @__PURE__ */ reactIcon(playPause);
+export const Record = /* @__PURE__ */ reactIcon(record);
+export const SkipNext = /* @__PURE__ */ reactIcon(skipNext);
+export const Phone = /* @__PURE__ */ reactIcon(phone);
+export const Megaphone = /* @__PURE__ */ reactIcon(megaphone);
+export {
+  Bell as BellIcon,
+  Bookmark as BookmarkIcon,
+  Send as SendIcon,
+  Upload as UploadIcon,
+  Check as CheckIcon,
+  Toggle as ToggleIcon,
+  Volume as VolumeIcon,
+  Heart as HeartIcon,
+  Copy as CopyIcon,
+  Trash as TrashIcon,
+  Lock as LockIcon,
+  Search as SearchIcon,
+  Star as StarIcon,
+  Mail as MailIcon,
+  Gear as GearIcon,
+  Gift as GiftIcon,
+  Refresh as RefreshIcon,
+  Home as HomeIcon,
+  Sun as SunIcon,
+  Moon as MoonIcon,
+  Info as InfoIcon,
+  Warning as WarningIcon,
+  Help as HelpIcon,
+  Calendar as CalendarIcon,
+  User as UserIcon,
+  Download as DownloadIcon,
+  Folder as FolderIcon,
+  Edit as EditIcon,
+  Filter as FilterIcon,
+  Menu as MenuIcon,
+  Chat as ChatIcon,
+  Plus as PlusIcon,
+  Close as CloseIcon,
+  PlayPause as PlayPauseIcon,
+  Record as RecordIcon,
+  SkipNext as SkipNextIcon,
+  Phone as PhoneIcon,
+  Megaphone as MegaphoneIcon,
+};
+export const GerakIcon = /* @__PURE__ */ forwardRef<
+  GerakHandle,
+  GerakIconProps & { name: IconName }
+>(function GerakIcon({ name, ...props }, ref) {
+  return createElement(IconView, { ...props, icon: getIcon(name), ref });
+});
