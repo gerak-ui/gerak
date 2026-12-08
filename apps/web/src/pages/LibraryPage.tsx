@@ -175,7 +175,8 @@ export function LibraryPage({
   const browsing = useRef<HTMLElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
   const grid = useRef<HTMLDivElement>(null);
-  const tilePositions = useRef(new Map<Element, DOMRect>());
+  const tilePositions = useRef(new Map<Element, { left: number; top: number }>());
+  const tileMotions = useRef(new WeakMap<Element, Animation>());
   const inspectorTrigger = useRef<HTMLElement | null>(null);
   const skipNavigation = useRef(false);
   const [query, setQuery] = useState('');
@@ -186,21 +187,32 @@ export function LibraryPage({
   const [category, setCategory] = useState<(typeof categories)[number]>('All');
   const hasPro = proIcons.length > 0;
   useLayoutEffect(() => {
-    const tiles = Array.from(grid.current?.children ?? []);
-    const next = new Map<Element, DOMRect>();
+    const container = grid.current;
+    const tiles = Array.from(container?.children ?? []);
+    const next = new Map<Element, { left: number; top: number }>();
+    const origin = container?.getBoundingClientRect();
     const animate = matchMedia('(prefers-reduced-motion: no-preference)').matches;
     for (const tile of tiles) {
+      tileMotions.current.get(tile)?.cancel();
       const rect = tile.getBoundingClientRect();
       const previous = tilePositions.current.get(tile);
-      next.set(tile, rect);
+      const position = {
+        left: rect.left - (origin?.left ?? 0),
+        top: rect.top - (origin?.top ?? 0),
+      };
+      next.set(tile, position);
       if (!animate || !previous || !(tile instanceof HTMLElement)) continue;
-      const x = previous.left - rect.left;
-      const y = previous.top - rect.top;
+      const x = previous.left - position.left;
+      const y = previous.top - position.top;
       if (Math.abs(x) < 1 && Math.abs(y) < 1) continue;
-      tile.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], {
-        duration: 200,
-        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-      });
+      const motion = tile.animate(
+        [{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }],
+        {
+          duration: 200,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        },
+      );
+      tileMotions.current.set(tile, motion);
     }
     tilePositions.current = next;
   }, [query, tier, category]);

@@ -1,7 +1,7 @@
 // Shared by every static entry, including the generated documentation page.
 export const siteUrl = 'https://gerak.dendiaa.com';
 export const siteDescription =
-  'Playful animated SVG icons with soft, tactile sounds. Explore Gerak, customize your icons, and copy the code.';
+  'Free animated SVG icons for React, Vue, Svelte, and the web. Customize colors, choose from three styles, and add optional sound.';
 export const pages = {
   '/': { title: 'Icons in motion. | Gerak', description: siteDescription },
   '/library/': {
