@@ -681,7 +681,8 @@ a:is(:hover, :focus-visible) .highlighter-underline > svg {
   .home-header:has(~ main[data-home-entrance]) .topbar {
     animation: home-rise 520ms var(--ease-out) backwards;
   }
-  [data-home-entrance] :is(.home-title, .intro, .product-preview, .home-get-started, .pro) {
+  [data-home-entrance]
+    :is(.home-title, .intro, .product-preview, .home-get-started, .pro) {
     animation: home-rise 520ms var(--home-ease) backwards;
   }
   [data-home-entrance] .home-title {

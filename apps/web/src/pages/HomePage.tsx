@@ -133,10 +133,7 @@ export function HomePage({ settings }: { settings: ColorSettings }) {
       <section aria-label="Icon sampler">
         <h1 className="home-title">Icons in motion.</h1>
         <div className="home-sampler">
-          <p
-            className="play-annotation"
-            aria-hidden="true"
-          >
+          <p className="play-annotation" aria-hidden="true">
             <svg
               className="play-arrow"
               viewBox="0 0 46 32"

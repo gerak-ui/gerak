@@ -56,7 +56,7 @@ export const signatures = {
   'skip-next': gerakBlueColors,
   phone: gerakBlueColors,
   megaphone: gerakBlueColors,
-  'minus': gerakBlueColors,
+  minus: gerakBlueColors,
   'more-horizontal': gerakBlueColors,
   'clock-tick': gerakBlueColors,
   video: gerakBlueColors,

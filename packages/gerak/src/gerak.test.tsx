@@ -115,7 +115,6 @@ describe('original icon manifests', () => {
     expect(restingStyle(getIcon('bookmark'), 'saved')['--gerak-star-opacity']).toBe(1);
   });
 
-
   it('keeps outline stroke-only and solid structural art independent of accent opacity', () => {
     for (const name of iconNames) {
       const icon = getIcon(name);

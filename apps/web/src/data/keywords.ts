@@ -37,7 +37,7 @@ export const keywords = {
   'skip-next': ['forward', 'next', 'skip', 'advance', 'track'],
   phone: ['call', 'handset', 'mobile', 'telephone', 'contact'],
   megaphone: ['announce', 'broadcast', 'loudspeaker', 'promotion', 'voice'],
-  'minus': ['remove', 'subtract', 'decrease', 'delete', 'zoom out'],
+  minus: ['remove', 'subtract', 'decrease', 'delete', 'zoom out'],
   'more-horizontal': ['ellipsis', 'options', 'menu', 'dots', 'overflow'],
   'clock-tick': ['time', 'schedule', 'timer', 'watch', 'hour'],
   video: ['camera', 'record', 'film', 'movie', 'clip', 'call'],

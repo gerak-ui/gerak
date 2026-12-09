@@ -44,7 +44,7 @@ export const iconCategories = {
   'skip-next': 'Media',
   phone: 'Communication',
   megaphone: 'Communication',
-  'minus': 'Interface',
+  minus: 'Interface',
   'more-horizontal': 'Interface',
   'clock-tick': 'Interface',
   video: 'Media',

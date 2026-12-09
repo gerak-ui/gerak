@@ -84,6 +84,17 @@ it('finds Volume by mute and toggles its persistent pose', () => {
   expect(nextPose('volume', 'on')).toBe('off');
 });
 
+it.each([
+  ['chain', 'link', 'connect'],
+  ['forward', 'share', 'share'],
+  ['sheet', 'file', 'pat'],
+  ['approve', 'thumbs-up', 'approve'],
+  ['pushpin', 'pin', 'plant'],
+] as const)('includes %s in the Library', (query, name, pose) => {
+  expect(searchIcons(query)).toContain(name);
+  expect(nextPose(name)).toBe(pose);
+});
+
 it("finds the new icons by action and cycles Heart's like state", () => {
   expect(searchIcons('clipboard')).toEqual(['copy']);
   expect(searchIcons('reaction')).toEqual(['heart', 'thumbs-up']);
