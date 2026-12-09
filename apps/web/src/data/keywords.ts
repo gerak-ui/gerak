@@ -46,4 +46,5 @@ export const keywords = {
   share: ['send', 'export', 'forward', 'post'],
   file: ['document', 'page', 'paper', 'sheet'],
   'thumbs-up': ['approve', 'like', 'reaction', 'positive'],
+  pin: ['pushpin', 'attach', 'mark', 'board'],
 };

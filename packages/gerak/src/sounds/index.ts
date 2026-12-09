@@ -32,6 +32,7 @@ import minus from "./minus";
 import moon from "./moon";
 import moreHorizontal from "./more-horizontal";
 import phone from "./phone";
+import pin from "./pin";
 import playPause from "./play-pause";
 import plus from "./plus";
 import record from "./record";
@@ -57,7 +58,7 @@ import volume from "./volume";
 import warning from "./warning";
 import zap from "./zap";
 
-export { bell, bookmarkRemove2, bookmarkRemove, bookmarkSave2, bookmarkSave, calendar, chat, check, clockTick, close, copy, download, edit, file, filter, folder, gear, gift, heart, help, home, info, link2, link, lock, mail, megaphone, menu, minus, moon, moreHorizontal, phone, playPause, plus, record, refresh, search, send, share2, share, skipNext, star, sun, thumbsUp2, thumbsUp, toggleOff2, toggleOff, toggleOn2, toggleOn, trash, upload, user, video, volume, warning, zap };
+export { bell, bookmarkRemove2, bookmarkRemove, bookmarkSave2, bookmarkSave, calendar, chat, check, clockTick, close, copy, download, edit, file, filter, folder, gear, gift, heart, help, home, info, link2, link, lock, mail, megaphone, menu, minus, moon, moreHorizontal, phone, pin, playPause, plus, record, refresh, search, send, share2, share, skipNext, star, sun, thumbsUp2, thumbsUp, toggleOff2, toggleOff, toggleOn2, toggleOn, trash, upload, user, video, volume, warning, zap };
 export function registerAllSounds() {
   registerSound("bell", bell);
   registerSound("bookmark-remove-2", bookmarkRemove2);
@@ -91,6 +92,7 @@ export function registerAllSounds() {
   registerSound("moon", moon);
   registerSound("more-horizontal", moreHorizontal);
   registerSound("phone", phone);
+  registerSound("pin", pin);
   registerSound("play-pause", playPause);
   registerSound("plus", plus);
   registerSound("record", record);

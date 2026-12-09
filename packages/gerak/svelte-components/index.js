@@ -47,3 +47,4 @@ export { default as Link, default as LinkIcon } from './Link.svelte';
 export { default as Share, default as ShareIcon } from './Share.svelte';
 export { default as File, default as FileIcon } from './File.svelte';
 export { default as ThumbsUp, default as ThumbsUpIcon } from './ThumbsUp.svelte';
+export { default as Pin, default as PinIcon } from './Pin.svelte';

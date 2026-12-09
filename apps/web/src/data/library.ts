@@ -53,6 +53,7 @@ export const iconCategories = {
   share: 'Communication',
   file: 'Files & saving',
   'thumbs-up': 'Interface',
+  pin: 'Interface',
 } as const satisfies Record<IconName, string>;
 
 export const categories = ['All', ...new Set(Object.values(iconCategories))] as const;

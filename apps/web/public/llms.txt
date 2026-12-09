@@ -499,3 +499,13 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Components: `ThumbsUp` and `ThumbsUpIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
 - Vanilla: `<gerak-icon name="thumbs-up"></gerak-icon>`
 - shadcn: https://gerak.dev/r/thumbs-up.json
+
+### Pin (`pin`)
+
+- Description: A pushpin plants its point and its cap wobbles to rest.
+- States: idle, plant
+- Keywords: pushpin, attach, mark, board
+- Manifest: default import from `gerak/icons/pin`
+- Components: `Pin` and `PinIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="pin"></gerak-icon>`
+- shadcn: https://gerak.dev/r/pin.json

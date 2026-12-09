@@ -65,4 +65,5 @@ export const signatures = {
   share: gerakBlueColors,
   file: gerakBlueColors,
   'thumbs-up': gerakBlueColors,
+  pin: gerakBlueColors,
 } as const satisfies Record<IconName, Record<Theme, Colors>>;

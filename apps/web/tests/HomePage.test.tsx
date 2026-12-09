@@ -69,7 +69,7 @@ it.each([
   ['dark', '#55CBFF'],
 ] as const)('keeps all Library tiles Gerak blue in %s mode', (theme, accent) => {
   expect(tileStyles('/library/', theme)).toEqual(
-    Array(47).fill(`--gerak-primary:#00B2FF;--gerak-accent:${accent}`),
+    Array(48).fill(`--gerak-primary:#00B2FF;--gerak-accent:${accent}`),
   );
 });
 
