@@ -719,3 +719,33 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Components: `Sidebar` and `SidebarIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
 - Vanilla: `<gerak-icon name="sidebar"></gerak-icon>`
 - shadcn: https://gerak.dev/r/sidebar.json
+
+### Chevron Up (`chevron-up`)
+
+- Description: Two hinged arms flex as the upward chevron flips cleanly between closed and open.
+- States: closed, open
+- Keywords: collapse, up, accordion, disclosure, caret
+- Manifest: default import from `gerak/icons/chevron-up`
+- Components: `ChevronUp` and `ChevronUpIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="chevron-up"></gerak-icon>`
+- shadcn: https://gerak.dev/r/chevron-up.json
+
+### Chevron Left (`chevron-left`)
+
+- Description: Two hinged arms flex as the leftward chevron flips cleanly between closed and open.
+- States: closed, open
+- Keywords: back, previous, left, disclosure, caret
+- Manifest: default import from `gerak/icons/chevron-left`
+- Components: `ChevronLeft` and `ChevronLeftIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="chevron-left"></gerak-icon>`
+- shadcn: https://gerak.dev/r/chevron-left.json
+
+### Chevron Right (`chevron-right`)
+
+- Description: Two hinged arms flex as the rightward chevron flips cleanly between closed and open.
+- States: closed, open
+- Keywords: forward, next, right, disclosure, caret
+- Manifest: default import from `gerak/icons/chevron-right`
+- Components: `ChevronRight` and `ChevronRightIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="chevron-right"></gerak-icon>`
+- shadcn: https://gerak.dev/r/chevron-right.json

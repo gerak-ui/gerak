@@ -62,3 +62,6 @@ export { Icon as ChevronDown, Icon as ChevronDownIcon };
 export { Icon as Sort, Icon as SortIcon };
 export { Icon as LayoutGrid, Icon as LayoutGridIcon };
 export { Icon as Sidebar, Icon as SidebarIcon };
+export { Icon as ChevronUp, Icon as ChevronUpIcon };
+export { Icon as ChevronLeft, Icon as ChevronLeftIcon };
+export { Icon as ChevronRight, Icon as ChevronRightIcon };

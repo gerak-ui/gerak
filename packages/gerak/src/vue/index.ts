@@ -90,6 +90,9 @@ import chevronDown from '../icons/chevron-down';
 import sort from '../icons/sort';
 import layoutGrid from '../icons/layout-grid';
 import sidebar from '../icons/sidebar';
+import chevronUp from '../icons/chevron-up';
+import chevronLeft from '../icons/chevron-left';
+import chevronRight from '../icons/chevron-right';
 
 const scope: InjectionKey<Ref<GerakOptions>> = Symbol('gerak');
 const props = {
@@ -248,6 +251,9 @@ export const ChevronDown = /* @__PURE__ */ vueIcon(chevronDown);
 export const Sort = /* @__PURE__ */ vueIcon(sort);
 export const LayoutGrid = /* @__PURE__ */ vueIcon(layoutGrid);
 export const Sidebar = /* @__PURE__ */ vueIcon(sidebar);
+export const ChevronUp = /* @__PURE__ */ vueIcon(chevronUp);
+export const ChevronLeft = /* @__PURE__ */ vueIcon(chevronLeft);
+export const ChevronRight = /* @__PURE__ */ vueIcon(chevronRight);
 export {
   Bell as BellIcon,
   Bookmark as BookmarkIcon,
@@ -317,4 +323,7 @@ export {
   Sort as SortIcon,
   LayoutGrid as LayoutGridIcon,
   Sidebar as SidebarIcon,
+  ChevronUp as ChevronUpIcon,
+  ChevronLeft as ChevronLeftIcon,
+  ChevronRight as ChevronRightIcon,
 };

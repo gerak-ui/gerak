@@ -69,3 +69,6 @@ export { default as ChevronDown, default as ChevronDownIcon } from './ChevronDow
 export { default as Sort, default as SortIcon } from './Sort.svelte';
 export { default as LayoutGrid, default as LayoutGridIcon } from './LayoutGrid.svelte';
 export { default as Sidebar, default as SidebarIcon } from './Sidebar.svelte';
+export { default as ChevronUp, default as ChevronUpIcon } from './ChevronUp.svelte';
+export { default as ChevronLeft, default as ChevronLeftIcon } from './ChevronLeft.svelte';
+export { default as ChevronRight, default as ChevronRightIcon } from './ChevronRight.svelte';

@@ -109,6 +109,9 @@ describe('original icon manifests', () => {
       'sort',
       'layout-grid',
       'sidebar',
+      'chevron-up',
+      'chevron-left',
+      'chevron-right',
     ]);
     for (const name of iconNames) {
       const icon = getIcon(name);

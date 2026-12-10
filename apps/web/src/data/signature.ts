@@ -87,4 +87,7 @@ export const signatures = {
   sort: gerakBlueColors,
   'layout-grid': gerakBlueColors,
   sidebar: gerakBlueColors,
+  'chevron-up': gerakBlueColors,
+  'chevron-left': gerakBlueColors,
+  'chevron-right': gerakBlueColors,
 } as const satisfies Record<IconName, Record<Theme, Colors>>;

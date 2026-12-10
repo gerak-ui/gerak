@@ -66,6 +66,9 @@ import { chevronDown } from './icons/chevron-down';
 import { sort } from './icons/sort';
 import { layoutGrid } from './icons/layout-grid';
 import { sidebar } from './icons/sidebar';
+import { chevronUp } from './icons/chevron-up';
+import { chevronLeft } from './icons/chevron-left';
+import { chevronRight } from './icons/chevron-right';
 import type { Icon } from './icon';
 export {
   colorTokens,
@@ -146,6 +149,9 @@ export const icons = {
   sort,
   'layout-grid': layoutGrid,
   sidebar,
+  'chevron-up': chevronUp,
+  'chevron-left': chevronLeft,
+  'chevron-right': chevronRight,
 };
 export type IconName = keyof typeof icons;
 export const iconNames = Object.keys(icons) as IconName[];

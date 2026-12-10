@@ -68,4 +68,7 @@ export const keywords = {
   sort: ['order', 'ascending', 'descending', 'arrange', 'filter'],
   'layout-grid': ['grid', 'tiles', 'dashboard', 'cards', 'view'],
   sidebar: ['drawer', 'panel', 'navigation', 'layout', 'collapse'],
+  'chevron-up': ['collapse', 'up', 'accordion', 'disclosure', 'caret'],
+  'chevron-left': ['back', 'previous', 'left', 'disclosure', 'caret'],
+  'chevron-right': ['forward', 'next', 'right', 'disclosure', 'caret'],
 };

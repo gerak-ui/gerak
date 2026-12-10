@@ -75,7 +75,7 @@ it('keeps Overview as the starting page and mobile sheets closed initially', () 
   expect(library).toContain('aria-label="Scrollable categories"');
   expect(library).toMatch(/role="status" aria-live="polite" aria-atomic="true">\d+ icons shown/);
   expect(library).toContain('aria-label="Icon pages"');
-  expect(library).toContain(`1–48 of ${69 + proIcons.length}`);
+  expect(library).toContain(`1–48 of ${72 + proIcons.length}`);
   expect(library).not.toContain('role="dialog"');
   expect(renderPage('/library/', '#bell')).toContain('aria-label="Icon filters:');
 });
