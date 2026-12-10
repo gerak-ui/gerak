@@ -46,6 +46,9 @@ import { share } from './icons/share';
 import { file } from './icons/file';
 import { thumbsUp } from './icons/thumbs-up';
 import { pin } from './icons/pin';
+import { flag } from './icons/flag';
+import { externalLink } from './icons/external-link';
+import { list } from './icons/list';
 import type { Icon } from './icon';
 export {
   colorTokens,
@@ -106,6 +109,9 @@ export const icons = {
   file,
   'thumbs-up': thumbsUp,
   pin,
+  flag,
+  'external-link': externalLink,
+  list,
 };
 export type IconName = keyof typeof icons;
 export const iconNames = Object.keys(icons) as IconName[];

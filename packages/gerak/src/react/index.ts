@@ -53,6 +53,9 @@ import share from '../icons/share';
 import file from '../icons/file';
 import thumbsUp from '../icons/thumbs-up';
 import pin from '../icons/pin';
+import flag from '../icons/flag';
+import externalLink from '../icons/external-link';
+import list from '../icons/list';
 
 export { GerakProvider, IconView, reactIcon, type GerakIconProps, type GerakHandle };
 export const Bell = /* @__PURE__ */ reactIcon(bell);
@@ -104,6 +107,9 @@ export const Share = /* @__PURE__ */ reactIcon(share);
 export const File = /* @__PURE__ */ reactIcon(file);
 export const ThumbsUp = /* @__PURE__ */ reactIcon(thumbsUp);
 export const Pin = /* @__PURE__ */ reactIcon(pin);
+export const Flag = /* @__PURE__ */ reactIcon(flag);
+export const ExternalLink = /* @__PURE__ */ reactIcon(externalLink);
+export const List = /* @__PURE__ */ reactIcon(list);
 export {
   Bell as BellIcon,
   Bookmark as BookmarkIcon,
@@ -154,6 +160,9 @@ export {
   File as FileIcon,
   ThumbsUp as ThumbsUpIcon,
   Pin as PinIcon,
+  Flag as FlagIcon,
+  ExternalLink as ExternalLinkIcon,
+  List as ListIcon,
 };
 export const GerakIcon = /* @__PURE__ */ forwardRef<
   GerakHandle,

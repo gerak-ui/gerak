@@ -42,3 +42,6 @@ export { Icon as Share, Icon as ShareIcon };
 export { Icon as File, Icon as FileIcon };
 export { Icon as ThumbsUp, Icon as ThumbsUpIcon };
 export { Icon as Pin, Icon as PinIcon };
+export { Icon as Flag, Icon as FlagIcon };
+export { Icon as ExternalLink, Icon as ExternalLinkIcon };
+export { Icon as List, Icon as ListIcon };

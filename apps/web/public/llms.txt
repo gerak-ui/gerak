@@ -519,3 +519,33 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Components: `Pin` and `PinIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
 - Vanilla: `<gerak-icon name="pin"></gerak-icon>`
 - shadcn: https://gerak.dev/r/pin.json
+
+### Flag (`flag`)
+
+- Description: A flag unfurls from its mast and ripples to a rest.
+- States: idle, wave
+- Keywords: report, mark, pennant, milestone
+- Manifest: default import from `gerak/icons/flag`
+- Components: `Flag` and `FlagIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="flag"></gerak-icon>`
+- shadcn: https://gerak.dev/r/flag.json
+
+### ExternalLink (`external-link`)
+
+- Description: An arrow slips through an open frame and returns.
+- States: idle, open
+- Keywords: open, url, outbound, new tab
+- Manifest: default import from `gerak/icons/external-link`
+- Components: `ExternalLink` and `ExternalLinkIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="external-link"></gerak-icon>`
+- shadcn: https://gerak.dev/r/external-link.json
+
+### List (`list`)
+
+- Description: Rows slide into place and their bullets follow in a wave.
+- States: idle, align
+- Keywords: rows, bullets, items, view
+- Manifest: default import from `gerak/icons/list`
+- Components: `List` and `ListIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="list"></gerak-icon>`
+- shadcn: https://gerak.dev/r/list.json

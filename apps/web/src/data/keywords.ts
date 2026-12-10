@@ -48,4 +48,7 @@ export const keywords = {
   file: ['document', 'page', 'paper', 'sheet'],
   'thumbs-up': ['approve', 'like', 'reaction', 'positive'],
   pin: ['pushpin', 'attach', 'mark', 'board'],
+  flag: ['report', 'mark', 'pennant', 'milestone'],
+  'external-link': ['open', 'url', 'outbound', 'new tab'],
+  list: ['rows', 'bullets', 'items', 'view'],
 };

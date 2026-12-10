@@ -55,6 +55,9 @@ export const iconCategories = {
   file: 'Files & saving',
   'thumbs-up': 'Interface',
   pin: 'Interface',
+  flag: 'Interface',
+  'external-link': 'Interface',
+  list: 'Interface',
 } as const satisfies Record<IconName, string>;
 
 export const categories = ['All', ...new Set(Object.values(iconCategories))] as const;

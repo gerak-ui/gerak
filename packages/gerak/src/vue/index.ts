@@ -70,6 +70,9 @@ import share from '../icons/share';
 import file from '../icons/file';
 import thumbsUp from '../icons/thumbs-up';
 import pin from '../icons/pin';
+import flag from '../icons/flag';
+import externalLink from '../icons/external-link';
+import list from '../icons/list';
 
 const scope: InjectionKey<Ref<GerakOptions>> = Symbol('gerak');
 const props = {
@@ -208,6 +211,9 @@ export const Share = /* @__PURE__ */ vueIcon(share);
 export const File = /* @__PURE__ */ vueIcon(file);
 export const ThumbsUp = /* @__PURE__ */ vueIcon(thumbsUp);
 export const Pin = /* @__PURE__ */ vueIcon(pin);
+export const Flag = /* @__PURE__ */ vueIcon(flag);
+export const ExternalLink = /* @__PURE__ */ vueIcon(externalLink);
+export const List = /* @__PURE__ */ vueIcon(list);
 export {
   Bell as BellIcon,
   Bookmark as BookmarkIcon,
@@ -257,4 +263,7 @@ export {
   File as FileIcon,
   ThumbsUp as ThumbsUpIcon,
   Pin as PinIcon,
+  Flag as FlagIcon,
+  ExternalLink as ExternalLinkIcon,
+  List as ListIcon,
 };

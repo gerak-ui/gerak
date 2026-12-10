@@ -89,6 +89,9 @@ describe('original icon manifests', () => {
       'file',
       'thumbs-up',
       'pin',
+      'flag',
+      'external-link',
+      'list',
     ]);
     for (const name of iconNames) {
       const icon = getIcon(name);
@@ -115,6 +118,21 @@ describe('original icon manifests', () => {
     expect(restingStyle(getIcon('toggle'), 'on')['--gerak-thumb-transform']).toContain('8px');
     expect(restingStyle(getIcon('bookmark'), 'saved')['--gerak-star-opacity']).toBe(1);
   });
+
+  it.each([
+    ['flag', 'wave', ['mast', 'pennant']],
+    ['external-link', 'open', ['frame', 'arrow']],
+    ['list', 'align', ['rows', 'top', 'middle', 'bottom']],
+  ] as const)(
+    '%s has a replayable action with a recorded effect and fallback',
+    (name, state, layers) => {
+      const motion = getIcon(name).motion[state];
+      expect(Object.keys(motion.tracks)).toEqual(expect.arrayContaining([...layers]));
+      for (const layer of layers) expect(motion.tracks[layer].at(-1)?.[1]).toEqual({});
+      expect(motion.cues[0][1]).toBeTruthy();
+      expect(motion.cues[0][4]).toEqual(expect.objectContaining({ effectUrl: expect.anything() }));
+    },
+  );
 
   it('keeps outline stroke-only and solid structural art independent of accent opacity', () => {
     for (const name of iconNames) {
