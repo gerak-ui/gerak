@@ -555,7 +555,7 @@ a:is(:hover, :focus-visible) .highlighter-underline > svg {
 .docs .docs-article p a {
   @apply underline underline-offset-[3px];
 }
-.docs section {
+.docs section:not(.code-display) {
   @apply scroll-mt-4 border-t border-line py-5;
 }
 .docs section > p {
