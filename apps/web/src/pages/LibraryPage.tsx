@@ -159,7 +159,7 @@ function LibraryFilters({
         </h2>
         <ProgressiveBlur
           className="library-category-scroll [--progressive-blur-inset:4px] [--progressive-blur-surface:var(--bg)]"
-          contentClassName="library-category-list grid max-h-[260px] gap-[2px] overflow-y-auto pr-[2px] [scroll-padding-block:20px] [scrollbar-width:thin]"
+          contentClassName="library-category-list grid max-h-[390px] gap-[2px] overflow-y-auto pr-[2px] [scroll-padding-block:20px] [scrollbar-width:thin]"
           contentProps={{ role: 'region', 'aria-label': 'Scrollable categories' }}
           focusable
         >
