@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { GerakProvider } from 'gerak-ui/react';
 import { ColorPopover } from '@/components/ColorPopover';
 import { Colophon, SiteNav } from '@/components/ui';
+import { LaunchBanner } from '@/components/ui/LaunchBanner';
 import { legalLinks } from '@/data/legalLinks';
 import type { Theme } from '@/data/signature';
 import { DocsPage } from '@/pages/DocsPage';
@@ -59,6 +60,7 @@ export function App() {
       <a className="skip" href="#main">
         Skip to content
       </a>
+      {!docs && !library && !legal && <LaunchBanner />}
       <SiteNav
         page={docs ? 'docs' : library ? 'library' : legal ? 'legal' : 'home'}
         audible={audible}

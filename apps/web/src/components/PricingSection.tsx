@@ -87,7 +87,7 @@ export function PricingSection() {
               target="_blank"
               rel="noreferrer"
             >
-              Get @gerak-ui/pro <span aria-hidden="true">→</span>
+              Get Gerak Pro <span aria-hidden="true">→</span>
             </a>
           ) : (
             <button className="button w-full justify-center" type="button" disabled>

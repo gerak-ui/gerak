@@ -13,12 +13,14 @@
   <a href="https://gerak.dev"><strong>Website</strong></a> ·
   <a href="https://gerak.dev/library/"><strong>Icon Library</strong></a> ·
   <a href="https://gerak.dev/docs/"><strong>Docs</strong></a> ·
+  <a href="https://www.npmjs.com/package/gerak-ui"><strong>npm</strong></a> ·
   <a href="https://gerak.dev/llms.txt"><strong>llms.txt</strong></a>
 </p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/gerak-ui"><img src="https://img.shields.io/npm/v/gerak-ui.svg?color=00b2ff" alt="npm version" /></a>
   <a href="https://github.com/gerak-ui/gerak/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-18181b.svg" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/icons-72%20free-00b2ff.svg" alt="72 Free Icons" />
+  <img src="https://img.shields.io/badge/icons-72%20free-18181b.svg" alt="72 Free Icons" />
   <img src="https://img.shields.io/badge/dependencies-0-18181b.svg" alt="Zero Dependencies" />
 </p>
 

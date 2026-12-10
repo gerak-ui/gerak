@@ -1,4 +1,4 @@
-# gerak
+# gerak-ui
 
 Original animated SVG icons with optional tactile sound for React, Vue, Svelte, and the web.
 
