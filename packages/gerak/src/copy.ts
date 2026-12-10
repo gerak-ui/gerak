@@ -71,7 +71,7 @@ export function reactSnippet({
     .map((word) => word[0].toUpperCase() + word.slice(1))
     .join('');
   return [
-    `import { ${component} } from "gerak/react";`,
+    `import { ${component} } from "gerak-ui/react";`,
     '',
     `export function ${component}Example() {`,
     `  return <${component} state=${JSON.stringify(state)} size={${size}} primaryColor=${JSON.stringify(primaryColor)}` +

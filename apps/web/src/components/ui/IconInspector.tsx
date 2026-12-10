@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
 import { Tabs } from '@base-ui/react/tabs';
-import { getIcon, iconStyles, type Icon, type IconName, type IconStyle } from 'gerak';
-import { IconView, type GerakHandle } from 'gerak/react';
+import { getIcon, iconStyles, type Icon, type IconName, type IconStyle } from 'gerak-ui';
+import { IconView, type GerakHandle } from 'gerak-ui/react';
 import { example, formats, iconCategories, nextPose, type Format } from '@/data/library';
 import { useProAudition } from '@/data/proAuditions';
 import type { ProIconEntry } from '@/data/proCatalog';
+import { proOffer } from '@/data/proOffer';
 import { gerakBlue, gerakBlueColors, type Colors } from '@/data/signature';
 import { scrollToIconSection } from '@/utils/routes';
 import { ChromeIcon } from './ChromeIcon';
@@ -423,21 +424,39 @@ export function ProInspectorContent({
           aria-label="Pro availability"
         >
           <div className="inspector-pro-copy">
-            <strong className="text-[13px] font-semibold">Gerak Pro</strong>
-            <p className="mt-[3px] text-xs text-muted">All styles, colors, and code.</p>
+            <strong className="text-[13px] font-semibold">@gerak-ui/pro</strong>
+            <p className="mt-[3px] text-xs text-muted">
+              All styles, colors, code, private npm access, and lifetime updates.
+            </p>
           </div>
           <div className="inspector-pro-actions flex flex-wrap items-center justify-between gap-2">
             <p className="grid gap-[2px] text-xs">
-              <strong>From $19</strong>
-              <span className="text-[11px] text-muted">One-time payment</span>
+              <strong className="inline-flex items-baseline gap-1.5">
+                <span>{proOffer.launchPrice}</span>
+                <span className="font-mono text-[11px] font-normal text-muted/70 line-through">
+                  {proOffer.regularPrice}
+                </span>
+              </strong>
+              <span className="text-[11px] text-muted">One-time · {proOffer.badge}</span>
             </p>
-            <button
-              type="button"
-              className="button inspector-unlock min-h-9 cursor-not-allowed bg-soft text-xs text-muted"
-              disabled
-            >
-              Checkout coming soon
-            </button>
+            {proOffer.checkoutUrl ? (
+              <a
+                href={proOffer.checkoutUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="button strong inspector-unlock min-h-9 text-xs"
+              >
+                Get Pro <span aria-hidden="true">→</span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                className="button inspector-unlock min-h-9 cursor-not-allowed bg-soft text-xs text-muted"
+                disabled
+              >
+                Checkout coming soon
+              </button>
+            )}
           </div>
         </section>
         <InspectorLinks />

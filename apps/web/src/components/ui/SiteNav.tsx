@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Tooltip } from '@base-ui/react/tooltip';
-import { Toggle, Volume, type GerakHandle } from 'gerak/react';
+import { Toggle, Volume, type GerakHandle } from 'gerak-ui/react';
 import type { Theme } from '@/data/signature';
 import { ChromeIcon } from './ChromeIcon';
 import { GerakBrand } from './GerakBrand';

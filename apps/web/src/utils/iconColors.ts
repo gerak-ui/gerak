@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { IconName } from 'gerak';
+import type { IconName } from 'gerak-ui';
 import { gerakBlue, gerakBlueColors, type Colors, type Theme } from '@/data/signature';
 
 export const palettes = [

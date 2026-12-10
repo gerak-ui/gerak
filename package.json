@@ -15,7 +15,7 @@
     "test": "vitest run",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "build": "npm run build:registry && npm run build:llms && npm run build -w gerak && npm run build -w @gerak/web",
+    "build": "npm run build:registry && npm run build:llms && npm run build -w gerak-ui && npm run build -w @gerak/web",
     "build:llms": "node scripts/build-llms.ts",
     "build:sounds": "node scripts/build-sounds.ts",
     "build:registry": "node scripts/build-registry.ts"

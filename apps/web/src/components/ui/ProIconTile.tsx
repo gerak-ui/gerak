@@ -1,5 +1,5 @@
 import { useRef, type MouseEvent } from 'react';
-import { IconView, type GerakHandle } from 'gerak/react';
+import { IconView, type GerakHandle } from 'gerak-ui/react';
 import { CodeMark } from './CodeMark';
 import { ProPreviewImage } from './ProPreviewImage';
 import { useProAudition } from '@/data/proAuditions';

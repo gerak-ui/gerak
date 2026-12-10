@@ -1,6 +1,6 @@
 import { Dialog } from '@base-ui/react/dialog';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { getIcon, iconNames } from 'gerak';
+import { getIcon, iconNames } from 'gerak-ui';
 import { expect, it } from 'vitest';
 import { IconInspectorContent } from '../src/components/ui/IconInspector';
 import { formats } from '../src/data/library';

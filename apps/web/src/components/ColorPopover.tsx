@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { Popover } from '@base-ui/react/popover';
-import type { IconName } from 'gerak';
+import type { IconName } from 'gerak-ui';
 import { ChromeIcon } from '@/components/ui';
 import { palettes, type ColorSettings } from '@/utils/iconColors';
 

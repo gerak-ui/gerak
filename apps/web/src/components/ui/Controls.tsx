@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { Tabs } from '@base-ui/react/tabs';
-import { getIcon, iconStyles, type IconName, type IconStyle } from 'gerak';
-import { GerakIcon, type GerakHandle } from 'gerak/react';
+import { getIcon, iconStyles, type IconName, type IconStyle } from 'gerak-ui';
+import { GerakIcon, type GerakHandle } from 'gerak-ui/react';
 import { nextPose } from '@/data/library';
 import { TabList } from './TabList';
 

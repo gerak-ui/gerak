@@ -181,7 +181,7 @@ export function Colophon({
             </a>
             <a
               className={colLinkClass}
-              href="https://www.npmjs.com/package/gerak"
+              href="https://www.npmjs.com/package/gerak-ui"
               target="_blank"
               rel="noreferrer"
             >

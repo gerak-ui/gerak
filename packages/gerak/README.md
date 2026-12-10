@@ -9,12 +9,12 @@ Original animated SVG icons with optional tactile sound for React, Vue, Svelte, 
 ## Install
 
 ```sh
-npm install gerak
+npm install gerak-ui
 # or
-bun add gerak
+bun add gerak-ui
 ```
 
-Import `{ Bell, GerakProvider }` from `gerak/react`, or use `gerak/vue`, `gerak/svelte`, and `gerak/element`. Sound is opt-in and off by default.
+Import `{ Bell, GerakProvider }` from `gerak-ui/react`, or use `gerak-ui/vue`, `gerak-ui/svelte`, and `gerak-ui/element`. Sound is opt-in and off by default.
 
 ## License
 

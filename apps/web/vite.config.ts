@@ -54,9 +54,12 @@ export default defineConfig(({ command, isPreview }) => ({
       { find: /^@\//, replacement: `${resolve(root, 'src')}/` },
       ...(command === 'serve' && !isPreview
         ? [
-            { find: /^gerak\/(icons|sounds)\/([^/]+)$/, replacement: `${gerakSource}/$1/$2.ts` },
-            { find: /^gerak\/(react|sounds|element)$/, replacement: `${gerakSource}/$1/index.ts` },
-            { find: /^gerak$/, replacement: resolve(gerakSource, 'index.ts') },
+            { find: /^gerak-ui\/(icons|sounds)\/([^/]+)$/, replacement: `${gerakSource}/$1/$2.ts` },
+            {
+              find: /^gerak-ui\/(react|sounds|element)$/,
+              replacement: `${gerakSource}/$1/index.ts`,
+            },
+            { find: /^gerak-ui$/, replacement: resolve(gerakSource, 'index.ts') },
           ]
         : []),
     ],

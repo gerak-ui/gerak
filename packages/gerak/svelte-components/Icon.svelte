@@ -8,7 +8,7 @@
     prepareIcon,
     resolveOptions,
     stopIcon,
-  } from 'gerak/svelte/action';
+  } from 'gerak-ui/svelte/action';
 
   export let icon;
   export let sound = undefined;

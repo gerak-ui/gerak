@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { GerakProvider } from 'gerak/react';
+import { GerakProvider } from 'gerak-ui/react';
 import { ColorPopover } from '@/components/ColorPopover';
 import { Colophon, SiteNav } from '@/components/ui';
 import { legalLinks } from '@/data/legalLinks';

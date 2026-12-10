@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
-import { GerakIcon } from 'gerak/react';
+import { GerakIcon } from 'gerak-ui/react';
 import { commandSearch, type CommandSearchContext } from '@/utils/commandSearch';
 import { ChromeIcon } from './ChromeIcon';
 

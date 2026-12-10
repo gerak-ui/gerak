@@ -21,7 +21,7 @@ it('renders the structured landing footer with brand, links, and credit', () => 
   expect(footer).toContain('Icons in motion.');
   expect(footer).toContain('href="/library/"');
   expect(footer).toContain('href="/docs/"');
-  expect(footer).toContain('href="https://www.npmjs.com/package/gerak"');
+  expect(footer).toContain('href="https://www.npmjs.com/package/gerak-ui"');
   expect(footer).toContain('Dendi Anugerah');
 });
 

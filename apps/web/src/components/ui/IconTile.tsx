@@ -1,6 +1,6 @@
 import { useRef, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
-import { getIcon, type IconName, type IconStyle } from 'gerak';
-import type { GerakHandle } from 'gerak/react';
+import { getIcon, type IconName, type IconStyle } from 'gerak-ui';
+import type { GerakHandle } from 'gerak-ui/react';
 import { TryIcon } from './Controls';
 import type { Colors } from '@/data/signature';
 

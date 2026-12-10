@@ -18,11 +18,11 @@ it.each(['../../vite.config.ts', './vite.config.ts'])(
     expect(config.root + '/').toBe(appRoot);
     const resolve = config.createResolver();
     for (const [id, path] of Object.entries({
-      gerak: 'index.ts',
-      'gerak/react': 'react/index.ts',
-      'gerak/sounds': 'sounds/index.ts',
-      'gerak/element': 'element/index.ts',
-      'gerak/icons/bell': 'icons/bell.ts',
+      'gerak-ui': 'index.ts',
+      'gerak-ui/react': 'react/index.ts',
+      'gerak-ui/sounds': 'sounds/index.ts',
+      'gerak-ui/element': 'element/index.ts',
+      'gerak-ui/icons/bell': 'icons/bell.ts',
     })) {
       expect(await resolve(id, undefined, true)).toBe(source + path);
     }
@@ -38,7 +38,7 @@ it.each(['build', 'preview'] as const)('leaves package exports intact in %s', as
     'production',
     mode === 'preview',
   );
-  expect(await config.createResolver()('gerak/react', undefined, true)).toBeUndefined();
+  expect(await config.createResolver()('gerak-ui/react', undefined, true)).toBeUndefined();
 });
 
 it('uses the requested docs route rather than the dev fallback HTML path', async () => {

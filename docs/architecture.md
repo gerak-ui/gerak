@@ -10,7 +10,7 @@ See the root README for shipped commands and current API examples.
 
 ## 1. Repository & Package Structure
 
-Use a **single publishable npm package (`gerak`) with clean subpath exports** inside a Bun/pnpm workspace monorepo. One `bun add gerak` or `npm install gerak` gives every framework user the exact same core, with zero runtime dependencies and full tree-shaking.
+Use a **single publishable npm package (`gerak-ui`) with clean subpath exports** inside a Bun/pnpm workspace monorepo. One `bun add gerak-ui` or `npm install gerak-ui` gives every framework user the exact same core, with zero runtime dependencies and full tree-shaking.
 
 ```text
 gerak/
@@ -19,7 +19,7 @@ gerak/
 ├── README.md                    # Quickstart, API overview, links
 ├── CONTRIBUTING.md              # Icon authoring rules & SFX pipeline
 ├── packages/
-│   └── gerak/                   # Published to npm as "gerak"
+│   └── gerak/                   # Published to npm as "gerak-ui"
 │       ├── package.json         # exports map, "sideEffects": false, peerDeps optional
 │       ├── tsup.config.ts       # ESM + CJS + .d.ts per entrypoint
 │       └── src/
@@ -63,7 +63,7 @@ gerak/
 
 ```json
 {
-  "name": "gerak",
+  "name": "gerak-ui",
   "version": "0.1.0",
   "license": "MIT",
   "type": "module",
@@ -105,14 +105,14 @@ gerak/
 
 ---
 
-## 2. What Happens When a User Runs `bun add gerak` / `npm install gerak`
+## 2. What Happens When a User Runs `bun add gerak-ui` / `npm install gerak-ui`
 
-1. **Zero runtime dependencies**: Installs only `gerak` — no Framer Motion, GSAP, Lottie, or Lucide pulled into `node_modules`.
+1. **Zero runtime dependencies**: Installs only `gerak-ui` — no Framer Motion, GSAP, Lottie, or Lucide pulled into `node_modules`.
 2. **Short primary names + `*Icon` aliases**: Every icon is exported under its short name (such as `Bell` and `Copy`) with a corresponding `*Icon` alias (`BellIcon`, `CopyIcon`) for collision-free imports.
 3. **True tree-shaking**: `"sideEffects": false` + per-icon entrypoints mean importing `Bell` bundles only the shared WAAPI core (~2.5 kB gzip) + `bell` manifest (~1 kB gzip). Unused icons add **0 bytes**.
-4. **Zero audio overhead by default**: Audio clips are NOT bundled unless the user imports `gerak/sounds` (or a single sound like `gerak/sounds/bell`, ~6–11 kB). Users who only want visual motion pay **0 bytes** for audio.
+4. **Zero audio overhead by default**: Audio clips are NOT bundled unless the user imports `gerak-ui/sounds` (or a single sound like `gerak-ui/sounds/bell`, ~6–11 kB). Users who only want visual motion pay **0 bytes** for audio.
 5. **No broken `/sounds/*.mp3` 404s**:
-   - **Zero-config mode**: `import { registerAllSounds } from 'gerak/sounds'` registers compact base64/data-URI micro-MP3s directly in JS — works out of the box in Vite, Next.js, Remix, Astro, Cloudflare, or Storybook without copying static files.
+   - **Zero-config mode**: `import { registerAllSounds } from 'gerak-ui/sounds'` registers compact base64/data-URI micro-MP3s directly in JS — works out of the box in Vite, Next.js, Remix, Astro, Cloudflare, or Storybook without copying static files.
    - **Self-hosted / CDN mode**: Pass `soundBaseUrl="/sounds"` on `<GerakProvider>` or `gerak.set({ soundBaseUrl: '/sounds' })` to fetch MP3s lazily over HTTP on demand.
    - **Offline / SSR fallback**: If audio hasn't decoded yet or fails, the lightweight PCM fallback plays cleanly so clicks are never silently dropped.
 6. **Copy-paste with `shadcn add`**: Teams who prefer owning source code run:
@@ -133,8 +133,8 @@ Because the entire motion engine (pre-baked WAAPI springs) and audio engine (Web
 
 ```tsx
 import { useState } from 'react';
-import { Bell, Check, GerakProvider } from 'gerak/react';
-import { registerAllSounds } from 'gerak/sounds';
+import { Bell, Check, GerakProvider } from 'gerak-ui/react';
+import { registerAllSounds } from 'gerak-ui/sounds';
 
 registerAllSounds();
 
@@ -161,7 +161,7 @@ export function App() {
 }
 ```
 
-_(Drop-in `*Icon` aliases like `import { BellIcon, CheckIcon } from 'gerak/react'` work identically.)_
+_(Drop-in `*Icon` aliases like `import { BellIcon, CheckIcon } from 'gerak-ui/react'` work identically.)_
 
 ### Vanilla JS / HTML / Astro / HTMX (`<gerak-icon>` attributes + `gerak.set()`)
 
@@ -177,8 +177,8 @@ _(Drop-in `*Icon` aliases like `import { BellIcon, CheckIcon } from 'gerak/react
 <gerak-icon name="check" sound="false"></gerak-icon>
 
 <script type="module">
-  import { gerak } from 'gerak/element';
-  import { registerAllSounds } from 'gerak/sounds';
+  import { gerak } from 'gerak-ui/element';
+  import { registerAllSounds } from 'gerak-ui/sounds';
 
   registerAllSounds();
 
@@ -192,7 +192,7 @@ _(Drop-in `*Icon` aliases like `import { BellIcon, CheckIcon } from 'gerak/react
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { Bell, GerakProvider } from 'gerak/vue';
+import { Bell, GerakProvider } from 'gerak-ui/vue';
 
 const sound = ref(true);
 </script>
@@ -208,7 +208,7 @@ const sound = ref(true);
 
 ```svelte
 <script lang="ts">
-  import { Send, GerakProvider } from 'gerak/svelte';
+  import { Send, GerakProvider } from 'gerak-ui/svelte';
   let sound = true;
   let status: 'idle' | 'sending' | 'sent' = 'idle';
 </script>
@@ -278,7 +278,7 @@ iconRef.current?.stop();
   - Original 24×24 viewBox, 2px optical margin, 1.75px rounded strokes (`round` caps/joins) — **never derived from Lucide or third-party sets**.
   - Every moving part sits in a named `<g data-rig-layer="...">` with explicit SVG-space `transform-origin`.
   - Every icon ships all 3 variants (`duotone`, `outline`, `solid`) and meaningful click/state choreography (<= 700ms, 60fps WAAPI). Audio is optional.
-- **Release & versioning**: Changesets for semver releases to npm (`gerak`), automated bundle-size check, and TypeScript strict mode across all subpaths.
+- **Release & versioning**: Changesets for semver releases to npm (`gerak-ui`), automated bundle-size check, and TypeScript strict mode across all subpaths.
 
 ---
 

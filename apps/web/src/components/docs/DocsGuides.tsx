@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Tabs } from '@base-ui/react/tabs';
-import { getIcon, iconNames, type IconStyle } from 'gerak';
-import { GerakProvider } from 'gerak/react';
+import { getIcon, iconNames, type IconStyle } from 'gerak-ui';
+import { GerakProvider } from 'gerak-ui/react';
 import { CodeBlock, CopyCode, CopyPage, TabList, TryIcon, Variants } from '@/components/ui';
 import { guides, type Guide } from '@/data/guideCatalog';
 import { registry } from '@/data/library';
@@ -9,8 +9,8 @@ import { docsCodeLanguage } from '@/utils/docsMarkdown';
 
 const snippets = {
   React: `import { useRef } from "react";
-import { Bell, GerakProvider, type GerakHandle } from "gerak/react";
-import { registerAllSounds } from "gerak/sounds";
+import { Bell, GerakProvider, type GerakHandle } from "gerak-ui/react";
+import { registerAllSounds } from "gerak-ui/sounds";
 
 registerAllSounds();
 
@@ -26,8 +26,8 @@ export function Notifications() {
 }`,
   Vue: `<script setup>
 import { ref } from "vue";
-import { Bell, GerakProvider } from "gerak/vue";
-import { registerAllSounds } from "gerak/sounds";
+import { Bell, GerakProvider } from "gerak-ui/vue";
+import { registerAllSounds } from "gerak-ui/sounds";
 registerAllSounds();
 const bell = ref(null);
 </script>
@@ -40,8 +40,8 @@ const bell = ref(null);
   </GerakProvider>
 </template>`,
   Svelte: `<script>
-  import { Bell, GerakProvider } from "gerak/svelte";
-  import { registerAllSounds } from "gerak/sounds";
+  import { Bell, GerakProvider } from "gerak-ui/svelte";
+  import { registerAllSounds } from "gerak-ui/sounds";
   registerAllSounds();
   let bell;
 </script>
@@ -55,8 +55,8 @@ const bell = ref(null);
   <gerak-icon name="bell" trigger="manual"></gerak-icon>
 </button>
 <script type="module">
-  import { defineGerakElement, gerak } from "gerak/element";
-  import { registerAllSounds } from "gerak/sounds";
+  import { defineGerakElement, gerak } from "gerak-ui/element";
+  import { registerAllSounds } from "gerak-ui/sounds";
   defineGerakElement();
   registerAllSounds();
   gerak.set({ sound: true, volume: 0.45 });
@@ -138,7 +138,7 @@ export function GuideContent({ guide, audible }: { guide: Guide; audible: boolea
         <section aria-label="Install and try Gerak">
           <div className="install mt-5">
             <CodeBlock
-              code="bun add gerak"
+              code="bun add gerak-ui"
               copyLabel="Copy install command"
               markdownLanguage="sh"
               inline
@@ -180,6 +180,23 @@ export function GuideContent({ guide, audible }: { guide: Guide; audible: boolea
             <code>BellIcon</code> are aliases. A component’s settings override its nearest provider;
             Vanilla uses <code>gerak.set()</code>.
           </p>
+          <h2 id="pro-install">Installing @gerak-ui/pro</h2>
+          <p>
+            If you have a <code>@gerak-ui/pro</code> license key from Polar, add the private
+            registry to your project’s <code>.npmrc</code>:
+          </p>
+          <CodeBlock
+            code={`@gerak-ui:registry=https://registry.gerak.dev/\n//registry.gerak.dev/:_authToken=YOUR_POLAR_LICENSE_KEY`}
+            copyLabel="Copy .npmrc configuration"
+            markdownLanguage="ini"
+          />
+          <p>Then install the Pro pack alongside Core:</p>
+          <CodeBlock
+            code="npm install gerak-ui @gerak-ui/pro"
+            copyLabel="Copy Pro install command"
+            markdownLanguage="sh"
+            inline
+          />
         </section>
       )}
       {guide === 'sound' && (

@@ -8,8 +8,8 @@ import {
   type ReactNode,
 } from 'react';
 import { Menu } from '@base-ui/react/menu';
-import { getIcon, iconNames, iconStyles, type IconName, type IconStyle } from 'gerak';
-import { GerakIcon, type GerakHandle } from 'gerak/react';
+import { getIcon, iconNames, iconStyles, type IconName, type IconStyle } from 'gerak-ui';
+import { GerakIcon, type GerakHandle } from 'gerak-ui/react';
 import {
   ChromeIcon,
   CodeMark,

@@ -1,8 +1,8 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
 import { Tabs } from '@base-ui/react/tabs';
-import { getIcon, iconNames, type IconName, type IconStyle } from 'gerak';
-import { GerakProvider } from 'gerak/react';
+import { getIcon, iconNames, type IconName, type IconStyle } from 'gerak-ui';
+import { GerakProvider } from 'gerak-ui/react';
 import { IconDrawer } from '@/components/IconDrawer';
 import { PricingSection } from '@/components/PricingSection';
 import { ProductPreview } from '@/components/ProductPreview';
@@ -15,9 +15,9 @@ import alloLicense from '@/assets/fonts/Allo-OFL.txt?url';
 import caveatLicense from '@/assets/fonts/Caveat-OFL.txt?url';
 
 const commands = {
-  bun: 'bun add gerak',
-  npm: 'npm install gerak',
-  pnpm: 'pnpm add gerak',
+  bun: 'bun add gerak-ui',
+  npm: 'npm install gerak-ui',
+  pnpm: 'pnpm add gerak-ui',
   shadcn: registry('bell'),
 };
 const sampler = [
@@ -30,26 +30,26 @@ const sampler = [
 ] as const satisfies readonly IconName[];
 
 const usageSnippets = {
-  React: `import { Bell } from "gerak/react";
+  React: `import { Bell } from "gerak-ui/react";
 
 export default function App() {
   return <Bell size={24} sound />;
 }`,
   Vue: `<script setup>
-import { Bell } from "gerak/vue";
+import { Bell } from "gerak-ui/vue";
 </script>
 
 <template>
   <Bell :size="24" sound />
 </template>`,
   Svelte: `<script>
-  import { Bell } from "gerak/svelte";
+  import { Bell } from "gerak-ui/svelte";
 </script>
 
 <Bell size={24} sound />`,
   HTML: `<gerak-icon name="bell" size="24" sound></gerak-icon>
 <script type="module">
-  import { defineGerakElement } from "gerak/element";
+  import { defineGerakElement } from "gerak-ui/element";
   defineGerakElement();
 </script>`,
 } as const;
@@ -300,12 +300,6 @@ export function HomePage({ settings }: { settings: ColorSettings }) {
                     </button>
                   ))}
                 </div>
-                <TryIcon
-                  name="bell"
-                  size={16}
-                  className="grid size-[26px] place-items-center rounded-[6px] border border-line bg-panel hover:border-edge hover:bg-soft motion-safe:transition-transform motion-safe:duration-150 motion-safe:active:scale-95"
-                  label="Try Bell snippet live"
-                />
               </div>
             }
           />

@@ -1,4 +1,4 @@
-import type { IconName } from 'gerak';
+import type { IconName } from 'gerak-ui';
 
 export type Theme = 'light' | 'dark';
 export type Colors = readonly [string, string?];

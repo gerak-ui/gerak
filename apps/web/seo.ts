@@ -20,11 +20,11 @@ export const pages = {
   },
   '/terms/': {
     title: 'Terms | Gerak',
-    description: 'Gerak’s terms for using the site and buying @gerak/pro.',
+    description: 'Gerak’s terms for using the site and buying @gerak-ui/pro.',
   },
   '/license/': {
     title: 'License | Gerak',
-    description: 'The licenses for Gerak Core and @gerak/pro.',
+    description: 'The licenses for Gerak Core and @gerak-ui/pro.',
   },
 } as const;
 

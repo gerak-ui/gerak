@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Tabs } from '@base-ui/react/tabs';
-import { iconStyles, type IconStyle } from 'gerak';
-import { GerakIcon, type GerakHandle } from 'gerak/react';
+import { iconStyles, type IconStyle } from 'gerak-ui';
+import { GerakIcon, type GerakHandle } from 'gerak-ui/react';
 
 type Scenario = 'post' | 'settings';
 

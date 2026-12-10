@@ -34,8 +34,8 @@ const index = Object.entries(icons)
 - Description: ${icon.description}
 - States: ${icon.states.join(', ')}
 - Keywords: ${keywords[id].join(', ')}
-- Manifest: default import from \`gerak/icons/${id}\`
-- Components: \`${component}\` and \`${component}Icon\` from \`gerak/react\`, \`gerak/vue\`, or \`gerak/svelte\`
+- Manifest: default import from \`gerak-ui/icons/${id}\`
+- Components: \`${component}\` and \`${component}Icon\` from \`gerak-ui/react\`, \`gerak-ui/vue\`, or \`gerak-ui/svelte\`
 - Vanilla: \`<gerak-icon name="${id}"></gerak-icon>\`
 - shadcn: https://gerak.dev/r/${id}.json`;
   })
@@ -50,23 +50,23 @@ const content = `# Gerak
 ## Install
 
 \`\`\`sh
-bun add gerak
-npm i gerak
-pnpm add gerak
+bun add gerak-ui
+npm i gerak-ui
+pnpm add gerak-ui
 npx shadcn add https://gerak.dev/r/bell.json
 \`\`\`
 
 ## Usage
 
-- React: \`import { Bell, GerakProvider } from "gerak/react"\`; render \`<GerakProvider><Bell /></GerakProvider>\`.
-- Vue: \`import { Bell, GerakProvider } from "gerak/vue"\`; render \`<GerakProvider><Bell /></GerakProvider>\` in a template.
-- Svelte: \`import { Bell, GerakProvider } from "gerak/svelte"\`; render \`<GerakProvider><Bell /></GerakProvider>\` in a Svelte component.
-- Vanilla: \`import { defineGerakElement, gerak } from "gerak/element"\`; call \`defineGerakElement()\` and add \`<gerak-icon name="bell"></gerak-icon>\`. Use a bundler or import map for bare imports.
+- React: \`import { Bell, GerakProvider } from "gerak-ui/react"\`; render \`<GerakProvider><Bell /></GerakProvider>\`.
+- Vue: \`import { Bell, GerakProvider } from "gerak-ui/vue"\`; render \`<GerakProvider><Bell /></GerakProvider>\` in a template.
+- Svelte: \`import { Bell, GerakProvider } from "gerak-ui/svelte"\`; render \`<GerakProvider><Bell /></GerakProvider>\` in a Svelte component.
+- Vanilla: \`import { defineGerakElement, gerak } from "gerak-ui/element"\`; call \`defineGerakElement()\` and add \`<gerak-icon name="bell"></gerak-icon>\`. Use a bundler or import map for bare imports.
 - shadcn: Run the registry install command for the desired icon and import the copied component from \`components/icons/\`.
 
 ## Options
 
-- Sound is off by default in the SDK. Opt in with \`<GerakProvider sound volume={0.45}>\`, the icon's own options, or \`gerak.set({ sound: true, volume: 0.45 })\` for Vanilla. Call \`registerAllSounds()\` from \`gerak/sounds\` for the bundled recordings.
+- Sound is off by default in the SDK. Opt in with \`<GerakProvider sound volume={0.45}>\`, the icon's own options, or \`gerak.set({ sound: true, volume: 0.45 })\` for Vanilla. Call \`registerAllSounds()\` from \`gerak-ui/sounds\` for the bundled recordings.
 - Set \`--gerak-primary\` (defaults to \`#00B2FF\`) and \`--gerak-accent\` (optional, defaults to a tint of the primary color). Use \`variant="duotone"\`, \`"outline"\`, or \`"solid"\`, with \`size\` and \`state\` as needed.
 - For keyboard-friendly controls, use \`trigger="manual"\` and call the icon handle's \`play()\` from a button. Reduced motion skips animation without hiding explicit states.
 

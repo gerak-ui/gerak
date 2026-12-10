@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
-import { GerakIcon, type GerakHandle } from 'gerak/react';
-import type { IconName } from 'gerak';
+import { GerakIcon, type GerakHandle } from 'gerak-ui/react';
+import type { IconName } from 'gerak-ui';
 import { ChromeIcon } from './ChromeIcon';
 
 export function MobileSheet({

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getIcon, iconNames } from 'gerak';
+import { getIcon, iconNames } from 'gerak-ui';
 import { GuideContent } from '@/components/docs/DocsGuides';
 import {
   CommandPalette,

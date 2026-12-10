@@ -14,6 +14,6 @@ To add a Free icon:
 2. Register it in `packages/gerak/src/icons.ts`; add the short component and matching `*Icon` alias in React/Vue/Svelte. Include semantic poses, WAAPI tracks and tests. Preserve reduced-motion and SSR behavior.
 3. If the icon uses a recorded effect, bring a short MP3 you have permission to share. Save it as `apps/web/public/sounds/<name>.mp3`; map it with `effectUrl` in the first cue and keep a synthetic fallback.
 4. Run `npm run build:sounds` after changing MP3s. For Free icon changes, regenerate the registry and agent index with `npm run build:registry` and `npm run build:llms` (both also run by `npm run build`). Commit the rebuilt artifacts.
-5. On Node 22.18+, run `npm ci`, `npm run build`, `npm run typecheck`, then `npm test` serially. Preview via `npm run preview`. Confirm click/replay, muted fallback, state, styles and all applicable export formats. Do not publish or deploy to verify a package; run `npm pack -w gerak --dry-run` separately from the tests.
+5. On Node 22.18+, run `npm ci`, `npm run build`, `npm run typecheck`, then `npm test` serially. Preview via `npm run preview`. Confirm click/replay, muted fallback, state, styles and all applicable export formats. Do not publish or deploy to verify a package; run `npm pack -w gerak-ui --dry-run` separately from the tests.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/architecture.md](docs/architecture.md).

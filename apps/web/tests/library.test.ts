@@ -2,8 +2,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { transformSync } from 'esbuild';
 import { compile } from 'svelte/compiler';
-import { staticSvg } from 'gerak';
-import * as reactIcons from 'gerak/react';
+import { staticSvg } from 'gerak-ui';
+import * as reactIcons from 'gerak-ui/react';
 import { categoryTotals, example, nextPose, searchIcons } from '../src/data/library';
 
 const snippetOptions = {

@@ -1,6 +1,6 @@
 import { SvelteComponent } from 'svelte';
-import type { GerakOptions, IconOptions, PlayOptions } from 'gerak/svelte/action';
-export { gerakIcon } from 'gerak/svelte/action';
+import type { GerakOptions, IconOptions, PlayOptions } from 'gerak-ui/svelte/action';
+export { gerakIcon } from 'gerak-ui/svelte/action';
 export class GerakProvider extends SvelteComponent<GerakOptions> {}
 declare class Icon extends SvelteComponent<IconOptions & { class?: string; style?: string }> {
   play(value?: string | PlayOptions): void;

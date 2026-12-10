@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu } from '@base-ui/react/menu';
-import { GerakIcon } from 'gerak/react';
+import { GerakIcon } from 'gerak-ui/react';
 import { useCopyMotion } from './Controls';
 import { ChromeIcon } from './ChromeIcon';
 import { docsMarkdown } from '@/utils/docsMarkdown';

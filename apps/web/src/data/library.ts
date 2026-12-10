@@ -1,4 +1,4 @@
-import { getIcon, iconNames, staticSvg, type IconName, type IconStyle } from 'gerak';
+import { getIcon, iconNames, staticSvg, type IconName, type IconStyle } from 'gerak-ui';
 import { keywords } from '@/data/keywords';
 
 export const formats = ['React', 'Vue', 'Svelte', 'Vanilla', 'shadcn', 'SVG'] as const;
@@ -137,7 +137,7 @@ export function example(
     .join('');
   if (format === 'React')
     return [
-      `import { ${component} } from "gerak/react";`,
+      `import { ${component} } from "gerak-ui/react";`,
       '',
       `export function ${component}Example() {`,
       '  return (',
@@ -166,7 +166,7 @@ export function example(
   if (format === 'Vue')
     return [
       '<script setup>',
-      `  import { ${component} } from "gerak/vue";`,
+      `  import { ${component} } from "gerak-ui/vue";`,
       '</script>',
       '',
       '<template>',
@@ -182,7 +182,7 @@ export function example(
   if (format === 'Svelte')
     return [
       '<script>',
-      `  import { ${component} } from "gerak/svelte";`,
+      `  import { ${component} } from "gerak-ui/svelte";`,
       '</script>',
       '',
       `<${component}`,
@@ -208,7 +208,7 @@ export function example(
     '<script type="module">',
     '  import {',
     '    defineGerakElement,',
-    '  } from "gerak/element";',
+    '  } from "gerak-ui/element";',
     '  defineGerakElement();',
     '</script>',
   ].join('\n');

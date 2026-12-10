@@ -1,6 +1,6 @@
 <script>
   import Icon from './Icon.svelte';
-  import icon from 'gerak/icons/chevron-down';
+  import icon from 'gerak-ui/icons/chevron-down';
   let view;
   export function play(value) {
     view?.play(value);

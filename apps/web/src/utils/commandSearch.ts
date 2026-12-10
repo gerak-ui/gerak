@@ -1,4 +1,4 @@
-import { getIcon, type IconName } from 'gerak';
+import { getIcon, type IconName } from 'gerak-ui';
 import { iconHref } from '@/utils/routes';
 import { guideEntries } from '@/data/guideCatalog';
 import { iconCategories, searchIcons } from '@/data/library';

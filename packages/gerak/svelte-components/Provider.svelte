@@ -1,7 +1,7 @@
 <script>
   import { getContext, setContext } from 'svelte';
   import { readable, writable } from 'svelte/store';
-  import { resolveOptions } from 'gerak/svelte/action';
+  import { resolveOptions } from 'gerak-ui/svelte/action';
 
   export let sound = undefined;
   export let volume = undefined;

@@ -1,4 +1,4 @@
-export { gerakIcon } from 'gerak/svelte/action';
+export { gerakIcon } from 'gerak-ui/svelte/action';
 export { default as GerakProvider } from './Provider.svelte';
 export { default as Bell, default as BellIcon } from './Bell.svelte';
 export { default as Bookmark, default as BookmarkIcon } from './Bookmark.svelte';

@@ -8,23 +8,23 @@
 ## Install
 
 ```sh
-bun add gerak
-npm i gerak
-pnpm add gerak
+bun add gerak-ui
+npm i gerak-ui
+pnpm add gerak-ui
 npx shadcn add https://gerak.dev/r/bell.json
 ```
 
 ## Usage
 
-- React: `import { Bell, GerakProvider } from "gerak/react"`; render `<GerakProvider><Bell /></GerakProvider>`.
-- Vue: `import { Bell, GerakProvider } from "gerak/vue"`; render `<GerakProvider><Bell /></GerakProvider>` in a template.
-- Svelte: `import { Bell, GerakProvider } from "gerak/svelte"`; render `<GerakProvider><Bell /></GerakProvider>` in a Svelte component.
-- Vanilla: `import { defineGerakElement, gerak } from "gerak/element"`; call `defineGerakElement()` and add `<gerak-icon name="bell"></gerak-icon>`. Use a bundler or import map for bare imports.
+- React: `import { Bell, GerakProvider } from "gerak-ui/react"`; render `<GerakProvider><Bell /></GerakProvider>`.
+- Vue: `import { Bell, GerakProvider } from "gerak-ui/vue"`; render `<GerakProvider><Bell /></GerakProvider>` in a template.
+- Svelte: `import { Bell, GerakProvider } from "gerak-ui/svelte"`; render `<GerakProvider><Bell /></GerakProvider>` in a Svelte component.
+- Vanilla: `import { defineGerakElement, gerak } from "gerak-ui/element"`; call `defineGerakElement()` and add `<gerak-icon name="bell"></gerak-icon>`. Use a bundler or import map for bare imports.
 - shadcn: Run the registry install command for the desired icon and import the copied component from `components/icons/`.
 
 ## Options
 
-- Sound is off by default in the SDK. Opt in with `<GerakProvider sound volume={0.45}>`, the icon's own options, or `gerak.set({ sound: true, volume: 0.45 })` for Vanilla. Call `registerAllSounds()` from `gerak/sounds` for the bundled recordings.
+- Sound is off by default in the SDK. Opt in with `<GerakProvider sound volume={0.45}>`, the icon's own options, or `gerak.set({ sound: true, volume: 0.45 })` for Vanilla. Call `registerAllSounds()` from `gerak-ui/sounds` for the bundled recordings.
 - Set `--gerak-primary` (defaults to `#00B2FF`) and `--gerak-accent` (optional, defaults to a tint of the primary color). Use `variant="duotone"`, `"outline"`, or `"solid"`, with `size` and `state` as needed.
 - For keyboard-friendly controls, use `trigger="manual"` and call the icon handle's `play()` from a button. Reduced motion skips animation without hiding explicit states.
 
@@ -35,8 +35,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A crown-led swing with a little brass clapper.
 - States: idle, ring
 - Keywords: notification, alert, reminder, ring
-- Manifest: default import from `gerak/icons/bell`
-- Components: `Bell` and `BellIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/bell`
+- Components: `Bell` and `BellIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="bell"></gerak-icon>`
 - shadcn: https://gerak.dev/r/bell.json
 
@@ -45,8 +45,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A soft ribbon with a star that appears when saved.
 - States: unsaved, saved
 - Keywords: save, favorite, reading list, ribbon
-- Manifest: default import from `gerak/icons/bookmark`
-- Components: `Bookmark` and `BookmarkIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/bookmark`
+- Components: `Bookmark` and `BookmarkIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="bookmark"></gerak-icon>`
 - shadcn: https://gerak.dev/r/bookmark.json
 
@@ -55,8 +55,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A folded paper dart leans back, then takes off.
 - States: idle, sending, sent
 - Keywords: paper plane, message, share, dispatch
-- Manifest: default import from `gerak/icons/send`
-- Components: `Send` and `SendIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/send`
+- Components: `Send` and `SendIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="send"></gerak-icon>`
 - shadcn: https://gerak.dev/r/send.json
 
@@ -65,8 +65,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A springy tray and an arrow that rises and lands.
 - States: idle, uploading, done
 - Keywords: cloud, file, import, transfer
-- Manifest: default import from `gerak/icons/upload`
-- Components: `Upload` and `UploadIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/upload`
+- Components: `Upload` and `UploadIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="upload"></gerak-icon>`
 - shadcn: https://gerak.dev/r/upload.json
 
@@ -75,8 +75,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A stamped badge, a drawn check, and four tiny sparks.
 - States: idle, success
 - Keywords: confirm, success, done, complete, tick
-- Manifest: default import from `gerak/icons/check`
-- Components: `Check` and `CheckIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/check`
+- Components: `Check` and `CheckIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="check"></gerak-icon>`
 - shadcn: https://gerak.dev/r/check.json
 
@@ -85,8 +85,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A soft, weighted thumb lands in either detent.
 - States: off, on
 - Keywords: switch, settings, enable, disable, on off
-- Manifest: default import from `gerak/icons/toggle`
-- Components: `Toggle` and `ToggleIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/toggle`
+- Components: `Toggle` and `ToggleIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="toggle"></gerak-icon>`
 - shadcn: https://gerak.dev/r/toggle.json
 
@@ -95,8 +95,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A stitched felt heart compresses, pops up and blushes.
 - States: unliked, liked
 - Keywords: like, love, reaction
-- Manifest: default import from `gerak/icons/heart`
-- Components: `Heart` and `HeartIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/heart`
+- Components: `Heart` and `HeartIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="heart"></gerak-icon>`
 - shadcn: https://gerak.dev/r/heart.json
 
@@ -105,8 +105,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A dog-eared duplicate peels off the stack, then snaps into place.
 - States: idle, copied
 - Keywords: clipboard, duplicate, link, document
-- Manifest: default import from `gerak/icons/copy`
-- Components: `Copy` and `CopyIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/copy`
+- Components: `Copy` and `CopyIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="copy"></gerak-icon>`
 - shadcn: https://gerak.dev/r/copy.json
 
@@ -115,8 +115,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The bin lid lands with a cushioned thock, tips up on the rebound, and settles.
 - States: idle, drop
 - Keywords: delete, remove, discard, recycle bin
-- Manifest: default import from `gerak/icons/trash`
-- Components: `Trash` and `TrashIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/trash`
+- Components: `Trash` and `TrashIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="trash"></gerak-icon>`
 - shadcn: https://gerak.dev/r/trash.json
 
@@ -125,8 +125,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: Short and long bars weave past each other while the caret flips into order.
 - States: asc, desc
 - Keywords: order, ascending, descending, arrange, filter
-- Manifest: default import from `gerak/icons/sort`
-- Components: `Sort` and `SortIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/sort`
+- Components: `Sort` and `SortIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="sort"></gerak-icon>`
 - shadcn: https://gerak.dev/r/sort.json
 
@@ -135,8 +135,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A side panel glides shut while the window content expands to fill the canvas.
 - States: open, closed
 - Keywords: drawer, panel, navigation, layout, collapse
-- Manifest: default import from `gerak/icons/sidebar`
-- Components: `Sidebar` and `SidebarIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/sidebar`
+- Components: `Sidebar` and `SidebarIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="sidebar"></gerak-icon>`
 - shadcn: https://gerak.dev/r/sidebar.json
 
@@ -145,8 +145,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: Four rounded tiles gather toward the center and snap out in a diagonal wave.
 - States: idle, arrange
 - Keywords: grid, tiles, dashboard, cards, view
-- Manifest: default import from `gerak/icons/layout-grid`
-- Components: `LayoutGrid` and `LayoutGridIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/layout-grid`
+- Components: `LayoutGrid` and `LayoutGridIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="layout-grid"></gerak-icon>`
 - shadcn: https://gerak.dev/r/layout-grid.json
 
@@ -155,8 +155,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A spring shackle lifts and clicks back into the padlock.
 - States: idle, latch
 - Keywords: secure, private, padlock, password
-- Manifest: default import from `gerak/icons/lock`
-- Components: `Lock` and `LockIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/lock`
+- Components: `Lock` and `LockIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="lock"></gerak-icon>`
 - shadcn: https://gerak.dev/r/lock.json
 
@@ -165,8 +165,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A magnifier sweeps across a spot, catches the light and eases to a stop.
 - States: idle, scan
 - Keywords: find, look up, magnifier, query
-- Manifest: default import from `gerak/icons/search`
-- Components: `Search` and `SearchIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/search`
+- Components: `Search` and `SearchIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="search"></gerak-icon>`
 - shadcn: https://gerak.dev/r/search.json
 
@@ -175,8 +175,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A frosted glass star springs up with a reflection that follows its wobble.
 - States: idle, shine
 - Keywords: favorite, rating, feature, pin
-- Manifest: default import from `gerak/icons/star`
-- Components: `Star` and `StarIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/star`
+- Components: `Star` and `StarIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="star"></gerak-icon>`
 - shadcn: https://gerak.dev/r/star.json
 
@@ -185,8 +185,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A wax-sealed envelope flips its flap and lands with a soft paper pat.
 - States: idle, seal
 - Keywords: email, letter, envelope, inbox
-- Manifest: default import from `gerak/icons/mail`
-- Components: `Mail` and `MailIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/mail`
+- Components: `Mail` and `MailIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="mail"></gerak-icon>`
 - shadcn: https://gerak.dev/r/mail.json
 
@@ -195,8 +195,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A rounded speaker lets two sound waves bloom, then folds back into mute.
 - States: off, on
 - Keywords: speaker, sound, audio, mute, unmute, on off
-- Manifest: default import from `gerak/icons/volume`
-- Components: `Volume` and `VolumeIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/volume`
+- Components: `Volume` and `VolumeIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="volume"></gerak-icon>`
 - shadcn: https://gerak.dev/r/volume.json
 
@@ -205,8 +205,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A cushioned cog clicks over one notch and the light sweeps across its face.
 - States: idle, turn
 - Keywords: preferences, settings, cog, configuration
-- Manifest: default import from `gerak/icons/gear`
-- Components: `Gear` and `GearIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/gear`
+- Components: `Gear` and `GearIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="gear"></gerak-icon>`
 - shadcn: https://gerak.dev/r/gear.json
 
@@ -215,8 +215,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The lid pops up, the ribbon flicks after it, and the paper box softly settles.
 - States: idle, unwrap
 - Keywords: present, reward, birthday, surprise
-- Manifest: default import from `gerak/icons/gift`
-- Components: `Gift` and `GiftIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/gift`
+- Components: `Gift` and `GiftIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="gift"></gerak-icon>`
 - shadcn: https://gerak.dev/r/gift.json
 
@@ -225,8 +225,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A circular arrow snaps one crisp turn and rocks to a stop.
 - States: idle, turn
 - Keywords: reload, sync, update, retry, rotate
-- Manifest: default import from `gerak/icons/refresh`
-- Components: `Refresh` and `RefreshIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/refresh`
+- Components: `Refresh` and `RefreshIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="refresh"></gerak-icon>`
 - shadcn: https://gerak.dev/r/refresh.json
 
@@ -235,8 +235,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A roof drops onto its house, the body dips, and the door swings open and stays open.
 - States: idle, settle
 - Keywords: house, start, dashboard, landing, main
-- Manifest: default import from `gerak/icons/home`
-- Components: `Home` and `HomeIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/home`
+- Components: `Home` and `HomeIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="home"></gerak-icon>`
 - shadcn: https://gerak.dev/r/home.json
 
@@ -245,8 +245,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The sun pulls in and blooms while its rays lift off and a sparkle rides the rim.
 - States: idle, shine
 - Keywords: light, theme, day, bright, warm
-- Manifest: default import from `gerak/icons/sun`
-- Components: `Sun` and `SunIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/sun`
+- Components: `Sun` and `SunIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="sun"></gerak-icon>`
 - shadcn: https://gerak.dev/r/sun.json
 
@@ -255,8 +255,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A crescent swings on its horn like a lantern while a small star lights up.
 - States: idle, night
 - Keywords: dark, night, theme, sleep, dim
-- Manifest: default import from `gerak/icons/moon`
-- Components: `Moon` and `MoonIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/moon`
+- Components: `Moon` and `MoonIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="moon"></gerak-icon>`
 - shadcn: https://gerak.dev/r/moon.json
 
@@ -265,8 +265,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The dot hops off its stem and lands back while the disc absorbs the bounce.
 - States: idle, note
 - Keywords: about, details, note, notice
-- Manifest: default import from `gerak/icons/info`
-- Components: `Info` and `InfoIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/info`
+- Components: `Info` and `InfoIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="info"></gerak-icon>`
 - shadcn: https://gerak.dev/r/info.json
 
@@ -275,8 +275,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The cross presses into the disc, then rights itself on the decay.
 - States: idle, error
 - Keywords: cross, fail, problem, mistake, invalid, wrong
-- Manifest: default import from `gerak/icons/error`
-- Components: `Error` and `ErrorIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/error`
+- Components: `Error` and `ErrorIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="error"></gerak-icon>`
 - shadcn: https://gerak.dev/r/error.json
 
@@ -285,8 +285,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The triangle shakes on its base while the exclamation drops and bounces still.
 - States: idle, alert
 - Keywords: alert, caution, danger, attention
-- Manifest: default import from `gerak/icons/warning`
-- Components: `Warning` and `WarningIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/warning`
+- Components: `Warning` and `WarningIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="warning"></gerak-icon>`
 - shadcn: https://gerak.dev/r/warning.json
 
@@ -295,8 +295,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The question mark nods while its dot taps a beat later.
 - States: idle, ask
 - Keywords: question, support, faq, learn
-- Manifest: default import from `gerak/icons/help`
-- Components: `Help` and `HelpIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/help`
+- Components: `Help` and `HelpIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="help"></gerak-icon>`
 - shadcn: https://gerak.dev/r/help.json
 
@@ -305,8 +305,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The top page peels back from the spine and drops flat again.
 - States: idle, flip
 - Keywords: date, schedule, event, day
-- Manifest: default import from `gerak/icons/calendar`
-- Components: `Calendar` and `CalendarIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/calendar`
+- Components: `Calendar` and `CalendarIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="calendar"></gerak-icon>`
 - shadcn: https://gerak.dev/r/calendar.json
 
@@ -315,8 +315,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The head nods and the shoulders settle a beat behind it.
 - States: idle, hello
 - Keywords: account, profile, person, avatar
-- Manifest: default import from `gerak/icons/user`
-- Components: `User` and `UserIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/user`
+- Components: `User` and `UserIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="user"></gerak-icon>`
 - shadcn: https://gerak.dev/r/user.json
 
@@ -325,8 +325,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: An arrow drops into the tray, which cushions it and settles.
 - States: idle, drop
 - Keywords: save, get, export, file
-- Manifest: default import from `gerak/icons/download`
-- Components: `Download` and `DownloadIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/download`
+- Components: `Download` and `DownloadIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="download"></gerak-icon>`
 - shadcn: https://gerak.dev/r/download.json
 
@@ -335,8 +335,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The tab lifts and the front flap peeks open before settling flat.
 - States: idle, peek
 - Keywords: directory, files, group, archive
-- Manifest: default import from `gerak/icons/folder`
-- Components: `Folder` and `FolderIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/folder`
+- Components: `Folder` and `FolderIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="folder"></gerak-icon>`
 - shadcn: https://gerak.dev/r/folder.json
 
@@ -345,8 +345,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The pencil tips down onto the line and draws a short stroke.
 - States: idle, write
 - Keywords: write, pencil, compose, modify
-- Manifest: default import from `gerak/icons/edit`
-- Components: `Edit` and `EditIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/edit`
+- Components: `Edit` and `EditIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="edit"></gerak-icon>`
 - shadcn: https://gerak.dev/r/edit.json
 
@@ -355,8 +355,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The funnel tilts as the slider bars shift out of step.
 - States: idle, shift
 - Keywords: sort, funnel, refine, options
-- Manifest: default import from `gerak/icons/filter`
-- Components: `Filter` and `FilterIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/filter`
+- Components: `Filter` and `FilterIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="filter"></gerak-icon>`
 - shadcn: https://gerak.dev/r/filter.json
 
@@ -365,8 +365,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The three bars settle out of step, then line back up.
 - States: idle, open
 - Keywords: hamburger, bars, navigation, options
-- Manifest: default import from `gerak/icons/menu`
-- Components: `Menu` and `MenuIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/menu`
+- Components: `Menu` and `MenuIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="menu"></gerak-icon>`
 - shadcn: https://gerak.dev/r/menu.json
 
@@ -375,8 +375,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The bubble pops open and three typing dots answer in turn.
 - States: idle, typing
 - Keywords: message, comment, bubble, conversation, typing
-- Manifest: default import from `gerak/icons/chat`
-- Components: `Chat` and `ChatIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/chat`
+- Components: `Chat` and `ChatIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="chat"></gerak-icon>`
 - shadcn: https://gerak.dev/r/chat.json
 
@@ -385,8 +385,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The cross draws itself on from the centre, then seats.
 - States: idle, added
 - Keywords: add, new, create, math, increase
-- Manifest: default import from `gerak/icons/plus`
-- Components: `Plus` and `PlusIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/plus`
+- Components: `Plus` and `PlusIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="plus"></gerak-icon>`
 - shadcn: https://gerak.dev/r/plus.json
 
@@ -395,8 +395,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The X draws itself on from the centre, then seats.
 - States: idle, dismissed
 - Keywords: dismiss, x, cancel, exit, remove
-- Manifest: default import from `gerak/icons/close`
-- Components: `Close` and `CloseIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/close`
+- Components: `Close` and `CloseIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="close"></gerak-icon>`
 - shadcn: https://gerak.dev/r/close.json
 
@@ -405,8 +405,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The play wedge folds into two bars and unfolds back.
 - States: paused, playing
 - Keywords: play, pause, media, toggle, start, stop
-- Manifest: default import from `gerak/icons/play-pause`
-- Components: `PlayPause` and `PlayPauseIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/play-pause`
+- Components: `PlayPause` and `PlayPauseIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="play-pause"></gerak-icon>`
 - shadcn: https://gerak.dev/r/play-pause.json
 
@@ -415,8 +415,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The record button latches into a stop square and springs back round.
 - States: idle, recording
 - Keywords: recording, capture, stop, red, voice
-- Manifest: default import from `gerak/icons/record`
-- Components: `Record` and `RecordIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/record`
+- Components: `Record` and `RecordIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="record"></gerak-icon>`
 - shadcn: https://gerak.dev/r/record.json
 
@@ -425,8 +425,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The wedge pulls back, glides into the bar, and the bar gives.
 - States: idle, skipped
 - Keywords: forward, next, skip, advance, track
-- Manifest: default import from `gerak/icons/skip-next`
-- Components: `SkipNext` and `SkipNextIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/skip-next`
+- Components: `SkipNext` and `SkipNextIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="skip-next"></gerak-icon>`
 - shadcn: https://gerak.dev/r/skip-next.json
 
@@ -435,8 +435,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The bar pinches, then stretches past full width and rebounds.
 - States: idle, subtracted
 - Keywords: remove, subtract, decrease, delete, zoom out
-- Manifest: default import from `gerak/icons/minus`
-- Components: `Minus` and `MinusIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/minus`
+- Components: `Minus` and `MinusIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="minus"></gerak-icon>`
 - shadcn: https://gerak.dev/r/minus.json
 
@@ -445,8 +445,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The pips hop in sequence and the last one lands late.
 - States: idle, menu
 - Keywords: ellipsis, options, menu, dots, overflow
-- Manifest: default import from `gerak/icons/more-horizontal`
-- Components: `MoreHorizontal` and `MoreHorizontalIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/more-horizontal`
+- Components: `MoreHorizontal` and `MoreHorizontalIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="more-horizontal"></gerak-icon>`
 - shadcn: https://gerak.dev/r/more-horizontal.json
 
@@ -455,8 +455,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The dial breathes in, then the hand ticks forward and settles.
 - States: idle, ticking
 - Keywords: time, schedule, timer, watch, hour
-- Manifest: default import from `gerak/icons/clock-tick`
-- Components: `ClockTick` and `ClockTickIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/clock-tick`
+- Components: `ClockTick` and `ClockTickIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="clock-tick"></gerak-icon>`
 - shadcn: https://gerak.dev/r/clock-tick.json
 
@@ -465,8 +465,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The lens blooms into an open eye and the camera settles on its beat.
 - States: idle, recording
 - Keywords: camera, record, film, movie, clip, call
-- Manifest: default import from `gerak/icons/video`
-- Components: `Video` and `VideoIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/video`
+- Components: `Video` and `VideoIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="video"></gerak-icon>`
 - shadcn: https://gerak.dev/r/video.json
 
@@ -475,8 +475,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The bolt recoils off its mark, strikes through, and throws off sparks.
 - States: idle, charged
 - Keywords: bolt, lightning, flash, power, energy, fast
-- Manifest: default import from `gerak/icons/zap`
-- Components: `Zap` and `ZapIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/zap`
+- Components: `Zap` and `ZapIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="zap"></gerak-icon>`
 - shadcn: https://gerak.dev/r/zap.json
 
@@ -485,8 +485,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The handset rocks into a single warm ring pulse, then settles quietly.
 - States: idle, ring
 - Keywords: call, handset, mobile, telephone, contact
-- Manifest: default import from `gerak/icons/phone`
-- Components: `Phone` and `PhoneIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/phone`
+- Components: `Phone` and `PhoneIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="phone"></gerak-icon>`
 - shadcn: https://gerak.dev/r/phone.json
 
@@ -495,8 +495,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The cone tilts forward and sends out a soft burst that ripples after it.
 - States: idle, announce
 - Keywords: announce, broadcast, loudspeaker, promotion, voice
-- Manifest: default import from `gerak/icons/megaphone`
-- Components: `Megaphone` and `MegaphoneIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/megaphone`
+- Components: `Megaphone` and `MegaphoneIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="megaphone"></gerak-icon>`
 - shadcn: https://gerak.dev/r/megaphone.json
 
@@ -505,8 +505,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: Two rounded links draw together and catch before easing apart.
 - States: idle, connect
 - Keywords: chain, url, connection, attach
-- Manifest: default import from `gerak/icons/link`
-- Components: `Link` and `LinkIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/link`
+- Components: `Link` and `LinkIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="link"></gerak-icon>`
 - shadcn: https://gerak.dev/r/link.json
 
@@ -515,8 +515,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: An arrow springs out of its tray and returns as the tray flexes.
 - States: idle, share
 - Keywords: send, export, forward, post
-- Manifest: default import from `gerak/icons/share`
-- Components: `Share` and `ShareIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/share`
+- Components: `Share` and `ShareIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="share"></gerak-icon>`
 - shadcn: https://gerak.dev/r/share.json
 
@@ -525,8 +525,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A page lifts and lands; its folded corner follows.
 - States: idle, pat
 - Keywords: document, page, paper, sheet
-- Manifest: default import from `gerak/icons/file`
-- Components: `File` and `FileIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/file`
+- Components: `File` and `FileIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="file"></gerak-icon>`
 - shadcn: https://gerak.dev/r/file.json
 
@@ -535,8 +535,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A hand lifts into a thumbs-up while the cuff catches up.
 - States: idle, approve
 - Keywords: approve, like, reaction, positive
-- Manifest: default import from `gerak/icons/thumbs-up`
-- Components: `ThumbsUp` and `ThumbsUpIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/thumbs-up`
+- Components: `ThumbsUp` and `ThumbsUpIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="thumbs-up"></gerak-icon>`
 - shadcn: https://gerak.dev/r/thumbs-up.json
 
@@ -545,8 +545,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A pushpin plants its point and its cap wobbles to rest.
 - States: idle, plant
 - Keywords: pushpin, attach, mark, board
-- Manifest: default import from `gerak/icons/pin`
-- Components: `Pin` and `PinIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/pin`
+- Components: `Pin` and `PinIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="pin"></gerak-icon>`
 - shadcn: https://gerak.dev/r/pin.json
 
@@ -555,8 +555,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A flag unfurls from its mast and ripples to a rest.
 - States: idle, wave
 - Keywords: report, mark, pennant, milestone
-- Manifest: default import from `gerak/icons/flag`
-- Components: `Flag` and `FlagIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/flag`
+- Components: `Flag` and `FlagIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="flag"></gerak-icon>`
 - shadcn: https://gerak.dev/r/flag.json
 
@@ -565,8 +565,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: An arrow slips through an open frame and returns.
 - States: idle, open
 - Keywords: open, url, outbound, new tab
-- Manifest: default import from `gerak/icons/external-link`
-- Components: `ExternalLink` and `ExternalLinkIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/external-link`
+- Components: `ExternalLink` and `ExternalLinkIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="external-link"></gerak-icon>`
 - shadcn: https://gerak.dev/r/external-link.json
 
@@ -575,8 +575,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: Rows slide into place and their bullets follow in a wave.
 - States: idle, align
 - Keywords: rows, bullets, items, view
-- Manifest: default import from `gerak/icons/list`
-- Components: `List` and `ListIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/list`
+- Components: `List` and `ListIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="list"></gerak-icon>`
 - shadcn: https://gerak.dev/r/list.json
 
@@ -585,8 +585,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The arrowhead pulls back and darts forward as the shaft follows.
 - States: idle, forward
 - Keywords: forward, next, direction, navigate
-- Manifest: default import from `gerak/icons/arrow-right`
-- Components: `ArrowRight` and `ArrowRightIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/arrow-right`
+- Components: `ArrowRight` and `ArrowRightIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="arrow-right"></gerak-icon>`
 - shadcn: https://gerak.dev/r/arrow-right.json
 
@@ -595,8 +595,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The arrowhead pulls back and darts left as the shaft follows.
 - States: idle, forward
 - Keywords: back, previous, direction, navigate
-- Manifest: default import from `gerak/icons/arrow-left`
-- Components: `ArrowLeft` and `ArrowLeftIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/arrow-left`
+- Components: `ArrowLeft` and `ArrowLeftIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="arrow-left"></gerak-icon>`
 - shadcn: https://gerak.dev/r/arrow-left.json
 
@@ -605,8 +605,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The arrowhead pulls back and darts upward as the shaft follows.
 - States: idle, forward
 - Keywords: up, ascend, direction, navigate
-- Manifest: default import from `gerak/icons/arrow-up`
-- Components: `ArrowUp` and `ArrowUpIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/arrow-up`
+- Components: `ArrowUp` and `ArrowUpIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="arrow-up"></gerak-icon>`
 - shadcn: https://gerak.dev/r/arrow-up.json
 
@@ -615,8 +615,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: The arrowhead pulls back and darts downward as the shaft follows.
 - States: idle, forward
 - Keywords: down, descend, direction, navigate
-- Manifest: default import from `gerak/icons/arrow-down`
-- Components: `ArrowDown` and `ArrowDownIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/arrow-down`
+- Components: `ArrowDown` and `ArrowDownIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="arrow-down"></gerak-icon>`
 - shadcn: https://gerak.dev/r/arrow-down.json
 
@@ -625,8 +625,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: Three vertical pips press and spring outward in sequence.
 - States: idle, menu
 - Keywords: ellipsis, options, menu, dots, overflow
-- Manifest: default import from `gerak/icons/more-vertical`
-- Components: `MoreVertical` and `MoreVerticalIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/more-vertical`
+- Components: `MoreVertical` and `MoreVerticalIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="more-vertical"></gerak-icon>`
 - shadcn: https://gerak.dev/r/more-vertical.json
 
@@ -635,8 +635,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: An arrow slides into a soft door frame and the frame follows.
 - States: idle, enter
 - Keywords: sign in, enter, account, access
-- Manifest: default import from `gerak/icons/log-in`
-- Components: `LogIn` and `LogInIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/log-in`
+- Components: `LogIn` and `LogInIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="log-in"></gerak-icon>`
 - shadcn: https://gerak.dev/r/log-in.json
 
@@ -645,8 +645,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: An arrow slides out of a soft door frame and the frame follows.
 - States: idle, exit
 - Keywords: sign out, exit, account, leave
-- Manifest: default import from `gerak/icons/log-out`
-- Components: `LogOut` and `LogOutIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/log-out`
+- Components: `LogOut` and `LogOutIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="log-out"></gerak-icon>`
 - shadcn: https://gerak.dev/r/log-out.json
 
@@ -655,8 +655,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: An arrow winds back and sweeps into place.
 - States: idle, sweep
 - Keywords: reverse, back, history, edit
-- Manifest: default import from `gerak/icons/undo`
-- Components: `Undo` and `UndoIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/undo`
+- Components: `Undo` and `UndoIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="undo"></gerak-icon>`
 - shadcn: https://gerak.dev/r/undo.json
 
@@ -665,8 +665,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: An arrow winds back and sweeps forward into place.
 - States: idle, sweep
 - Keywords: forward, restore, history, edit
-- Manifest: default import from `gerak/icons/redo`
-- Components: `Redo` and `RedoIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/redo`
+- Components: `Redo` and `RedoIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="redo"></gerak-icon>`
 - shadcn: https://gerak.dev/r/redo.json
 
@@ -675,8 +675,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A magnifier pushes forward as its plus mark grows.
 - States: idle, zoom
 - Keywords: magnify, increase, scale, lens
-- Manifest: default import from `gerak/icons/zoom-in`
-- Components: `ZoomIn` and `ZoomInIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/zoom-in`
+- Components: `ZoomIn` and `ZoomInIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="zoom-in"></gerak-icon>`
 - shadcn: https://gerak.dev/r/zoom-in.json
 
@@ -685,8 +685,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A magnifier pushes forward as its minus mark shrinks.
 - States: idle, zoom
 - Keywords: reduce, decrease, scale, lens
-- Manifest: default import from `gerak/icons/zoom-out`
-- Components: `ZoomOut` and `ZoomOutIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/zoom-out`
+- Components: `ZoomOut` and `ZoomOutIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="zoom-out"></gerak-icon>`
 - shadcn: https://gerak.dev/r/zoom-out.json
 
@@ -695,8 +695,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: Two columns pinch together and lift with a delayed follow-through.
 - States: idle, grab
 - Keywords: drag, handle, reorder, dots
-- Manifest: default import from `gerak/icons/grip`
-- Components: `Grip` and `GripIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/grip`
+- Components: `Grip` and `GripIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="grip"></gerak-icon>`
 - shadcn: https://gerak.dev/r/grip.json
 
@@ -705,8 +705,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: A pill arc winds back and orbits the track while the ring breathes outward.
 - States: idle, spin
 - Keywords: spinner, loading, progress, wait, orbit
-- Manifest: default import from `gerak/icons/loader`
-- Components: `Loader` and `LoaderIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/loader`
+- Components: `Loader` and `LoaderIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="loader"></gerak-icon>`
 - shadcn: https://gerak.dev/r/loader.json
 
@@ -715,8 +715,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: Two hinged arms flex as the chevron flips cleanly between closed and open.
 - States: closed, open
 - Keywords: expand, dropdown, accordion, disclosure, caret
-- Manifest: default import from `gerak/icons/chevron-down`
-- Components: `ChevronDown` and `ChevronDownIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/chevron-down`
+- Components: `ChevronDown` and `ChevronDownIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="chevron-down"></gerak-icon>`
 - shadcn: https://gerak.dev/r/chevron-down.json
 
@@ -725,8 +725,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: Two hinged arms flex as the upward chevron flips cleanly between closed and open.
 - States: closed, open
 - Keywords: collapse, up, accordion, disclosure, caret
-- Manifest: default import from `gerak/icons/chevron-up`
-- Components: `ChevronUp` and `ChevronUpIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/chevron-up`
+- Components: `ChevronUp` and `ChevronUpIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="chevron-up"></gerak-icon>`
 - shadcn: https://gerak.dev/r/chevron-up.json
 
@@ -735,8 +735,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: Two hinged arms flex as the leftward chevron flips cleanly between closed and open.
 - States: closed, open
 - Keywords: back, previous, left, disclosure, caret
-- Manifest: default import from `gerak/icons/chevron-left`
-- Components: `ChevronLeft` and `ChevronLeftIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/chevron-left`
+- Components: `ChevronLeft` and `ChevronLeftIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="chevron-left"></gerak-icon>`
 - shadcn: https://gerak.dev/r/chevron-left.json
 
@@ -745,7 +745,7 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Description: Two hinged arms flex as the rightward chevron flips cleanly between closed and open.
 - States: closed, open
 - Keywords: forward, next, right, disclosure, caret
-- Manifest: default import from `gerak/icons/chevron-right`
-- Components: `ChevronRight` and `ChevronRightIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Manifest: default import from `gerak-ui/icons/chevron-right`
+- Components: `ChevronRight` and `ChevronRightIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="chevron-right"></gerak-icon>`
 - shadcn: https://gerak.dev/r/chevron-right.json

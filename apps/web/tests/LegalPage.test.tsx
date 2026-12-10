@@ -19,7 +19,7 @@ it.each([
     vi.stubGlobal('location', { pathname, hash: '' });
     const page = renderToStaticMarkup(<App />);
     expect(page).toContain('aria-label="Main navigation"');
-    expect(page).toContain(`<h1 id="legal-title">${title}</h1>`);
+    expect(page).toMatch(new RegExp(`<h1 id="legal-title"[^>]*>${title}</h1>`));
     expect(page).toContain(policy);
     expect(page).toMatch(/class="colophon colophon-centered\b/);
   }

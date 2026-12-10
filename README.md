@@ -34,9 +34,9 @@
 ## Install
 
 ```sh
-bun add gerak
+bun add gerak-ui
 # or
-npm install gerak
+npm install gerak-ui
 ```
 
 Or copy a single icon via the shadcn registry:
@@ -52,8 +52,8 @@ npx shadcn add https://gerak.dev/r/bell.json
 ```tsx
 'use client';
 
-import { Bell, Check, GerakProvider } from 'gerak/react';
-import { registerAllSounds } from 'gerak/sounds';
+import { Bell, Check, GerakProvider } from 'gerak-ui/react';
+import { registerAllSounds } from 'gerak-ui/sounds';
 
 registerAllSounds();
 
@@ -75,8 +75,8 @@ export function Notifications({ sound = true }: { sound?: boolean }) {
 ```vue
 <script setup>
 import { ref } from 'vue';
-import { Bell, GerakProvider } from 'gerak/vue';
-import { registerAllSounds } from 'gerak/sounds';
+import { Bell, GerakProvider } from 'gerak-ui/vue';
+import { registerAllSounds } from 'gerak-ui/sounds';
 
 const sound = ref(true);
 registerAllSounds();
@@ -96,7 +96,7 @@ registerAllSounds();
 
 ```svelte
 <script>
-  import { Send, GerakProvider } from 'gerak/svelte';
+  import { Send, GerakProvider } from 'gerak-ui/svelte';
   let status = 'idle';
 </script>
 
@@ -113,8 +113,8 @@ registerAllSounds();
 ```html
 <gerak-icon name="bell" size="24"></gerak-icon>
 <script type="module">
-  import { defineGerakElement, gerak } from 'gerak/element';
-  import { registerAllSounds } from 'gerak/sounds';
+  import { defineGerakElement, gerak } from 'gerak-ui/element';
+  import { registerAllSounds } from 'gerak-ui/sounds';
 
   defineGerakElement();
   registerAllSounds();

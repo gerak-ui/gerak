@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
 import { Tabs } from '@base-ui/react/tabs';
-import { getIcon, type IconName, type IconStyle } from 'gerak';
-import { GerakIcon, type GerakHandle } from 'gerak/react';
+import { getIcon, type IconName, type IconStyle } from 'gerak-ui';
+import { GerakIcon, type GerakHandle } from 'gerak-ui/react';
 import { ColorPopover } from '@/components/ColorPopover';
 import { ChromeIcon, CopyCode, TabList, Variants } from '@/components/ui';
 import { example, formats, nextPose, type Format } from '@/data/library';

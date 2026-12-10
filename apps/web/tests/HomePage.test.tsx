@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, expect, it, vi } from 'vitest';
-import { iconNames } from 'gerak';
+import { iconNames } from 'gerak-ui';
 import { App } from '../src/App';
 import { PricingSection } from '../src/components/PricingSection';
 import { IconTile } from '../src/components/ui/IconTile';
@@ -120,20 +120,22 @@ it('keeps only pricing below the homepage install strip', () => {
   expect(html).not.toContain('Styles &amp; colors');
   expect(html).not.toContain('In a real interface');
   expect(html).toContain('>Core</h3>');
-  expect(html).toContain('MIT licensed · no runtime dependencies');
-  expect(html).toContain('>$0</p>');
-  expect(html).toContain('>@gerak/pro</h3>');
-  expect(html).toMatch(/>\$19 <span[^>]*>one time/);
+  expect(html).toContain('Zero runtime dependencies');
+  expect(html).toContain('>$0</span>');
+  expect(html).toContain('>@gerak-ui/pro</h3>');
+  expect(html).toContain('>$19</span>');
+  expect(html).toContain('>$29</span>');
+  expect(html).toContain('one time');
   expect(html).toContain(
     proIcons.length > 0
-      ? `${proIcons.length} Pro icons to preview today`
-      : 'Expanded Pro icon library',
+      ? `${proIcons.length} Pro icons today + every future release`
+      : 'Expanded Pro icon library + every future release',
   );
   expect(html).not.toContain('300+');
   expect(html).not.toContain('Extra acoustic sound packs');
   expect(html).not.toContain('Figma components');
   expect(html).not.toContain('Locked Pro icon previews');
   expect(html).toContain('id="pricing"');
-  expect(html).toContain('Price preview');
+  expect(html).toContain('Launch price');
   expect(html).toContain('disabled="">Coming soon</button>');
 });

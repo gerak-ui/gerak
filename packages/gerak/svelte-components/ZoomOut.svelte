@@ -1,6 +1,6 @@
 <script>
   import Icon from './Icon.svelte';
-  import icon from 'gerak/icons/zoom-out';
+  import icon from 'gerak-ui/icons/zoom-out';
   let view;
   export function play(value) {
     view?.play(value);

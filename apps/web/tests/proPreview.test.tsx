@@ -33,7 +33,8 @@ describe('Pro icon locked preview UI', () => {
       );
       expect(detailMarkup).toContain(entry.name);
       expect(detailMarkup).toContain(`<img src="${src}"`);
-      expect(detailMarkup).toContain('From $19');
+      expect(detailMarkup).toContain('>$19<');
+      expect(detailMarkup).toContain('>$29<');
       expect(detailMarkup).toContain('disabled=""');
       expect(detailMarkup).toContain('Checkout coming soon');
       expect(detailMarkup).not.toContain('Use key');
