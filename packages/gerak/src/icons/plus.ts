@@ -35,7 +35,12 @@ const barArt = (style: 'duotone' | 'outline' | 'solid', d: string) =>
   style === 'solid' ? silhouette(style, d) + stroke(d, 1.4, primary) : silhouette(style, d);
 
 const bar = (id: string, style: 'duotone' | 'outline' | 'solid', d: string) =>
-  part(id, 12, 12, barArt(style, d) + stroke(d, 1.75, primary, `stroke-dasharray="${span.toFixed(2)}"`));
+  part(
+    id,
+    12,
+    12,
+    barArt(style, d) + stroke(d, 1.75, primary, `stroke-dasharray="${span.toFixed(2)}"`),
+  );
 
 const grows = (lead: number) =>
   [

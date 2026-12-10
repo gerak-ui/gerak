@@ -45,7 +45,11 @@ export function MobileSheet({
           className="mobile-sheet fixed inset-x-0 bottom-0 z-[31] flex max-h-[85dvh] translate-y-0 flex-col rounded-t-[20px] border border-b-0 border-line bg-raised pb-[env(safe-area-inset-bottom)] shadow-[0_-12px_50px_#0002] transition-transform duration-[220ms] ease-[var(--ease-out)] data-[ending-style]:translate-y-full data-[starting-style]:translate-y-full"
           aria-describedby={undefined}
         >
-          <header className="mobile-sheet-heading flex items-center justify-between gap-3 border-b border-line px-4 py-[14px]">
+          <span
+            className="mx-auto mt-2.5 h-1 w-9 shrink-0 rounded-full bg-edge/70"
+            aria-hidden="true"
+          />
+          <header className="mobile-sheet-heading flex items-center justify-between gap-3 border-b border-line px-4 pt-2 pb-3">
             <Dialog.Title className="text-[18px] font-semibold">{title}</Dialog.Title>
             <Dialog.Close
               className="button compact square min-h-[44px] min-w-[44px]"

@@ -19,7 +19,7 @@ it.each(iconNames)('keeps %s states and code accessible without a detail page', 
   );
   expect(html).toContain(`Play ${getIcon(name).name} preview`);
   for (const state of getIcon(name).states) expect(html).toContain(`>${state}</button>`);
-  for (const format of formats) expect(html).toContain(`<option value="${format}"`);
+  for (const format of formats) expect(html).toContain(`>${format}</button>`);
   expect(html).toContain('size={40}');
   expect(html).toContain('variant=&quot;outline&quot;');
   expect(html).toContain('#123456');

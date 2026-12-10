@@ -92,7 +92,7 @@ it('hides the in-sidebar colophon and shows the trailing mobile colophon on mobi
   expect(colophon).toContain('max-[580px]:hidden');
   expect(colophon).toContain('colophon-mobile');
   expect(colophon).toContain('hidden');
-  expect(colophon).toContain('max-[580px]:block');
+  expect(colophon).toContain('max-[580px]:flex');
 });
 
 it('adds movement to the install, press, and popup feedback only when motion is allowed', () => {

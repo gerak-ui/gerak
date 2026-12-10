@@ -41,9 +41,7 @@ export const video: Icon = /* @__PURE__ */ defineIcon({
           'hood',
           14.7,
           12,
-          style === 'solid'
-            ? fill(hoodSolid, p) + stroke(hoodSolid, 1.75, p)
-            : stroke(hood, 1.75),
+          style === 'solid' ? fill(hoodSolid, p) + stroke(hoodSolid, 1.75, p) : stroke(hood, 1.75),
         ) +
         part(
           'lens',
@@ -51,8 +49,7 @@ export const video: Icon = /* @__PURE__ */ defineIcon({
           12,
           style === 'solid'
             ? stroke(eyelid, 4.3, surface)
-            : (style === 'duotone' ? duotoneFill(eyelid, 0.5) : '') +
-              stroke(eyelid, 1.75),
+            : (style === 'duotone' ? duotoneFill(eyelid, 0.5) : '') + stroke(eyelid, 1.75),
         ),
     ),
   rest: {

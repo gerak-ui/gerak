@@ -1,5 +1,21 @@
 # gerak
 
-Original SVG motion and optional sound for playful products. Install with `npm install gerak` or `bun add gerak`; import `{ Bell, GerakProvider }` from `gerak/react`, or use the Vue, Svelte, and custom-element adapters. The SDK starts silent. React and Vue peers are not runtime dependencies of the core.
+Original animated SVG icons with optional tactile sound for React, Vue, Svelte, and the web.
 
-Read the [usage and contributor docs](https://github.com/gerak-ui/gerak#readme).
+- **Website & Playground**: [gerak.dev](https://gerak.dev)
+- **Icon Library**: [gerak.dev/library](https://gerak.dev/library/)
+- **Documentation**: [gerak.dev/docs](https://gerak.dev/docs/)
+
+## Install
+
+```sh
+npm install gerak
+# or
+bun add gerak
+```
+
+Import `{ Bell, GerakProvider }` from `gerak/react`, or use `gerak/vue`, `gerak/svelte`, and `gerak/element`. Sound is opt-in and off by default.
+
+## License
+
+MIT

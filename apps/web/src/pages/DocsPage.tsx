@@ -59,10 +59,10 @@ function Overview() {
         <h2 className="mb-3" id="overview-guides">
           Guides
         </h2>
-        <div className="guide-cards grid grid-cols-2 gap-2 max-[580px]:grid-cols-1">
+        <div className="guide-cards grid grid-cols-2 gap-2.5 max-[580px]:grid-cols-1">
           {guideEntries.map(([id, guide]) => (
             <div
-              className="guide-card flex min-w-0 flex-wrap items-center gap-x-[10px] gap-y-1 rounded-[10px] border border-line bg-panel p-[10px] hover:border-edge"
+              className="guide-card flex min-w-0 flex-wrap items-center gap-3 rounded-[10px] border border-line bg-panel p-3 transition-colors duration-150 hover:border-edge"
               key={id}
             >
               <TryIcon
@@ -81,7 +81,7 @@ function Overview() {
               </a>
             </div>
           ))}
-          <div className="guide-card flex min-w-0 flex-wrap items-center gap-x-[10px] gap-y-1 rounded-[10px] border border-line bg-panel p-[10px] hover:border-edge">
+          <div className="guide-card flex min-w-0 flex-wrap items-center gap-3 rounded-[10px] border border-line bg-panel p-3 transition-colors duration-150 hover:border-edge">
             <TryIcon
               name="toggle"
               size={22}
@@ -155,20 +155,20 @@ export function DocsPage({ audible }: { audible: boolean }) {
           (guide ? <GuideContent key={guide} guide={guide} audible={audible} /> : <Overview />)}
       </article>
       <aside
-        className="docs-rail sticky top-[75px] min-w-0 border-l border-line pl-[13px] [overflow-wrap:anywhere] max-[940px]:static max-[940px]:col-start-2 max-[580px]:col-start-1"
+        className="docs-rail sticky top-[75px] min-w-0 border-l border-line pl-[13px] [overflow-wrap:anywhere] max-[940px]:static max-[940px]:col-start-2 max-[580px]:col-start-1 max-[580px]:flex max-[580px]:flex-wrap max-[580px]:items-center max-[580px]:gap-x-4 max-[580px]:gap-y-1 max-[580px]:border-t max-[580px]:border-l-0 max-[580px]:pt-4 max-[580px]:pl-0"
         aria-label="Resources"
       >
-        <div className="eyebrow font-mono text-[11px] leading-[1.4] font-medium tracking-[0.055em] text-muted">
+        <div className="eyebrow font-mono text-[11px] leading-[1.4] font-medium tracking-[0.055em] text-muted max-[580px]:w-full">
           RESOURCES
         </div>
         <a
-          className="mt-2 block rounded-[4px] text-[13px] text-muted hover:text-ink"
+          className="mt-2 block rounded-[4px] text-[13px] text-muted hover:text-ink max-[580px]:mt-1"
           href="/library/"
         >
           Icon library <span className="docs-link-arrow">→</span>
         </a>
         <a
-          className="mt-2 block rounded-[4px] text-[13px] text-muted hover:text-ink"
+          className="mt-2 block rounded-[4px] text-[13px] text-muted hover:text-ink max-[580px]:mt-1"
           href="/llms.txt"
         >
           Agent index <span className="docs-link-arrow">↗</span>

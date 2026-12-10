@@ -58,24 +58,37 @@ function Byline({ className = '' }: { className?: string }) {
 
 /** The trailing colophon both pages show below their content on mobile. */
 export function MobileColophon() {
-  const linkClass = 'rounded-[3px] hover:text-ink hover:underline hover:underline-offset-[3px]';
+  const linkClass =
+    'inline-flex items-center gap-1 rounded-[4px] py-1 hover:text-ink hover:underline hover:underline-offset-[3px]';
   return (
-    <footer className="colophon colophon-mobile mt-auto hidden border-t border-line pt-5 pb-[calc(32px+env(safe-area-inset-bottom,0px))] text-[11px] leading-[1.7] text-muted max-[580px]:block">
-      <Byline />
-      <nav className="mt-2 grid gap-0" aria-label="Project resources">
-        <div className="colophon-mobile-row flex flex-wrap gap-x-4 gap-y-0">
+    <footer className="colophon colophon-mobile mt-auto hidden border-t border-line pt-6 pb-[calc(32px+env(safe-area-inset-bottom,0px))] text-center text-xs leading-[1.6] text-muted max-[580px]:flex max-[580px]:flex-col max-[580px]:items-center max-[580px]:gap-2.5">
+      <Byline className="justify-center text-xs" />
+      <nav className="flex flex-col items-center gap-1" aria-label="Project resources">
+        <div className="colophon-mobile-row flex flex-wrap items-center justify-center gap-x-2 gap-y-0 text-xs">
           <a className={linkClass} href="https://github.com/gerak-ui/gerak">
+            <ChromeIcon name="github" size={13} />
             GitHub
           </a>
+          <span aria-hidden="true" className="opacity-45">
+            ·
+          </span>
           <a className={linkClass} href="/llms.txt">
+            <ChromeIcon name="file" size={13} />
             llms.txt
           </a>
         </div>
-        <div className="colophon-mobile-row flex flex-wrap gap-x-4 gap-y-0">
-          {legalLinks.map(({ path, title }) => (
-            <a className={linkClass} href={path} key={path}>
-              {title}
-            </a>
+        <div className="colophon-mobile-row flex flex-wrap items-center justify-center gap-x-2 gap-y-0 text-[11px] opacity-85">
+          {legalLinks.map(({ path, title }, index) => (
+            <span key={path} className="inline-flex items-center gap-2">
+              {index > 0 && (
+                <span aria-hidden="true" className="opacity-45">
+                  ·
+                </span>
+              )}
+              <a className={linkClass} href={path}>
+                {title}
+              </a>
+            </span>
           ))}
         </div>
       </nav>

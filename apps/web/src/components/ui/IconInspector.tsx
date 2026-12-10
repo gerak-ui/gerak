@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { Collapsible } from '@base-ui/react/collapsible';
 import { Dialog } from '@base-ui/react/dialog';
 import { getIcon, iconStyles, type Icon, type IconName, type IconStyle } from 'gerak';
-import { GerakIcon, IconView, type GerakHandle } from 'gerak/react';
+import { IconView, type GerakHandle } from 'gerak/react';
 import { example, formats, iconCategories, nextPose, type Format } from '@/data/library';
 import { useProAudition } from '@/data/proAuditions';
 import type { ProIconEntry } from '@/data/proCatalog';
 import { gerakBlue, gerakBlueColors, type Colors } from '@/data/signature';
 import { scrollToIconSection } from '@/utils/routes';
 import { ChromeIcon } from './ChromeIcon';
-import { CodeBlock } from './CodeBlock';
+import { CopyCode } from './Controls';
 import { ProPreviewImage } from './ProPreviewImage';
 
 type InspectorProps = {
@@ -34,28 +33,28 @@ function InspectorHeading({
 }) {
   return (
     <>
-      <header className="inspector-heading flex items-center justify-between gap-3 border-b border-line py-[10px] pr-3 pl-4 max-[580px]:py-[6px]">
+      <header className="inspector-heading flex items-center justify-between gap-3 border-b border-line px-4 py-3">
         <div className="inspector-title flex min-w-0 items-center gap-2">
           <Dialog.Title
-            className="min-w-0 truncate text-[18px] leading-[1.3] font-semibold tracking-[-0.035em]"
+            className="min-w-0 truncate text-[16px] leading-[1.3] font-semibold tracking-[-0.025em]"
             id="inspector-title"
           >
             {name}
           </Dialog.Title>
           {pro && (
-            <span className="pro-pill rounded-[5px] border border-line bg-soft px-[5px] py-[3px] font-mono text-[9px] leading-[1.1] font-semibold tracking-[0.02em] text-muted">
+            <span className="pro-pill rounded-full border border-line bg-soft px-[7px] py-[2px] font-mono text-[9px] leading-[1.2] font-semibold tracking-[0.03em] text-muted">
               PRO
             </span>
           )}
-          <span className="inspector-category truncate text-[11px] text-muted max-[580px]:hidden">
+          <span className="inspector-category truncate rounded-full bg-soft px-2 py-[2px] text-[11px] font-medium text-muted max-[580px]:hidden">
             {category}
           </span>
         </div>
         <Dialog.Close
-          className="button compact square size-8 shrink-0 border-transparent bg-transparent hover:bg-soft hover:text-ink max-[580px]:size-11"
+          className="grid size-7 shrink-0 place-items-center rounded-[7px] text-muted hover:bg-soft hover:text-ink max-[580px]:size-10"
           aria-label="Close icon details"
         >
-          <ChromeIcon name="close" size={16} />
+          <ChromeIcon name="close" size={15} />
         </Dialog.Close>
       </header>
       <Dialog.Description id="inspector-description" className="sr-only">
@@ -65,74 +64,10 @@ function InspectorHeading({
   );
 }
 
-function InspectorPreview({
-  icon,
-  state,
-  setState,
-  next,
-  size,
-  variant,
-  colors,
-  audible,
-}: {
-  icon: Icon;
-  state: string;
-  setState: (value: string) => void;
-  next: string;
-  size: number;
-  variant: IconStyle;
-  colors: Colors;
-  audible: boolean;
-}) {
-  const handle = useRef<GerakHandle>(null);
-  function play(value: string) {
-    setState(value);
-    handle.current?.play({ state: value, gesture: true });
-  }
-  return (
-    <div className="inspector-preview flex items-center gap-4 max-[580px]:gap-3" id="preview">
-      <button
-        type="button"
-        className="inspector-play grid size-20 flex-none place-items-center rounded-[8px] border border-line bg-panel [--gerak-surface:var(--panel)] hover:border-edge [&>svg]:scale-150"
-        aria-label={`Play ${icon.name} preview`}
-        onClick={() => play(next)}
-      >
-        <IconView
-          ref={handle}
-          icon={icon}
-          size={size}
-          state={state}
-          variant={variant}
-          primaryColor={colors[0]}
-          accentColor={colors[1]}
-          sound={audible}
-          trigger="manual"
-        />
-      </button>
-      <div className="inspector-pose grid min-w-0 gap-2">
-        <span className="inspector-label text-[11px] text-muted">State</span>
-        <div className="inspector-states flex flex-wrap gap-1" role="group" aria-label="Icon state">
-          {icon.states.map((value) => (
-            <button
-              type="button"
-              key={value}
-              className="min-h-8 rounded-[7px] border border-transparent px-[9px] text-xs capitalize text-muted hover:bg-soft hover:text-ink aria-[pressed=true]:border-line aria-[pressed=true]:bg-soft aria-[pressed=true]:text-ink max-[580px]:min-h-11"
-              aria-pressed={state === value}
-              onClick={() => play(value)}
-            >
-              {value}
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function InspectorLinks() {
   return (
     <footer
-      className="inspector-links flex justify-between gap-3 text-[11px] text-muted [&_a:hover]:text-ink [&_a:hover]:underline"
+      className="inspector-links flex items-center justify-between gap-3 pt-0.5 text-[11px] text-muted [&_a:hover]:text-ink [&_a:hover]:underline [&_a:hover]:underline-offset-[3px]"
       id="props"
     >
       <a href="/docs/#install">
@@ -154,8 +89,7 @@ export function IconInspectorContent({
   section,
 }: InspectorProps) {
   const icon = getIcon(name);
-  const customize = useRef<GerakHandle>(null);
-  const styleHandles = useRef<Partial<Record<IconStyle, GerakHandle | null>>>({});
+  const handle = useRef<GerakHandle>(null);
   const [state, setState] = useState(icon.states[0]);
   const [variant, setVariant] = useState(initialVariant);
   const [size, setSize] = useState(initialSize);
@@ -170,11 +104,22 @@ export function IconInspectorContent({
     primaryColor: primary,
     accentColor: accent,
   });
+
+  function play(value: string) {
+    setState(value);
+    handle.current?.play({ state: value, gesture: true });
+  }
+
   useEffect(() => {
     if (!section) return;
     const frame = requestAnimationFrame(() => scrollToIconSection(section, false));
     return () => cancelAnimationFrame(frame);
   }, [section]);
+
+  const segmentTrackClass = 'grid gap-[2px] rounded-[8px] bg-soft p-[3px]';
+  const segmentButtonClass =
+    'flex min-h-[28px] items-center justify-center rounded-[6px] border border-transparent px-2 text-xs font-medium capitalize text-muted hover:text-ink aria-[pressed=true]:border-line aria-[pressed=true]:bg-raised aria-[pressed=true]:text-ink aria-[pressed=true]:shadow-[0_1px_2px_color-mix(in_srgb,var(--ink)_7%,transparent)] max-[580px]:min-h-9';
+
   return (
     <>
       <InspectorHeading
@@ -182,36 +127,60 @@ export function IconInspectorContent({
         description={icon.description}
         category={iconCategories[name]}
       />
-      <div className="inspector-content grid min-h-0 auto-rows-max gap-3 overflow-y-auto overscroll-contain p-4 [scrollbar-width:thin] max-[580px]:px-4 max-[580px]:pt-3 max-[580px]:pb-4">
-        <InspectorPreview
-          icon={icon}
-          state={state}
-          setState={setState}
-          next={nextPose(name, state)}
-          size={size}
-          variant={variant}
-          colors={[primary, accent]}
-          audible={audible}
-        />
-        <Collapsible.Root className="inspector-customize border-t border-line pt-1">
-          <Collapsible.Trigger
-            className="inspector-customize-trigger flex min-h-9 w-full items-center gap-2 text-left text-xs max-[580px]:min-h-11 [&[aria-expanded='true']>svg:last-child]:rotate-180"
-            onClick={() => customize.current?.play({ gesture: true })}
+      <div className="inspector-content grid min-h-0 auto-rows-max gap-4 overflow-y-auto overscroll-contain p-4 [scrollbar-width:thin]">
+        <div
+          className="inspector-workbench grid grid-cols-[140px_minmax(0,1fr)] items-stretch gap-4 max-[580px]:grid-cols-1 max-[580px]:gap-3"
+          id="preview"
+        >
+          <button
+            type="button"
+            className="inspector-play group relative flex min-h-[140px] flex-col items-center justify-center rounded-[12px] border border-line bg-panel bg-[radial-gradient(circle,var(--line)_1px,transparent_1px)] bg-[length:14px_14px] [--gerak-surface:var(--panel)] hover:border-edge max-[580px]:min-h-[120px] [&>svg]:scale-125"
+            aria-label={`Play ${icon.name} preview`}
+            onClick={() => play(nextPose(name, state))}
           >
-            <GerakIcon ref={customize} name="gear" size={16} sound={audible} trigger="manual" />
-            Customize
-            <span className="ml-auto text-muted">
-              {variant[0].toUpperCase() + variant.slice(1)} · {size} px
+            <IconView
+              ref={handle}
+              icon={icon}
+              size={Math.min(Math.max(size, 28), 44)}
+              state={state}
+              variant={variant}
+              primaryColor={primary}
+              accentColor={accent}
+              sound={audible}
+              trigger="manual"
+            />
+            <span className="pointer-events-none absolute bottom-2 text-[10px] font-medium text-muted/70 transition-colors group-hover:text-muted">
+              Click to play
             </span>
-            <ChromeIcon name="chevron" size={14} />
-          </Collapsible.Trigger>
-          <Collapsible.Panel
-            className="inspector-customize-panel h-[var(--collapsible-panel-height)] overflow-hidden"
-            keepMounted
-          >
-            <div className="inspector-customize-content grid gap-3 pt-2 pb-1">
+          </button>
+
+          <div className="inspector-controls flex min-w-0 flex-col justify-between gap-2.5">
+            <div className="grid gap-1">
+              <span className="text-[11px] font-medium text-muted">State</span>
               <div
-                className="inspector-style grid grid-cols-3 gap-[2px] rounded-[8px] bg-soft p-[3px]"
+                className={segmentTrackClass}
+                style={{ gridTemplateColumns: `repeat(${icon.states.length}, minmax(0, 1fr))` }}
+                role="group"
+                aria-label="Icon state"
+              >
+                {icon.states.map((value) => (
+                  <button
+                    type="button"
+                    key={value}
+                    className={segmentButtonClass}
+                    aria-pressed={state === value}
+                    onClick={() => play(value)}
+                  >
+                    {value}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid gap-1">
+              <span className="text-[11px] font-medium text-muted">Style</span>
+              <div
+                className={`${segmentTrackClass} grid-cols-3`}
                 role="group"
                 aria-label="Icon style"
               >
@@ -219,92 +188,105 @@ export function IconInspectorContent({
                   <button
                     type="button"
                     key={value}
-                    className="flex min-h-8 items-center justify-center gap-[6px] rounded-[6px] border border-transparent text-xs capitalize text-muted aria-[pressed=true]:border-line aria-[pressed=true]:bg-raised aria-[pressed=true]:text-ink max-[580px]:min-h-11"
+                    className={segmentButtonClass}
                     aria-pressed={variant === value}
-                    onClick={() => {
-                      setVariant(value);
-                      styleHandles.current[value]?.play({ gesture: true });
-                    }}
+                    onClick={() => setVariant(value)}
                   >
-                    <GerakIcon
-                      ref={(node) => {
-                        styleHandles.current[value] = node;
-                      }}
-                      name={name}
-                      size={16}
-                      variant={value}
-                      trigger="manual"
-                      sound={audible}
-                    />
                     {value}
                   </button>
                 ))}
               </div>
-              <div className="inspector-settings flex items-center gap-3 max-[580px]:justify-between max-[580px]:gap-[10px]">
-                <label className="mr-auto flex items-center gap-[6px] text-[11px] text-muted max-[580px]:flex-col max-[580px]:items-start max-[580px]:gap-1">
-                  Size
-                  <span className="inspector-select relative inline-flex min-w-[84px]">
-                    <select
-                      className="min-h-8 w-full max-w-full appearance-none rounded-[6px] border border-line bg-raised pr-7 pl-[10px] text-xs text-ink max-[580px]:min-h-11"
-                      aria-label="Icon size"
-                      value={size}
-                      onChange={(e) => setSize(Number(e.target.value))}
-                    >
-                      {[...new Set([20, 24, 32, 40, 48, 64, initialSize])]
-                        .sort((a, b) => a - b)
-                        .map((value) => (
-                          <option key={value} value={value}>
-                            {value} px
-                          </option>
-                        ))}
-                    </select>
-                    <span className="pointer-events-none absolute top-1/2 right-[9px] -translate-y-1/2">
-                      <ChromeIcon name="chevron" size={12} />
-                    </span>
+            </div>
+
+            <div className="inspector-settings flex items-center justify-between gap-2 pt-0.5">
+              <label className="flex items-center gap-1.5 text-[11px] font-medium text-muted">
+                <span>Size</span>
+                <span className="inspector-select relative inline-flex">
+                  <select
+                    className="min-h-[30px] appearance-none rounded-[7px] border border-line bg-panel pr-6 pl-2 text-xs font-medium text-ink hover:border-edge max-[580px]:min-h-9"
+                    aria-label="Icon size"
+                    value={size}
+                    onChange={(e) => setSize(Number(e.target.value))}
+                  >
+                    {[...new Set([20, 24, 32, 40, 48, 64, initialSize])]
+                      .sort((a, b) => a - b)
+                      .map((value) => (
+                        <option key={value} value={value}>
+                          {value} px
+                        </option>
+                      ))}
+                  </select>
+                  <span className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 text-muted">
+                    <ChromeIcon name="chevron" size={11} />
                   </span>
-                </label>
-                <label className="flex items-center gap-[6px] text-[11px] text-muted max-[580px]:flex-col max-[580px]:items-start max-[580px]:gap-1">
-                  Primary
+                </span>
+              </label>
+
+              <div className="flex items-center gap-2">
+                <label className="flex items-center gap-1.5 text-[11px] font-medium text-muted">
+                  <span>Primary</span>
                   <input
-                    className="size-8 rounded-[6px] border border-line bg-raised p-[3px] max-[580px]:size-11"
+                    className="size-[26px] rounded-[6px] border border-line bg-panel p-[2px] hover:border-edge max-[580px]:size-9"
                     type="color"
+                    aria-label="Primary color"
                     value={primary}
                     onChange={(e) => setPrimary(e.target.value)}
                   />
                 </label>
-                <label className="flex items-center gap-[6px] text-[11px] text-muted max-[580px]:flex-col max-[580px]:items-start max-[580px]:gap-1">
-                  Accent
+                <label className="flex items-center gap-1.5 text-[11px] font-medium text-muted">
+                  <span>Accent</span>
                   <input
-                    className="size-8 rounded-[6px] border border-line bg-raised p-[3px] max-[580px]:size-11"
+                    className="size-[26px] rounded-[6px] border border-line bg-panel p-[2px] hover:border-edge max-[580px]:size-9"
                     type="color"
+                    aria-label="Accent color"
                     value={accent ?? gerakBlue}
                     onChange={(e) => setAccent(e.target.value)}
                   />
                 </label>
               </div>
             </div>
-          </Collapsible.Panel>
-        </Collapsible.Root>
-        <CodeBlock
+          </div>
+        </div>
+
+        <section
+          className="code-display code-display-block min-w-0 overflow-hidden rounded-[10px] border border-line bg-panel text-xs"
           id="code"
-          code={code}
-          copyLabel={`Copy ${format} code`}
-          codeLabel={`${format} code`}
-          toolbar={
-            <select
-              className="min-h-8 max-w-full rounded-[6px] border border-transparent bg-transparent px-[6px] text-xs text-ink max-[580px]:min-h-11"
+          aria-label="Icon code"
+        >
+          <div className="code-display-toolbar flex items-center justify-between gap-2 border-b border-line bg-raised px-2 py-[5px]">
+            <div
+              className="flex min-w-0 items-center gap-[2px] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              role="tablist"
               aria-label="Code format"
-              value={format}
-              onChange={(e) => setFormat(e.target.value as Format)}
             >
               {formats.map((value) => (
-                <option key={value} value={value}>
+                <button
+                  key={value}
+                  type="button"
+                  role="tab"
+                  aria-selected={format === value}
+                  className={`min-h-[26px] shrink-0 rounded-[6px] px-2 text-xs transition-colors ${
+                    format === value ? 'bg-soft font-medium text-ink' : 'text-muted hover:text-ink'
+                  }`}
+                  onClick={() => setFormat(value)}
+                >
                   {value}
-                </option>
+                </button>
               ))}
-            </select>
-          }
-        />
+            </div>
+            <div className="[&_.button]:min-h-[26px] [&_.button]:border-transparent [&_.button]:bg-transparent [&_.button:hover]:bg-soft">
+              <CopyCode text={code} label={`Copy ${format} code`} />
+            </div>
+          </div>
+          <pre
+            className="m-0 max-h-[230px] min-w-0 overflow-auto border-0 bg-panel p-3.5 font-mono text-[11.5px] leading-[1.65] [scrollbar-width:thin]"
+            tabIndex={0}
+            aria-label={`${format} code`}
+          >
+            <code>{code}</code>
+          </pre>
+        </section>
+
         <InspectorLinks />
       </div>
     </>
@@ -313,17 +295,61 @@ export function IconInspectorContent({
 
 function ProAuditionInspector({ icon, audible }: { icon: Icon; audible: boolean }) {
   const [state, setState] = useState(icon.states[0]);
+  const handle = useRef<GerakHandle>(null);
+
+  function play(value: string) {
+    setState(value);
+    handle.current?.play({ state: value, gesture: true });
+  }
+
   return (
-    <InspectorPreview
-      icon={icon}
-      state={state}
-      setState={setState}
-      next={icon.preview}
-      size={48}
-      variant="duotone"
-      colors={gerakBlueColors.light}
-      audible={audible}
-    />
+    <div
+      className="inspector-workbench grid grid-cols-[120px_minmax(0,1fr)] items-center gap-4 max-[580px]:grid-cols-1"
+      id="preview"
+    >
+      <button
+        type="button"
+        className="inspector-play group relative flex min-h-[120px] flex-col items-center justify-center rounded-[12px] border border-line bg-panel bg-[radial-gradient(circle,var(--line)_1px,transparent_1px)] bg-[length:14px_14px] [--gerak-surface:var(--panel)] hover:border-edge [&>svg]:scale-125"
+        aria-label={`Play ${icon.name} preview`}
+        onClick={() => play(icon.preview)}
+      >
+        <IconView
+          ref={handle}
+          icon={icon}
+          size={44}
+          state={state}
+          variant="duotone"
+          primaryColor={gerakBlueColors.light[0]}
+          accentColor={gerakBlueColors.light[1]}
+          sound={audible}
+          trigger="manual"
+        />
+        <span className="pointer-events-none absolute bottom-2 text-[10px] font-medium text-muted/70 transition-colors group-hover:text-muted">
+          Click to play
+        </span>
+      </button>
+      <div className="grid gap-1.5">
+        <span className="text-[11px] font-medium text-muted">State</span>
+        <div
+          className="grid gap-[2px] rounded-[8px] bg-soft p-[3px]"
+          style={{ gridTemplateColumns: `repeat(${icon.states.length}, minmax(0, 1fr))` }}
+          role="group"
+          aria-label="Icon state"
+        >
+          {icon.states.map((value) => (
+            <button
+              type="button"
+              key={value}
+              className="flex min-h-[28px] items-center justify-center rounded-[6px] border border-transparent px-2 text-xs font-medium capitalize text-muted hover:text-ink aria-[pressed=true]:border-line aria-[pressed=true]:bg-raised aria-[pressed=true]:text-ink"
+              aria-pressed={state === value}
+              onClick={() => play(value)}
+            >
+              {value}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -343,18 +369,18 @@ export function ProInspectorContent({
         category={entry.category}
         pro
       />
-      <div className="inspector-content inspector-pro-content grid min-h-0 auto-rows-max gap-3 overflow-y-auto overscroll-contain p-4 [scrollbar-width:thin] max-[580px]:px-4 max-[580px]:pt-3 max-[580px]:pb-4">
+      <div className="inspector-content inspector-pro-content grid min-h-0 auto-rows-max gap-4 overflow-y-auto overscroll-contain p-4 [scrollbar-width:thin]">
         {audition ? (
           <ProAuditionInspector icon={audition} audible={audible} />
         ) : (
-          <div className="inspector-preview flex items-center gap-4 max-[580px]:gap-3" id="preview">
-            <div className="inspector-play grid size-20 flex-none place-items-center rounded-[8px] border border-line bg-panel [--gerak-surface:var(--panel)]">
-              <ProPreviewImage id={entry.id} size={72} />
+          <div className="inspector-preview flex justify-center" id="preview">
+            <div className="inspector-play flex min-h-[120px] w-full items-center justify-center rounded-[12px] border border-line bg-panel bg-[radial-gradient(circle,var(--line)_1px,transparent_1px)] bg-[length:14px_14px] [--gerak-surface:var(--panel)]">
+              <ProPreviewImage id={entry.id} size={64} />
             </div>
           </div>
         )}
         <section
-          className="inspector-pro-access grid gap-[14px] rounded-[8px] border border-line bg-panel p-[14px]"
+          className="inspector-pro-access grid gap-3.5 rounded-[10px] border border-line bg-panel p-3.5"
           aria-label="Pro availability"
         >
           <div className="inspector-pro-copy">
@@ -401,7 +427,7 @@ export function IconInspector({
         <Dialog.Backdrop className="inspector-backdrop fixed inset-0 z-30 bg-[#05050880]" />
         <Dialog.Popup
           id="library-inspector"
-          className="icon-inspector inspector-dialog fixed top-1/2 left-1/2 z-[31] flex max-h-[min(760px,calc(100dvh-32px))] w-[min(520px,calc(100%-32px))] min-w-0 -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[10px] border border-line bg-raised shadow-[0_20px_70px_#0003] outline-none data-[tier=pro]:w-[min(460px,calc(100%-32px))] max-[580px]:max-h-[calc(100dvh-24px)] max-[580px]:w-[calc(100%-24px)] max-[580px]:data-[tier=pro]:w-[min(460px,calc(100%-24px))]"
+          className="icon-inspector inspector-dialog fixed top-1/2 left-1/2 z-[31] flex max-h-[min(760px,calc(100dvh-32px))] w-[min(560px,calc(100%-32px))] min-w-0 -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[14px] border border-line bg-raised shadow-[0_24px_80px_#00000028] outline-none data-[tier=pro]:w-[min(460px,calc(100%-32px))] max-[580px]:max-h-[calc(100dvh-24px)] max-[580px]:w-[calc(100%-24px)] max-[580px]:data-[tier=pro]:w-[min(460px,calc(100%-24px))]"
           data-tier={rendered && typeof rendered !== 'string' ? 'pro' : 'free'}
         >
           <div className="inspector-shell flex min-h-0 flex-col overflow-hidden">

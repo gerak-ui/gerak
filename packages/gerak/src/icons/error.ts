@@ -20,8 +20,14 @@ export const error: Icon = /* @__PURE__ */ defineIcon({
     return part('disc', 12, 12, discArt) + part('mark', 12, 12, stroke(cross, 1.75, ink));
   },
   rest: {
-    idle: { disc: { x: 0, y: 0, rotate: 0, sx: 1, sy: 1 }, mark: { y: 0, rotate: 0, sx: 1, sy: 1 } },
-    error: { disc: { x: 0, y: 0, rotate: 0, sx: 1, sy: 1 }, mark: { y: 0, rotate: 0, sx: 1, sy: 1 } },
+    idle: {
+      disc: { x: 0, y: 0, rotate: 0, sx: 1, sy: 1 },
+      mark: { y: 0, rotate: 0, sx: 1, sy: 1 },
+    },
+    error: {
+      disc: { x: 0, y: 0, rotate: 0, sx: 1, sy: 1 },
+      mark: { y: 0, rotate: 0, sx: 1, sy: 1 },
+    },
   },
   motion: {
     error: {

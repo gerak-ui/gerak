@@ -21,13 +21,7 @@ export const clockTick: Icon = /* @__PURE__ */ defineIcon({
       style === 'solid'
         ? fill(dial, primary)
         : (style === 'duotone' ? duotoneFill(dial) : '') + stroke(dial, 1.75),
-    ) +
-    part(
-      'hand',
-      12,
-      12,
-      stroke(hand, 1.75, style === 'solid' ? colorTokens.surface : primary),
-    ),
+    ) + part('hand', 12, 12, stroke(hand, 1.75, style === 'solid' ? colorTokens.surface : primary)),
   rest: {
     idle: { dial: { sx: 1, sy: 1 }, hand: { rotate: 0 } },
     ticking: { dial: { sx: 1, sy: 1 }, hand: { rotate: 30 } },
@@ -57,7 +51,10 @@ export const clockTick: Icon = /* @__PURE__ */ defineIcon({
     idle: {
       duration: 300,
       tracks: {
-        dial: [[0, { sx: 1, sy: 1 }], [1, { sx: 1, sy: 1 }]],
+        dial: [
+          [0, { sx: 1, sy: 1 }],
+          [1, { sx: 1, sy: 1 }],
+        ],
         hand: [
           [0, { rotate: 30 }],
           [0.7, { rotate: -6 }],

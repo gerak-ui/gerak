@@ -120,6 +120,36 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Vanilla: `<gerak-icon name="trash"></gerak-icon>`
 - shadcn: https://gerak.dev/r/trash.json
 
+### Sort (`sort`)
+
+- Description: Short and long bars weave past each other while the caret flips into order.
+- States: asc, desc
+- Keywords: order, ascending, descending, arrange, filter
+- Manifest: default import from `gerak/icons/sort`
+- Components: `Sort` and `SortIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="sort"></gerak-icon>`
+- shadcn: https://gerak.dev/r/sort.json
+
+### Sidebar (`sidebar`)
+
+- Description: A side panel glides shut while the window content expands to fill the canvas.
+- States: open, closed
+- Keywords: drawer, panel, navigation, layout, collapse
+- Manifest: default import from `gerak/icons/sidebar`
+- Components: `Sidebar` and `SidebarIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="sidebar"></gerak-icon>`
+- shadcn: https://gerak.dev/r/sidebar.json
+
+### Layout Grid (`layout-grid`)
+
+- Description: Four rounded tiles gather toward the center and snap out in a diagonal wave.
+- States: idle, arrange
+- Keywords: grid, tiles, dashboard, cards, view
+- Manifest: default import from `gerak/icons/layout-grid`
+- Components: `LayoutGrid` and `LayoutGridIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="layout-grid"></gerak-icon>`
+- shadcn: https://gerak.dev/r/layout-grid.json
+
 ### Lock (`lock`)
 
 - Description: A spring shackle lifts and clicks back into the padlock.
@@ -689,36 +719,6 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Components: `ChevronDown` and `ChevronDownIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
 - Vanilla: `<gerak-icon name="chevron-down"></gerak-icon>`
 - shadcn: https://gerak.dev/r/chevron-down.json
-
-### Sort (`sort`)
-
-- Description: Short and long bars weave past each other while the caret flips into order.
-- States: asc, desc
-- Keywords: order, ascending, descending, arrange, filter
-- Manifest: default import from `gerak/icons/sort`
-- Components: `Sort` and `SortIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
-- Vanilla: `<gerak-icon name="sort"></gerak-icon>`
-- shadcn: https://gerak.dev/r/sort.json
-
-### Layout Grid (`layout-grid`)
-
-- Description: Four rounded tiles gather toward the center and snap out in a diagonal wave.
-- States: idle, arrange
-- Keywords: grid, tiles, dashboard, cards, view
-- Manifest: default import from `gerak/icons/layout-grid`
-- Components: `LayoutGrid` and `LayoutGridIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
-- Vanilla: `<gerak-icon name="layout-grid"></gerak-icon>`
-- shadcn: https://gerak.dev/r/layout-grid.json
-
-### Sidebar (`sidebar`)
-
-- Description: A side panel glides shut while the window content expands to fill the canvas.
-- States: open, closed
-- Keywords: drawer, panel, navigation, layout, collapse
-- Manifest: default import from `gerak/icons/sidebar`
-- Components: `Sidebar` and `SidebarIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
-- Vanilla: `<gerak-icon name="sidebar"></gerak-icon>`
-- shadcn: https://gerak.dev/r/sidebar.json
 
 ### Chevron Up (`chevron-up`)
 

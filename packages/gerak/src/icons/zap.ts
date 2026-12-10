@@ -1,4 +1,13 @@
-import { colorTokens, defineIcon, duotoneFill, fill, part, sparks, stroke, type Icon } from '../icon';
+import {
+  colorTokens,
+  defineIcon,
+  duotoneFill,
+  fill,
+  part,
+  sparks,
+  stroke,
+  type Icon,
+} from '../icon';
 
 const { primary: p } = colorTokens;
 

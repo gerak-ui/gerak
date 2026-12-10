@@ -1,6 +1,35 @@
-# gerak
+<p align="center">
+  <a href="https://gerak.dev">
+    <img src="apps/web/public/social-card.png" alt="Gerak — Icons in motion." width="100%" />
+  </a>
+</p>
 
-Original animated icons for playful consumer products: warm silhouettes, cushioned motion, and soft sounds that earn their place.
+<h3 align="center">Icons in motion.</h3>
+
+<p align="center">
+  Animated SVG icons with optional tactile sound for React, Vue, Svelte, and the web.
+  <br />
+  <br />
+  <a href="https://gerak.dev"><strong>Website</strong></a> ·
+  <a href="https://gerak.dev/library/"><strong>Icon Library</strong></a> ·
+  <a href="https://gerak.dev/docs/"><strong>Docs</strong></a> ·
+  <a href="https://gerak.dev/llms.txt"><strong>llms.txt</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/gerak-ui/gerak/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-18181b.svg" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/icons-72%20free-00b2ff.svg" alt="72 Free Icons" />
+  <img src="https://img.shields.io/badge/dependencies-0-18181b.svg" alt="Zero Dependencies" />
+</p>
+
+---
+
+## Highlights
+
+- **72 original 24×24 icons** — crafted in `duotone`, `outline`, and `solid` styles.
+- **Cushioned WAAPI motion** — spring-like physics, SSR-safe, and respects `prefers-reduced-motion`.
+- **Optional tactile sound** — silent by default; opt in with bundled recordings or automatic Web Audio fallback.
+- **Works everywhere** — React, Vue 3, Svelte, Web Components, and [shadcn](https://gerak.dev/docs/#shadcn) copy-paste.
 
 ## Install
 
@@ -10,7 +39,13 @@ bun add gerak
 npm install gerak
 ```
 
-These commands are for the npm release. This repository does not publish from a build; while evaluating a checkout, use `npm run dev` or `npm pack -w gerak`.
+Or copy a single icon via the shadcn registry:
+
+```sh
+npx shadcn add https://gerak.dev/r/bell.json
+```
+
+## Quick Start
 
 ### React / Next.js
 
@@ -22,11 +57,11 @@ import { registerAllSounds } from 'gerak/sounds';
 
 registerAllSounds();
 
-export function Notifications({ soundEnabled }: { soundEnabled: boolean }) {
+export function Notifications({ sound = true }: { sound?: boolean }) {
   return (
-    <GerakProvider sound={soundEnabled} volume={0.45} variant="duotone">
-      <button aria-label="Ring bell">
-        <Bell size={24} className="[--gerak-primary:#18181b] [--gerak-accent:#818cf8]" />
+    <GerakProvider sound={sound} volume={0.45} variant="duotone">
+      <button aria-label="Notifications">
+        <Bell size={24} />
       </button>
       <Check sound={false} variant="outline" label="Confirmed" />
     </GerakProvider>
@@ -34,86 +69,85 @@ export function Notifications({ soundEnabled }: { soundEnabled: boolean }) {
 }
 ```
 
-Use `Check` by default; `CheckIcon` is the same export if a name collides. The provider is reactive and scopes settings without a global React configuration call. A prop wins over the nearest provider; nested providers inherit unspecified settings. Keep the accessible label on an actual button for keyboard interaction. To trigger from the entire button, set `trigger="manual"` and call the bound handle’s `play()` in its `onClick`.
-
-### Vue 3
+<details>
+<summary><strong>Vue 3</strong></summary>
 
 ```vue
 <script setup>
 import { ref } from 'vue';
 import { Bell, GerakProvider } from 'gerak/vue';
 import { registerAllSounds } from 'gerak/sounds';
+
 const sound = ref(true);
 registerAllSounds();
 </script>
 
 <template>
-  <GerakProvider :sound="sound" :volume="0.45"><Bell :size="28" /></GerakProvider>
+  <GerakProvider :sound="sound" :volume="0.45">
+    <Bell :size="24" />
+  </GerakProvider>
 </template>
 ```
 
-### Svelte / SvelteKit
+</details>
+
+<details>
+<summary><strong>Svelte / SvelteKit</strong></summary>
 
 ```svelte
 <script>
   import { Send, GerakProvider } from 'gerak/svelte';
-  let sound = false;
   let status = 'idle';
 </script>
 
-<GerakProvider {sound} volume={0.45}>
+<GerakProvider sound={false} volume={0.45}>
   <Send state={status} />
 </GerakProvider>
 ```
 
-Use a Svelte-aware bundler for components (the `svelte` export condition); use `gerak/svelte/action` for the `gerakIcon` action or when invoking the compiled adapter directly.
+</details>
 
-### Vanilla, Astro, or HTMX
+<details>
+<summary><strong>Vanilla / HTML / Astro</strong></summary>
 
 ```html
-<gerak-icon name="bell" size="32" style="--gerak-accent: #818cf8"></gerak-icon>
-<gerak-icon name="check" sound="false"></gerak-icon>
+<gerak-icon name="bell" size="24"></gerak-icon>
 <script type="module">
   import { defineGerakElement, gerak } from 'gerak/element';
   import { registerAllSounds } from 'gerak/sounds';
+
   defineGerakElement();
   registerAllSounds();
   gerak.set({ sound: true, volume: 0.45 });
 </script>
 ```
 
-Use a bundler or an import map for these bare imports. The element inherits `gerak.set()` live; explicit attributes win. Supported attributes: `name`, `variant`, `size`, `sound`, `volume`, `state`, `trigger`, `label`, `sound-base-url`. Vanilla apps can also import `mountIcon(host, manifest, options)` from `gerak` and a manifest from `gerak/icons/bell`; keep its returned handle and call `destroy()` on cleanup.
+</details>
 
-### shadcn copy-paste
+## Props
+
+| Prop                           | Default          | Description                                                            |
+| ------------------------------ | ---------------- | ---------------------------------------------------------------------- |
+| `variant`                      | `duotone`        | `duotone`, `outline`, or `solid`                                       |
+| `size`                         | `24`             | Icon size in pixels (`24×24` viewBox)                                  |
+| `state`                        | icon-specific    | Controlled pose (e.g. `open`/`closed`, `liked`/`unliked`)              |
+| `trigger`                      | `click`          | `click`, `hover` (silent), `manual`, or `state`                        |
+| `sound` / `volume`             | `false` / `0.45` | Opt-in audio and volume (`0`–`1`)                                      |
+| `primaryColor` / `accentColor` | `#00B2FF`        | Color overrides (also supports `--gerak-primary` and `--gerak-accent`) |
+
+Full API and guides at **[gerak.dev/docs](https://gerak.dev/docs/)**.
+
+## Contributing
+
+Contributions and new Free icons are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/architecture.md](docs/architecture.md) to get started.
 
 ```sh
-npx shadcn add https://<your-playground-host>/r/bell.json
-# or bunx shadcn add https://<your-playground-host>/r/bell.json
+npm ci
+npm run dev
 ```
 
-The web playground’s **shadcn add** button copies the exact command for its current origin and selected icon. The registry installs owned source and its small shared runtime in `components/icons/`; it doesn't need an installed `gerak`. The copy-paste version uses procedural fallback audio unless you supply samples.
+Before opening a PR, run `npm run build`, `npm run typecheck`, and `npm test`.
 
-## Behavior
+## License
 
-| Setting   | Default   | Behavior                                                                                                                                                        |
-| --------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `variant` | `duotone` | Also `outline` and `solid`.                                                                                                                                     |
-| `size`    | `24`      | Number of pixels; every icon uses a 24×24 viewBox.                                                                                                              |
-| `trigger` | `click`   | Click-only by default. Explicit `hover` is silent. `manual` uses `play()`; `state` skips automatic click. Semantic state changes animate except in manual mode. |
-| `sound`   | `false`   | Opt-in in the SDK; the playground starts on.                                                                                                                    |
-| `volume`  | `0.45`    | Clamped to 0–1. Live settings apply to the next cue and mute cancels active cues.                                                                               |
-| `label`   | none      | Decorative by default; a label exposes it as an image.                                                                                                          |
-
-Colors default to Gerak blue (`#00B2FF`) and a tint of the primary color. Override them with `--gerak-primary` and `--gerak-accent` on an ancestor or with a class such as Tailwind’s `[--gerak-accent:#818cf8]`, or use the `primaryColor` and `accentColor` props. Focus belongs to the containing control, not the SVG.
-
-`play("success")` and `stop()` are available through React and Vue refs, Svelte `bind:this`, the element, or the imperative handle. Keep state props/attributes as the source of truth for persistent states in framework components. Reduced motion skips WAAPI; semantic poses still render. React, Vue, and Svelte components render their static SVG on the server.
-
-Sound is unlocked by a user gesture. For a delayed confirmation, call `unlockAudio()` during the button gesture, then play the cue on completion. Import `registerAllSounds()` for all local embedded samples, or use `registerSound("check", clip)` with the default export of `gerak/sounds/check`. Alternatively, set `soundBaseUrl="/sounds"` and serve the named MP3s there. With no registered samples or base URL, Gerak makes no MP3 requests and uses the synth only. Failed or pending decoding also falls back to synth.
-
-## Add your own icon
-
-Draw a 24×24 SVG, name the moving parts with `data-rig-layer`, and animate those layers on click. To add sound, bring any clip you have permission to share and save the MP3 in `apps/web/public/sounds/`. Link it from the manifest, then run `npm run build:sounds` and `npm run build:registry`. Follow the [full authoring guide](CONTRIBUTING.md#add-a-free-icon).
-
-Development: `npm ci`, then `npm run dev`. Before opening a change, run `npm run typecheck`, `npm test`, and `npm run build`. See [the architecture](docs/architecture.md) for runtime details.
-
-[MIT](LICENSE). Use audio you have permission to distribute.
+[MIT](LICENSE) © [R. Dendi Anugerah Candra Diningrat](https://github.com/dendianugerah)

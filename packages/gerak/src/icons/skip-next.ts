@@ -2,8 +2,10 @@ import { colorTokens, defineIcon, part, silhouette, stroke, type Icon } from '..
 
 const { primary } = colorTokens;
 
-const wedge = 'M6.6 5.75a.85.85 0 0 1 1.3-.72l6.5 5.15a1.05 1.05 0 0 1 0 1.64l-6.5 5.15a.85.85 0 0 1-1.3-.72Z';
-const bar = 'M15.35 5.7a1.2 1.2 0 0 1 1.2-1.2h.7a1.2 1.2 0 0 1 1.2 1.2v12.6a1.2 1.2 0 0 1-1.2 1.2h-.7a1.2 1.2 0 0 1-1.2-1.2Z';
+const wedge =
+  'M6.6 5.75a.85.85 0 0 1 1.3-.72l6.5 5.15a1.05 1.05 0 0 1 0 1.64l-6.5 5.15a.85.85 0 0 1-1.3-.72Z';
+const bar =
+  'M15.35 5.7a1.2 1.2 0 0 1 1.2-1.2h.7a1.2 1.2 0 0 1 1.2 1.2v12.6a1.2 1.2 0 0 1-1.2 1.2h-.7a1.2 1.2 0 0 1-1.2-1.2Z';
 
 const art = (style: 'duotone' | 'outline' | 'solid', d: string) =>
   style === 'solid' ? silhouette(style, d) + stroke(d, 1.45, primary) : silhouette(style, d);

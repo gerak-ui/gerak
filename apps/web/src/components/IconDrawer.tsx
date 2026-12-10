@@ -65,7 +65,7 @@ export function IconDrawer({
               <>
                 {panel(
                   <button
-                    className="drawer-stage grid min-h-[163px] w-full place-items-center rounded-[12px] border border-line bg-panel p-4 [--gerak-surface:var(--panel)] hover:border-edge"
+                    className="drawer-stage group relative grid min-h-[164px] w-full place-items-center rounded-[12px] border border-line bg-panel bg-[radial-gradient(circle,var(--line)_1px,transparent_1px)] bg-[length:14px_14px] p-4 [--gerak-surface:var(--panel)] hover:border-edge"
                     type="button"
                     aria-label={`Replay ${icon.name}`}
                     onClick={() => play(icon.motion[state] ? state : nextPose(name, state))}
@@ -74,13 +74,15 @@ export function IconDrawer({
                       ref={handle}
                       name={name}
                       state={state}
-                      size={88}
+                      size={80}
                       variant={variant}
                       trigger="manual"
                       primaryColor={primaryColor}
                       accentColor={accentColor}
                     />
-                    <span className="text-xs text-muted">Replay</span>
+                    <span className="pointer-events-none absolute bottom-2.5 text-[11px] font-medium text-muted/75 transition-colors group-hover:text-muted">
+                      Click to replay
+                    </span>
                   </button>,
                 )}
                 <div className="drawer-controls mt-[9px] flex flex-wrap items-center gap-[7px]">

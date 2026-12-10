@@ -461,6 +461,19 @@ export function LibraryPage({
                 aria-label="Search icons"
                 placeholder="e.g. bell, crown"
               />
+              {query && (
+                <button
+                  type="button"
+                  className="grid size-5 flex-none place-items-center rounded-full text-muted hover:bg-soft hover:text-ink"
+                  aria-label="Clear search"
+                  onClick={() => {
+                    setQuery('');
+                    searchInput.current?.focus();
+                  }}
+                >
+                  <ChromeIcon name="close" size={12} />
+                </button>
+              )}
             </label>
             <MobileSheet
               title="Icon filters"
@@ -553,7 +566,7 @@ export function LibraryPage({
               </div>
               {totalPages > 1 && (
                 <nav
-                  className="library-pagination mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4"
+                  className="library-pagination mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 max-[580px]:flex-col max-[580px]:items-center max-[580px]:gap-2.5"
                   aria-label="Icon pages"
                 >
                   <span className="font-mono text-xs text-muted">

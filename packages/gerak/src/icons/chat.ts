@@ -13,7 +13,9 @@ export const chat: Icon = /* @__PURE__ */ defineIcon({
   preview: 'typing',
   art: (style) => {
     const ink = (x: number) =>
-      style === 'outline' ? dot(x, 10.86, primary, false) : dot(x, 10.86, style === 'solid' ? surface : primary);
+      style === 'outline'
+        ? dot(x, 10.86, primary, false)
+        : dot(x, 10.86, style === 'solid' ? surface : primary);
     return (
       part(
         'bubble',

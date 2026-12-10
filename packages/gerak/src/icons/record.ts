@@ -4,7 +4,8 @@ const { primary } = colorTokens;
 
 const ring = 'M12 4.05a7.95 7.95 0 1 1 0 15.9 7.95 7.95 0 0 1 0-15.9Z';
 const button = 'M12 7.55a4.45 4.45 0 1 1 0 8.9 4.45 4.45 0 0 1 0-8.9Z';
-const latch = 'M9.55 9.55h4.9a1.05 1.05 0 0 1 1.05 1.05v2.8a1.05 1.05 0 0 1-1.05 1.05h-4.9a1.05 1.05 0 0 1-1.05-1.05v-2.8a1.05 1.05 0 0 1 1.05-1.05Z';
+const latch =
+  'M9.55 9.55h4.9a1.05 1.05 0 0 1 1.05 1.05v2.8a1.05 1.05 0 0 1-1.05 1.05h-4.9a1.05 1.05 0 0 1-1.05-1.05v-2.8a1.05 1.05 0 0 1 1.05-1.05Z';
 
 export const record: Icon = /* @__PURE__ */ defineIcon({
   name: 'Record',
@@ -21,12 +22,7 @@ export const record: Icon = /* @__PURE__ */ defineIcon({
         ? silhouette(style, ring) + stroke(ring, 1.5, primary)
         : (style === 'duotone' ? duotoneFill(ring) : '') + stroke(ring, 1.75, primary),
     ) +
-    part(
-      'button',
-      12,
-      12,
-      style === 'solid' ? '' : silhouette(style, button),
-    ) +
+    part('button', 12, 12, style === 'solid' ? '' : silhouette(style, button)) +
     part(
       'latch',
       12,
