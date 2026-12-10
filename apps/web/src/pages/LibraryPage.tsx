@@ -490,7 +490,7 @@ export function LibraryPage({
               <ChromeIcon name="search" />
               <input
                 ref={searchInput}
-                className="w-full min-w-0 py-[5px] text-[13px] text-ink outline-none"
+                className="w-full min-w-0 py-[5px] text-[13px] text-ink outline-none [&::-webkit-search-cancel-button]:hidden"
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
