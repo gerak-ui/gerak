@@ -151,7 +151,7 @@ export function Colophon({
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-8 max-[580px]:grid-cols-1 max-[580px]:gap-7">
         <div className="min-w-0 [&_svg]:w-[68px]">
           <GerakBrand />
-          <p className="mt-2 text-xs text-muted">Icons in motion.</p>
+          <p className="mt-2 text-xs text-muted font-display">Icons in motion.</p>
         </div>
         <nav
           className="grid grid-cols-3 gap-x-8 gap-y-6 max-[580px]:gap-x-6"
