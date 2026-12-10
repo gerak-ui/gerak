@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,10 +18,13 @@ export default defineConfig(({ command, isPreview }) => ({
       name: 'gerak-static-docs',
       configureServer(server) {
         server.middlewares.use((request, response, next) => {
-          // Chrome probes this optional file; don't let the SPA fallback turn it
-          // into HTML that the SEO transformer mistakes for a page.
+          // Don't let Vite's SPA fallback turn missing static probes or audio
+          // files into HTML that the SEO transformer mistakes for a page.
+          const pathname = request.url?.split('?', 1)[0];
           if (
-            request.url?.split('?', 1)[0] === '/.well-known/appspecific/com.chrome.devtools.json'
+            pathname === '/.well-known/appspecific/com.chrome.devtools.json' ||
+            (pathname?.startsWith('/sounds/') &&
+              !existsSync(resolve(root, 'public', pathname.slice(1))))
           ) {
             response.statusCode = 404;
             response.end();

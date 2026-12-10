@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { Tabs } from '@base-ui/react/tabs';
 import { getIcon, iconStyles, type IconName, type IconStyle } from 'gerak';
 import { GerakIcon, type GerakHandle } from 'gerak/react';
@@ -21,11 +21,17 @@ export function TryIcon({
   label?: string;
   className?: string;
   sound?: boolean;
-  handleRef?: RefObject<GerakHandle | null>;
+  handleRef?: Ref<GerakHandle>;
   onPlay?: () => void;
 }) {
   const internalRef = useRef<GerakHandle>(null);
-  const ref = handleRef ?? internalRef;
+  const setRef = (node: GerakHandle | null) => {
+    internalRef.current = node;
+    if (typeof handleRef === 'function') handleRef(node);
+    else if (handleRef && 'current' in handleRef) {
+      (handleRef as { current: GerakHandle | null }).current = node;
+    }
+  };
   const spring = useRef<Animation | undefined>(undefined);
   const [state, setState] = useState<string>();
   const icon = getIcon(name);
@@ -58,12 +64,12 @@ export function TryIcon({
         }
         const next = nextPose(name, state);
         setState(next);
-        ref.current?.play({ state: next, gesture: true });
+        internalRef.current?.play({ state: next, gesture: true });
         onPlay?.();
       }}
     >
       <GerakIcon
-        ref={ref}
+        ref={setRef}
         name={name}
         size={size}
         state={state}
@@ -121,18 +127,19 @@ export function CopyCode({
   iconOnly?: boolean;
 }) {
   const [result, setResult] = useState<{ text: string; message: string }>();
-  const { copy, write } = useCopyMotion();
+  const { copy, check, write } = useCopyMotion();
   const message = result?.text === text ? result.message : '';
+  const copied = message === 'Copied';
   useEffect(() => {
-    if (message !== 'Copied') return;
+    if (!copied) return;
     const timer = window.setTimeout(() => setResult(undefined), 2000);
     return () => window.clearTimeout(timer);
-  }, [message, result]);
+  }, [copied, result]);
   return (
     <span className="copy-action relative inline-flex flex-none">
       <button
         className={`button compact copy-button ${iconOnly ? 'square' : ''}`.trim()}
-        data-copied={message === 'Copied' || undefined}
+        data-copied={copied || undefined}
         type="button"
         aria-label={label}
         title={label}
@@ -146,17 +153,30 @@ export function CopyCode({
         }}
       >
         <span
-          className="copy-symbol pointer-events-none flex items-center justify-center"
+          className="copy-symbol pointer-events-none relative grid size-4 place-items-center"
           aria-hidden="true"
         >
-          <GerakIcon ref={copy} name="copy" size={16} trigger="manual" />
+          <span
+            className={`col-start-1 row-start-1 flex items-center justify-center motion-safe:transition-[opacity,transform] motion-safe:duration-200 motion-safe:ease-[var(--ease-out)] ${
+              copied ? 'scale-50 opacity-0' : 'scale-100 opacity-100'
+            }`}
+          >
+            <GerakIcon ref={copy} name="copy" size={16} trigger="manual" />
+          </span>
+          <span
+            className={`col-start-1 row-start-1 flex items-center justify-center text-accent motion-safe:transition-[opacity,transform] motion-safe:duration-200 motion-safe:ease-[var(--ease-out)] ${
+              copied ? 'scale-100 opacity-100' : 'scale-50 opacity-0'
+            }`}
+          >
+            <GerakIcon ref={check} name="check" size={16} trigger="manual" />
+          </span>
         </span>
         {!iconOnly && (
           <span
             className="copy-label pointer-events-none flex min-w-[43px] items-center justify-start text-left"
             aria-hidden="true"
           >
-            {message === 'Copied' ? 'Copied' : 'Copy'}
+            {copied ? 'Copied' : 'Copy'}
           </span>
         )}
       </button>

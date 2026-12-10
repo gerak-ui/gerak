@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
+import { Tabs } from '@base-ui/react/tabs';
 import { getIcon, iconStyles, type Icon, type IconName, type IconStyle } from 'gerak';
 import { IconView, type GerakHandle } from 'gerak/react';
 import { example, formats, iconCategories, nextPose, type Format } from '@/data/library';
@@ -96,6 +97,7 @@ export function IconInspectorContent({
   const [primary, setPrimary] = useState(colors[0]);
   const [accent, setAccent] = useState(colors[1]);
   const [format, setFormat] = useState<Format>('React');
+  const colorsCustomized = primary !== colors[0] || accent !== colors[1];
   const code = example(format, {
     name,
     state,
@@ -111,14 +113,39 @@ export function IconInspectorContent({
   }
 
   useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.code !== 'Space' || event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'SELECT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'BUTTON' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      event.preventDefault();
+      const next = nextPose(name, state);
+      setState(next);
+      handle.current?.play({ state: next, gesture: true });
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [name, state]);
+
+  useEffect(() => {
     if (!section) return;
     const frame = requestAnimationFrame(() => scrollToIconSection(section, false));
     return () => cancelAnimationFrame(frame);
   }, [section]);
 
-  const segmentTrackClass = 'grid gap-[2px] rounded-[8px] bg-soft p-[3px]';
+  const segmentTrackClass = 'relative grid gap-[2px] rounded-[8px] bg-soft p-[3px]';
+  const segmentIndicatorClass =
+    'pointer-events-none absolute top-[var(--active-tab-top)] left-[var(--active-tab-left)] h-[var(--active-tab-height)] w-[var(--active-tab-width)] rounded-[6px] border border-line bg-raised shadow-[0_1px_2px_color-mix(in_srgb,var(--ink)_7%,transparent)] motion-safe:transition-[left,top,width,height] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]';
   const segmentButtonClass =
-    'flex min-h-[28px] items-center justify-center rounded-[6px] border border-transparent px-2 text-xs font-medium capitalize text-muted hover:text-ink aria-[pressed=true]:border-line aria-[pressed=true]:bg-raised aria-[pressed=true]:text-ink aria-[pressed=true]:shadow-[0_1px_2px_color-mix(in_srgb,var(--ink)_7%,transparent)] max-[580px]:min-h-9';
+    'relative z-[1] flex min-h-[28px] items-center justify-center rounded-[6px] px-2 text-xs font-medium capitalize text-muted hover:text-ink aria-[selected=true]:text-ink max-[580px]:min-h-9';
 
   return (
     <>
@@ -134,7 +161,7 @@ export function IconInspectorContent({
         >
           <button
             type="button"
-            className="inspector-play group relative flex min-h-[140px] flex-col items-center justify-center rounded-[12px] border border-line bg-panel bg-[radial-gradient(circle,var(--line)_1px,transparent_1px)] bg-[length:14px_14px] [--gerak-surface:var(--panel)] hover:border-edge max-[580px]:min-h-[120px] [&>svg]:scale-125"
+            className="inspector-play group relative flex min-h-[140px] flex-col items-center justify-center rounded-[12px] border border-line bg-panel bg-[radial-gradient(circle,var(--line)_1px,transparent_1px)] bg-[length:14px_14px] [--gerak-surface:var(--panel)] hover:border-edge max-[580px]:min-h-[120px] motion-safe:transition-[border-color,transform] motion-safe:duration-150 motion-safe:ease-[var(--ease-out)] motion-safe:active:scale-[0.97] motion-safe:active:duration-[80ms] [&>svg]:scale-125"
             aria-label={`Play ${icon.name} preview`}
             onClick={() => play(nextPose(name, state))}
           >
@@ -150,55 +177,52 @@ export function IconInspectorContent({
               trigger="manual"
             />
             <span className="pointer-events-none absolute bottom-2 text-[10px] font-medium text-muted/70 transition-colors group-hover:text-muted">
-              Click to play
+              Click
+              <span className="max-[580px]:hidden"> or Space</span>
             </span>
           </button>
 
           <div className="inspector-controls flex min-w-0 flex-col justify-between gap-2.5">
             <div className="grid gap-1">
               <span className="text-[11px] font-medium text-muted">State</span>
-              <div
-                className={segmentTrackClass}
-                style={{ gridTemplateColumns: `repeat(${icon.states.length}, minmax(0, 1fr))` }}
-                role="group"
-                aria-label="Icon state"
-              >
-                {icon.states.map((value) => (
-                  <button
-                    type="button"
-                    key={value}
-                    className={segmentButtonClass}
-                    aria-pressed={state === value}
-                    onClick={() => play(value)}
-                  >
-                    {value}
-                  </button>
-                ))}
-              </div>
+              <Tabs.Root value={state} onValueChange={(value) => play(String(value))}>
+                <Tabs.List
+                  className={segmentTrackClass}
+                  style={{ gridTemplateColumns: `repeat(${icon.states.length}, minmax(0, 1fr))` }}
+                  aria-label="Icon state"
+                >
+                  {icon.states.map((value) => (
+                    <Tabs.Tab
+                      key={value}
+                      value={value}
+                      className={segmentButtonClass}
+                      onClick={() => {
+                        if (state === value) play(value);
+                      }}
+                    >
+                      {value}
+                    </Tabs.Tab>
+                  ))}
+                  <Tabs.Indicator className={segmentIndicatorClass} />
+                </Tabs.List>
+              </Tabs.Root>
             </div>
 
             <div className="grid gap-1">
               <span className="text-[11px] font-medium text-muted">Style</span>
-              <div
-                className={`${segmentTrackClass} grid-cols-3`}
-                role="group"
-                aria-label="Icon style"
-              >
-                {iconStyles.map((value) => (
-                  <button
-                    type="button"
-                    key={value}
-                    className={segmentButtonClass}
-                    aria-pressed={variant === value}
-                    onClick={() => setVariant(value)}
-                  >
-                    {value}
-                  </button>
-                ))}
-              </div>
+              <Tabs.Root value={variant} onValueChange={(value) => setVariant(value as IconStyle)}>
+                <Tabs.List className={`${segmentTrackClass} grid-cols-3`} aria-label="Icon style">
+                  {iconStyles.map((value) => (
+                    <Tabs.Tab key={value} value={value} className={segmentButtonClass}>
+                      {value}
+                    </Tabs.Tab>
+                  ))}
+                  <Tabs.Indicator className={segmentIndicatorClass} />
+                </Tabs.List>
+              </Tabs.Root>
             </div>
 
-            <div className="inspector-settings flex items-center justify-between gap-2 pt-0.5">
+            <div className="inspector-settings flex flex-wrap items-center justify-between gap-2 pt-0.5">
               <label className="flex items-center gap-1.5 text-[11px] font-medium text-muted">
                 <span>Size</span>
                 <span className="inspector-select relative inline-flex">
@@ -243,6 +267,19 @@ export function IconInspectorContent({
                     onChange={(e) => setAccent(e.target.value)}
                   />
                 </label>
+                {colorsCustomized && (
+                  <button
+                    type="button"
+                    className="rounded-[5px] px-1.5 py-0.5 text-[11px] font-medium text-muted hover:bg-soft hover:text-ink"
+                    aria-label="Reset colors"
+                    onClick={() => {
+                      setPrimary(colors[0]);
+                      setAccent(colors[1]);
+                    }}
+                  >
+                    Reset
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -254,26 +291,27 @@ export function IconInspectorContent({
           aria-label="Icon code"
         >
           <div className="code-display-toolbar flex items-center justify-between gap-2 border-b border-line bg-raised px-2 py-[5px]">
-            <div
-              className="flex min-w-0 items-center gap-[2px] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-              role="tablist"
-              aria-label="Code format"
+            <Tabs.Root
+              value={format}
+              onValueChange={(value) => setFormat(value as Format)}
+              className="min-w-0"
             >
-              {formats.map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  role="tab"
-                  aria-selected={format === value}
-                  className={`min-h-[26px] shrink-0 rounded-[6px] px-2 text-xs transition-colors ${
-                    format === value ? 'bg-soft font-medium text-ink' : 'text-muted hover:text-ink'
-                  }`}
-                  onClick={() => setFormat(value)}
-                >
-                  {value}
-                </button>
-              ))}
-            </div>
+              <Tabs.List
+                className="relative flex min-w-0 items-center gap-[2px] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                aria-label="Code format"
+              >
+                {formats.map((value) => (
+                  <Tabs.Tab
+                    key={value}
+                    value={value}
+                    className="relative z-[1] min-h-[26px] shrink-0 rounded-[6px] px-2 text-xs text-muted transition-colors hover:text-ink aria-[selected=true]:font-medium aria-[selected=true]:text-ink"
+                  >
+                    {value}
+                  </Tabs.Tab>
+                ))}
+                <Tabs.Indicator className="pointer-events-none absolute top-[var(--active-tab-top)] left-[var(--active-tab-left)] h-[var(--active-tab-height)] w-[var(--active-tab-width)] rounded-[6px] bg-soft motion-safe:transition-[left,top,width,height] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]" />
+              </Tabs.List>
+            </Tabs.Root>
             <div className="[&_.button]:min-h-[26px] [&_.button]:border-transparent [&_.button]:bg-transparent [&_.button:hover]:bg-soft">
               <CopyCode text={code} label={`Copy ${format} code`} />
             </div>
@@ -322,6 +360,7 @@ function ProAuditionInspector({ icon, audible }: { icon: Icon; audible: boolean 
           primaryColor={gerakBlueColors.light[0]}
           accentColor={gerakBlueColors.light[1]}
           sound={audible}
+          soundBaseUrl=""
           trigger="manual"
         />
         <span className="pointer-events-none absolute bottom-2 text-[10px] font-medium text-muted/70 transition-colors group-hover:text-muted">

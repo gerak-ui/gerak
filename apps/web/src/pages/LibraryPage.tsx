@@ -9,7 +9,7 @@ import {
 } from 'react';
 import { Menu } from '@base-ui/react/menu';
 import { getIcon, iconNames, iconStyles, type IconName, type IconStyle } from 'gerak';
-import { GerakIcon } from 'gerak/react';
+import { GerakIcon, type GerakHandle } from 'gerak/react';
 import {
   ChromeIcon,
   CodeMark,
@@ -85,6 +85,7 @@ function LibraryFilters({
   colors: ReactNode;
 }) {
   const id = useId();
+  const styleHandles = useRef<Partial<Record<IconStyle, GerakHandle | null>>>({});
   const filterButtonClass =
     'flex min-w-0 items-center gap-2 rounded-[7px] px-2 py-[6px] text-left text-[13px] text-muted hover:bg-soft hover:text-ink aria-[pressed=true]:bg-soft aria-[pressed=true]:text-ink motion-safe:transition-[background-color,color,transform] motion-safe:duration-150 motion-safe:ease-[var(--ease-out)] motion-safe:active:scale-[0.97] motion-safe:active:duration-[80ms]';
   return (
@@ -130,9 +131,20 @@ function LibraryFilters({
             type="button"
             className={filterButtonClass}
             aria-pressed={variant === value}
-            onClick={() => setVariant(value)}
+            onClick={() => {
+              setVariant(value);
+              styleHandles.current[value]?.play({ sound: false });
+            }}
           >
-            <GerakIcon name="bell" size={15} variant={value} trigger="manual" />
+            <GerakIcon
+              ref={(node) => {
+                styleHandles.current[value] = node;
+              }}
+              name="bell"
+              size={15}
+              variant={value}
+              trigger="manual"
+            />
             <span className="capitalize">{value}</span>
           </button>
         ))}
@@ -400,6 +412,33 @@ export function LibraryPage({
     setPage(1);
   }, [query, tier, category]);
 
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey || inspecting) return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      event.preventDefault();
+      searchInput.current?.focus();
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [inspecting]);
+
+  function resetFilters() {
+    setTier('All');
+    setCategory('All');
+    setVariant('duotone');
+    setSize(32);
+  }
+
   function goToPage(nextPage: number) {
     const clamped = Math.max(1, Math.min(totalPages, nextPage));
     if (clamped === currentPage) return;
@@ -458,7 +497,7 @@ export function LibraryPage({
                 aria-label="Search icons"
                 placeholder="e.g. bell, crown"
               />
-              {query && (
+              {query ? (
                 <button
                   type="button"
                   className="grid size-5 flex-none place-items-center rounded-full text-muted hover:bg-soft hover:text-ink"
@@ -470,8 +509,24 @@ export function LibraryPage({
                 >
                   <ChromeIcon name="close" size={12} />
                 </button>
+              ) : (
+                <kbd
+                  aria-hidden="true"
+                  className="pointer-events-none hidden h-[18px] min-w-[18px] flex-none place-items-center rounded-[4px] border border-line bg-soft px-1 font-mono text-[10px] text-muted sm:grid"
+                >
+                  /
+                </kbd>
               )}
             </label>
+            {activeFilters > 0 && (
+              <button
+                type="button"
+                className="button compact whitespace-nowrap text-muted hover:text-ink max-[580px]:hidden"
+                onClick={resetFilters}
+              >
+                Reset
+              </button>
+            )}
             <MobileSheet
               title="Icon filters"
               label={filterLabel}
