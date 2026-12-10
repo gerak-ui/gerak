@@ -22,6 +22,7 @@ export { default as Sun, default as SunIcon } from './Sun.svelte';
 export { default as Moon, default as MoonIcon } from './Moon.svelte';
 export { default as Info, default as InfoIcon } from './Info.svelte';
 export { default as Warning, default as WarningIcon } from './Warning.svelte';
+export { default as Error, default as ErrorIcon } from './Error.svelte';
 export { default as Help, default as HelpIcon } from './Help.svelte';
 export { default as Calendar, default as CalendarIcon } from './Calendar.svelte';
 export { default as User, default as UserIcon } from './User.svelte';

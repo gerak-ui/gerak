@@ -43,6 +43,7 @@ import sun from '../icons/sun';
 import moon from '../icons/moon';
 import info from '../icons/info';
 import warning from '../icons/warning';
+import error from '../icons/error';
 import help from '../icons/help';
 import calendar from '../icons/calendar';
 import user from '../icons/user';
@@ -180,6 +181,7 @@ export const Sun = /* @__PURE__ */ vueIcon(sun);
 export const Moon = /* @__PURE__ */ vueIcon(moon);
 export const Info = /* @__PURE__ */ vueIcon(info);
 export const Warning = /* @__PURE__ */ vueIcon(warning);
+export const Error = /* @__PURE__ */ vueIcon(error);
 export const Help = /* @__PURE__ */ vueIcon(help);
 export const Calendar = /* @__PURE__ */ vueIcon(calendar);
 export const User = /* @__PURE__ */ vueIcon(user);
@@ -229,6 +231,7 @@ export {
   Moon as MoonIcon,
   Info as InfoIcon,
   Warning as WarningIcon,
+  Error as ErrorIcon,
   Help as HelpIcon,
   Calendar as CalendarIcon,
   User as UserIcon,

@@ -240,11 +240,21 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Vanilla: `<gerak-icon name="info"></gerak-icon>`
 - shadcn: https://gerak.dev/r/info.json
 
+### Error (`error`)
+
+- Description: The cross presses into the disc, then rights itself on the decay.
+- States: idle, error
+- Keywords: cross, fail, problem, mistake, invalid, wrong
+- Manifest: default import from `gerak/icons/error`
+- Components: `Error` and `ErrorIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="error"></gerak-icon>`
+- shadcn: https://gerak.dev/r/error.json
+
 ### Warning (`warning`)
 
 - Description: The triangle shakes on its base while the exclamation drops and bounces still.
 - States: idle, alert
-- Keywords: alert, caution, danger, error
+- Keywords: alert, caution, danger, attention
 - Manifest: default import from `gerak/icons/warning`
 - Components: `Warning` and `WarningIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
 - Vanilla: `<gerak-icon name="warning"></gerak-icon>`
@@ -490,13 +500,13 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Vanilla: `<gerak-icon name="file"></gerak-icon>`
 - shadcn: https://gerak.dev/r/file.json
 
-### ThumbsUp (`thumbs-up`)
+### Thumbs up (`thumbs-up`)
 
 - Description: A hand lifts into a thumbs-up while the cuff catches up.
 - States: idle, approve
 - Keywords: approve, like, reaction, positive
 - Manifest: default import from `gerak/icons/thumbs-up`
-- Components: `ThumbsUp` and `ThumbsUpIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Components: `Thumbs up` and `Thumbs upIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
 - Vanilla: `<gerak-icon name="thumbs-up"></gerak-icon>`
 - shadcn: https://gerak.dev/r/thumbs-up.json
 

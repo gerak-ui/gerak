@@ -26,6 +26,7 @@ import sun from '../icons/sun';
 import moon from '../icons/moon';
 import info from '../icons/info';
 import warning from '../icons/warning';
+import error from '../icons/error';
 import help from '../icons/help';
 import calendar from '../icons/calendar';
 import user from '../icons/user';
@@ -76,6 +77,7 @@ export const Sun = /* @__PURE__ */ reactIcon(sun);
 export const Moon = /* @__PURE__ */ reactIcon(moon);
 export const Info = /* @__PURE__ */ reactIcon(info);
 export const Warning = /* @__PURE__ */ reactIcon(warning);
+export const Error = /* @__PURE__ */ reactIcon(error);
 export const Help = /* @__PURE__ */ reactIcon(help);
 export const Calendar = /* @__PURE__ */ reactIcon(calendar);
 export const User = /* @__PURE__ */ reactIcon(user);
@@ -125,6 +127,7 @@ export {
   Moon as MoonIcon,
   Info as InfoIcon,
   Warning as WarningIcon,
+  Error as ErrorIcon,
   Help as HelpIcon,
   Calendar as CalendarIcon,
   User as UserIcon,

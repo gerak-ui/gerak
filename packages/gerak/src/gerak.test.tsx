@@ -61,6 +61,7 @@ describe('original icon manifests', () => {
       'sun',
       'moon',
       'info',
+      'error',
       'warning',
       'help',
       'calendar',

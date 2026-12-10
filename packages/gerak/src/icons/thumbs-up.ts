@@ -4,7 +4,7 @@ const hand =
   'M8.8 10.2 11.6 6c.55-.85.7-1.75.75-2.8.04-.7.72-1.12 1.35-.85 1.6.7 1.95 2.05 1.3 4.5l-.5 1.8h3.1c1.5 0 2.35 1.05 2 2.5l-1.5 6.15a2.6 2.6 0 0 1-2.55 2H9.4c-.7 0-1.3-.25-1.8-.7';
 const cuff = 'M4 10.2h3.4v9H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z';
 export const thumbsUp: Icon = defineIcon({
-  name: 'ThumbsUp',
+  name: 'Thumbs up',
   label: 'Thumb pop',
   description: 'A hand lifts into a thumbs-up while the cuff catches up.',
   states: ['idle', 'approve'],

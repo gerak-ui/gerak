@@ -28,6 +28,7 @@ export const iconCategories = {
   moon: 'Interface',
   info: 'Interface',
   warning: 'Interface',
+  error: 'Interface',
   help: 'Interface',
   calendar: 'Interface',
   user: 'Interface',

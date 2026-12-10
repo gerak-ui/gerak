@@ -40,6 +40,7 @@ export const signatures = {
     light: ['#8a5a00', '#f0b429'],
     dark: ['#ffd27a', '#e0a020'],
   },
+  error: gerakBlueColors,
   help: gerakBlueColors,
   calendar: gerakBlueColors,
   user: gerakBlueColors,
