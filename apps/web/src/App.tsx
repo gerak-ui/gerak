@@ -11,15 +11,6 @@ import { LibraryPage } from '@/pages/LibraryPage';
 import { useIconColors } from '@/utils/iconColors';
 
 const soundPreferenceKey = 'gerak-sound';
-let soundsLoaded = false;
-
-function ensureSoundsLoaded() {
-  if (soundsLoaded) return;
-  soundsLoaded = true;
-  void import('gerak/sounds').then(({ registerAllSounds }) => {
-    registerAllSounds();
-  });
-}
 
 export function App() {
   const [theme, setTheme] = useState<Theme>(() => {
@@ -61,13 +52,10 @@ export function App() {
     }
   }, [theme]);
   useEffect(() => {
-    if (audible) ensureSoundsLoaded();
-  }, [audible]);
-  useEffect(() => {
     if (!docs && !library) document.title = `${legal?.title ?? 'Icons in motion.'} | Gerak`;
   }, [docs, library, legal]);
   return (
-    <GerakProvider sound={audible} volume={0.45} variant="duotone">
+    <GerakProvider sound={audible} volume={0.45} variant="duotone" soundBaseUrl="/sounds">
       <a className="skip" href="#main">
         Skip to content
       </a>
