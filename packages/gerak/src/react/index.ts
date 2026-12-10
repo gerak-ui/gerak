@@ -68,6 +68,11 @@ import redo from '../icons/redo';
 import zoomIn from '../icons/zoom-in';
 import zoomOut from '../icons/zoom-out';
 import grip from '../icons/grip';
+import loader from '../icons/loader';
+import chevronDown from '../icons/chevron-down';
+import sort from '../icons/sort';
+import layoutGrid from '../icons/layout-grid';
+import sidebar from '../icons/sidebar';
 
 export { GerakProvider, IconView, reactIcon, type GerakIconProps, type GerakHandle };
 export const Bell = /* @__PURE__ */ reactIcon(bell);
@@ -134,6 +139,11 @@ export const Redo = /* @__PURE__ */ reactIcon(redo);
 export const ZoomIn = /* @__PURE__ */ reactIcon(zoomIn);
 export const ZoomOut = /* @__PURE__ */ reactIcon(zoomOut);
 export const Grip = /* @__PURE__ */ reactIcon(grip);
+export const Loader = /* @__PURE__ */ reactIcon(loader);
+export const ChevronDown = /* @__PURE__ */ reactIcon(chevronDown);
+export const Sort = /* @__PURE__ */ reactIcon(sort);
+export const LayoutGrid = /* @__PURE__ */ reactIcon(layoutGrid);
+export const Sidebar = /* @__PURE__ */ reactIcon(sidebar);
 export {
   Bell as BellIcon,
   Bookmark as BookmarkIcon,
@@ -199,6 +209,11 @@ export {
   ZoomIn as ZoomInIcon,
   ZoomOut as ZoomOutIcon,
   Grip as GripIcon,
+  Loader as LoaderIcon,
+  ChevronDown as ChevronDownIcon,
+  Sort as SortIcon,
+  LayoutGrid as LayoutGridIcon,
+  Sidebar as SidebarIcon,
 };
 export const GerakIcon = /* @__PURE__ */ forwardRef<
   GerakHandle,

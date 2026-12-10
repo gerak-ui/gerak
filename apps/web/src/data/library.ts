@@ -70,6 +70,11 @@ export const iconCategories = {
   'zoom-in': 'Interface',
   'zoom-out': 'Interface',
   grip: 'Interface',
+  loader: 'Interface',
+  'chevron-down': 'Interface',
+  sort: 'Interface',
+  'layout-grid': 'Interface',
+  sidebar: 'Interface',
 } as const satisfies Record<IconName, string>;
 
 export const categories = ['All', ...new Set(Object.values(iconCategories))] as const;
@@ -98,6 +103,9 @@ export function nextPose(name: IconName, state?: string) {
   if (name === 'play-pause') return state === 'playing' ? 'paused' : 'playing';
   if (name === 'record') return state === 'recording' ? 'idle' : 'recording';
   if (name === 'clock-tick') return state === 'ticking' ? 'idle' : 'ticking';
+  if (name === 'chevron-down') return state === 'open' ? 'closed' : 'open';
+  if (name === 'sort') return state === 'desc' ? 'asc' : 'desc';
+  if (name === 'sidebar') return state === 'closed' ? 'open' : 'closed';
   return getIcon(name).preview;
 }
 

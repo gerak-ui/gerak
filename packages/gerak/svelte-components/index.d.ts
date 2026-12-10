@@ -57,3 +57,8 @@ export { Icon as Redo, Icon as RedoIcon };
 export { Icon as ZoomIn, Icon as ZoomInIcon };
 export { Icon as ZoomOut, Icon as ZoomOutIcon };
 export { Icon as Grip, Icon as GripIcon };
+export { Icon as Loader, Icon as LoaderIcon };
+export { Icon as ChevronDown, Icon as ChevronDownIcon };
+export { Icon as Sort, Icon as SortIcon };
+export { Icon as LayoutGrid, Icon as LayoutGridIcon };
+export { Icon as Sidebar, Icon as SidebarIcon };

@@ -82,4 +82,9 @@ export const signatures = {
   'zoom-in': gerakBlueColors,
   'zoom-out': gerakBlueColors,
   grip: gerakBlueColors,
+  loader: gerakBlueColors,
+  'chevron-down': gerakBlueColors,
+  sort: gerakBlueColors,
+  'layout-grid': gerakBlueColors,
+  sidebar: gerakBlueColors,
 } as const satisfies Record<IconName, Record<Theme, Colors>>;

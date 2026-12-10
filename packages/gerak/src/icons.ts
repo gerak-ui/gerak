@@ -61,6 +61,11 @@ import { redo } from './icons/redo';
 import { zoomIn } from './icons/zoom-in';
 import { zoomOut } from './icons/zoom-out';
 import { grip } from './icons/grip';
+import { loader } from './icons/loader';
+import { chevronDown } from './icons/chevron-down';
+import { sort } from './icons/sort';
+import { layoutGrid } from './icons/layout-grid';
+import { sidebar } from './icons/sidebar';
 import type { Icon } from './icon';
 export {
   colorTokens,
@@ -136,6 +141,11 @@ export const icons = {
   'zoom-in': zoomIn,
   'zoom-out': zoomOut,
   grip,
+  loader,
+  'chevron-down': chevronDown,
+  sort,
+  'layout-grid': layoutGrid,
+  sidebar,
 };
 export type IconName = keyof typeof icons;
 export const iconNames = Object.keys(icons) as IconName[];

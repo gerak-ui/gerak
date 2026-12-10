@@ -85,6 +85,11 @@ import redo from '../icons/redo';
 import zoomIn from '../icons/zoom-in';
 import zoomOut from '../icons/zoom-out';
 import grip from '../icons/grip';
+import loader from '../icons/loader';
+import chevronDown from '../icons/chevron-down';
+import sort from '../icons/sort';
+import layoutGrid from '../icons/layout-grid';
+import sidebar from '../icons/sidebar';
 
 const scope: InjectionKey<Ref<GerakOptions>> = Symbol('gerak');
 const props = {
@@ -238,6 +243,11 @@ export const Redo = /* @__PURE__ */ vueIcon(redo);
 export const ZoomIn = /* @__PURE__ */ vueIcon(zoomIn);
 export const ZoomOut = /* @__PURE__ */ vueIcon(zoomOut);
 export const Grip = /* @__PURE__ */ vueIcon(grip);
+export const Loader = /* @__PURE__ */ vueIcon(loader);
+export const ChevronDown = /* @__PURE__ */ vueIcon(chevronDown);
+export const Sort = /* @__PURE__ */ vueIcon(sort);
+export const LayoutGrid = /* @__PURE__ */ vueIcon(layoutGrid);
+export const Sidebar = /* @__PURE__ */ vueIcon(sidebar);
 export {
   Bell as BellIcon,
   Bookmark as BookmarkIcon,
@@ -302,4 +312,9 @@ export {
   ZoomIn as ZoomInIcon,
   ZoomOut as ZoomOutIcon,
   Grip as GripIcon,
+  Loader as LoaderIcon,
+  ChevronDown as ChevronDownIcon,
+  Sort as SortIcon,
+  LayoutGrid as LayoutGridIcon,
+  Sidebar as SidebarIcon,
 };

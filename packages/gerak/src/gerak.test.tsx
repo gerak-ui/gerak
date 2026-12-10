@@ -104,6 +104,11 @@ describe('original icon manifests', () => {
       'zoom-in',
       'zoom-out',
       'grip',
+      'loader',
+      'chevron-down',
+      'sort',
+      'layout-grid',
+      'sidebar',
     ]);
     for (const name of iconNames) {
       const icon = getIcon(name);

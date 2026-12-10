@@ -64,3 +64,8 @@ export { default as Redo, default as RedoIcon } from './Redo.svelte';
 export { default as ZoomIn, default as ZoomInIcon } from './ZoomIn.svelte';
 export { default as ZoomOut, default as ZoomOutIcon } from './ZoomOut.svelte';
 export { default as Grip, default as GripIcon } from './Grip.svelte';
+export { default as Loader, default as LoaderIcon } from './Loader.svelte';
+export { default as ChevronDown, default as ChevronDownIcon } from './ChevronDown.svelte';
+export { default as Sort, default as SortIcon } from './Sort.svelte';
+export { default as LayoutGrid, default as LayoutGridIcon } from './LayoutGrid.svelte';
+export { default as Sidebar, default as SidebarIcon } from './Sidebar.svelte';

@@ -63,4 +63,9 @@ export const keywords = {
   'zoom-in': ['magnify', 'increase', 'scale', 'lens'],
   'zoom-out': ['reduce', 'decrease', 'scale', 'lens'],
   grip: ['drag', 'handle', 'reorder', 'dots'],
+  loader: ['spinner', 'loading', 'progress', 'wait', 'orbit'],
+  'chevron-down': ['expand', 'dropdown', 'accordion', 'disclosure', 'caret'],
+  sort: ['order', 'ascending', 'descending', 'arrange', 'filter'],
+  'layout-grid': ['grid', 'tiles', 'dashboard', 'cards', 'view'],
+  sidebar: ['drawer', 'panel', 'navigation', 'layout', 'collapse'],
 };
