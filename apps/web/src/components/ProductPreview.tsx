@@ -136,7 +136,7 @@ export function ProductPreview() {
             </div>
           </div>
           <span
-            className="product-preview-prompt pointer-events-none -mt-[2px] -mb-[7px] ml-[38px] flex items-end gap-[3px] font-hand text-[17px] leading-none font-medium text-muted"
+            className="product-preview-prompt pointer-events-none ml-[38px] flex items-end gap-[3px] font-hand text-[17px] leading-none font-medium text-muted"
             aria-hidden="true"
           >
             <svg
