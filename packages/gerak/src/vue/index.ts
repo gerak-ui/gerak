@@ -78,6 +78,13 @@ import arrowLeft from '../icons/arrow-left';
 import arrowUp from '../icons/arrow-up';
 import arrowDown from '../icons/arrow-down';
 import moreVertical from '../icons/more-vertical';
+import logIn from '../icons/log-in';
+import logOut from '../icons/log-out';
+import undo from '../icons/undo';
+import redo from '../icons/redo';
+import zoomIn from '../icons/zoom-in';
+import zoomOut from '../icons/zoom-out';
+import grip from '../icons/grip';
 
 const scope: InjectionKey<Ref<GerakOptions>> = Symbol('gerak');
 const props = {
@@ -224,6 +231,13 @@ export const ArrowLeft = /* @__PURE__ */ vueIcon(arrowLeft);
 export const ArrowUp = /* @__PURE__ */ vueIcon(arrowUp);
 export const ArrowDown = /* @__PURE__ */ vueIcon(arrowDown);
 export const MoreVertical = /* @__PURE__ */ vueIcon(moreVertical);
+export const LogIn = /* @__PURE__ */ vueIcon(logIn);
+export const LogOut = /* @__PURE__ */ vueIcon(logOut);
+export const Undo = /* @__PURE__ */ vueIcon(undo);
+export const Redo = /* @__PURE__ */ vueIcon(redo);
+export const ZoomIn = /* @__PURE__ */ vueIcon(zoomIn);
+export const ZoomOut = /* @__PURE__ */ vueIcon(zoomOut);
+export const Grip = /* @__PURE__ */ vueIcon(grip);
 export {
   Bell as BellIcon,
   Bookmark as BookmarkIcon,
@@ -281,4 +295,11 @@ export {
   ArrowUp as ArrowUpIcon,
   ArrowDown as ArrowDownIcon,
   MoreVertical as MoreVerticalIcon,
+  LogIn as LogInIcon,
+  LogOut as LogOutIcon,
+  Undo as UndoIcon,
+  Redo as RedoIcon,
+  ZoomIn as ZoomInIcon,
+  ZoomOut as ZoomOutIcon,
+  Grip as GripIcon,
 };

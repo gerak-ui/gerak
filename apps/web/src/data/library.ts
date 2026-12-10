@@ -63,6 +63,13 @@ export const iconCategories = {
   'arrow-up': 'Interface',
   'arrow-down': 'Interface',
   'more-vertical': 'Interface',
+  'log-in': 'Interface',
+  'log-out': 'Interface',
+  undo: 'Interface',
+  redo: 'Interface',
+  'zoom-in': 'Interface',
+  'zoom-out': 'Interface',
+  grip: 'Interface',
 } as const satisfies Record<IconName, string>;
 
 export const categories = ['All', ...new Set(Object.values(iconCategories))] as const;

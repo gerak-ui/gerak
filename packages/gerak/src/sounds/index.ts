@@ -24,6 +24,7 @@ import flag from "./flag";
 import folder from "./folder";
 import gear from "./gear";
 import gift from "./gift";
+import grip from "./grip";
 import heart from "./heart";
 import help from "./help";
 import home from "./home";
@@ -33,6 +34,8 @@ import link from "./link";
 import list2 from "./list-2";
 import list from "./list";
 import lock from "./lock";
+import logIn2 from "./log-in-2";
+import logIn from "./log-in";
 import mail from "./mail";
 import megaphone from "./megaphone";
 import menu from "./menu";
@@ -59,14 +62,18 @@ import toggleOff from "./toggle-off";
 import toggleOn2 from "./toggle-on-2";
 import toggleOn from "./toggle-on";
 import trash from "./trash";
+import undo2 from "./undo-2";
+import undo from "./undo";
 import upload from "./upload";
 import user from "./user";
 import video from "./video";
 import volume from "./volume";
 import warning from "./warning";
 import zap from "./zap";
+import zoomIn2 from "./zoom-in-2";
+import zoomIn from "./zoom-in";
 
-export { arrowRight2, arrowRight, bell, bookmarkRemove2, bookmarkRemove, bookmarkSave2, bookmarkSave, calendar, chat, check, clockTick, close, copy, download, edit, error, externalLink2, externalLink, file, filter, flag, folder, gear, gift, heart, help, home, info, link2, link, list2, list, lock, mail, megaphone, menu, minus, moon, moreHorizontal, phone, pin, playPause, plus, record, refresh, search, send, share2, share, skipNext, star, sun, thumbsUp2, thumbsUp, toggleOff2, toggleOff, toggleOn2, toggleOn, trash, upload, user, video, volume, warning, zap };
+export { arrowRight2, arrowRight, bell, bookmarkRemove2, bookmarkRemove, bookmarkSave2, bookmarkSave, calendar, chat, check, clockTick, close, copy, download, edit, error, externalLink2, externalLink, file, filter, flag, folder, gear, gift, grip, heart, help, home, info, link2, link, list2, list, lock, logIn2, logIn, mail, megaphone, menu, minus, moon, moreHorizontal, phone, pin, playPause, plus, record, refresh, search, send, share2, share, skipNext, star, sun, thumbsUp2, thumbsUp, toggleOff2, toggleOff, toggleOn2, toggleOn, trash, undo2, undo, upload, user, video, volume, warning, zap, zoomIn2, zoomIn };
 export function registerAllSounds() {
   registerSound("arrow-right-2", arrowRight2);
   registerSound("arrow-right", arrowRight);
@@ -92,6 +99,7 @@ export function registerAllSounds() {
   registerSound("folder", folder);
   registerSound("gear", gear);
   registerSound("gift", gift);
+  registerSound("grip", grip);
   registerSound("heart", heart);
   registerSound("help", help);
   registerSound("home", home);
@@ -101,6 +109,8 @@ export function registerAllSounds() {
   registerSound("list-2", list2);
   registerSound("list", list);
   registerSound("lock", lock);
+  registerSound("log-in-2", logIn2);
+  registerSound("log-in", logIn);
   registerSound("mail", mail);
   registerSound("megaphone", megaphone);
   registerSound("menu", menu);
@@ -127,10 +137,14 @@ export function registerAllSounds() {
   registerSound("toggle-on-2", toggleOn2);
   registerSound("toggle-on", toggleOn);
   registerSound("trash", trash);
+  registerSound("undo-2", undo2);
+  registerSound("undo", undo);
   registerSound("upload", upload);
   registerSound("user", user);
   registerSound("video", video);
   registerSound("volume", volume);
   registerSound("warning", warning);
   registerSound("zap", zap);
+  registerSound("zoom-in-2", zoomIn2);
+  registerSound("zoom-in", zoomIn);
 }

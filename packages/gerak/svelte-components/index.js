@@ -57,3 +57,10 @@ export { default as ArrowLeft, default as ArrowLeftIcon } from './ArrowLeft.svel
 export { default as ArrowUp, default as ArrowUpIcon } from './ArrowUp.svelte';
 export { default as ArrowDown, default as ArrowDownIcon } from './ArrowDown.svelte';
 export { default as MoreVertical, default as MoreVerticalIcon } from './MoreVertical.svelte';
+export { default as LogIn, default as LogInIcon } from './LogIn.svelte';
+export { default as LogOut, default as LogOutIcon } from './LogOut.svelte';
+export { default as Undo, default as UndoIcon } from './Undo.svelte';
+export { default as Redo, default as RedoIcon } from './Redo.svelte';
+export { default as ZoomIn, default as ZoomInIcon } from './ZoomIn.svelte';
+export { default as ZoomOut, default as ZoomOutIcon } from './ZoomOut.svelte';
+export { default as Grip, default as GripIcon } from './Grip.svelte';

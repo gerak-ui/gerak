@@ -56,4 +56,11 @@ export const keywords = {
   'arrow-up': ['up', 'ascend', 'direction', 'navigate'],
   'arrow-down': ['down', 'descend', 'direction', 'navigate'],
   'more-vertical': ['ellipsis', 'options', 'menu', 'dots', 'overflow'],
+  'log-in': ['sign in', 'enter', 'account', 'access'],
+  'log-out': ['sign out', 'exit', 'account', 'leave'],
+  undo: ['reverse', 'back', 'history', 'edit'],
+  redo: ['forward', 'restore', 'history', 'edit'],
+  'zoom-in': ['magnify', 'increase', 'scale', 'lens'],
+  'zoom-out': ['reduce', 'decrease', 'scale', 'lens'],
+  grip: ['drag', 'handle', 'reorder', 'dots'],
 };

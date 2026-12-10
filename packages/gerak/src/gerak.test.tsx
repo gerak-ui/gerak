@@ -97,6 +97,13 @@ describe('original icon manifests', () => {
       'arrow-up',
       'arrow-down',
       'more-vertical',
+      'log-in',
+      'log-out',
+      'undo',
+      'redo',
+      'zoom-in',
+      'zoom-out',
+      'grip',
     ]);
     for (const name of iconNames) {
       const icon = getIcon(name);

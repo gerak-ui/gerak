@@ -75,4 +75,11 @@ export const signatures = {
   'arrow-up': gerakBlueColors,
   'arrow-down': gerakBlueColors,
   'more-vertical': gerakBlueColors,
+  'log-in': gerakBlueColors,
+  'log-out': gerakBlueColors,
+  undo: gerakBlueColors,
+  redo: gerakBlueColors,
+  'zoom-in': gerakBlueColors,
+  'zoom-out': gerakBlueColors,
+  grip: gerakBlueColors,
 } as const satisfies Record<IconName, Record<Theme, Colors>>;

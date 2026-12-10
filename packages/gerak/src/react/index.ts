@@ -61,6 +61,13 @@ import arrowLeft from '../icons/arrow-left';
 import arrowUp from '../icons/arrow-up';
 import arrowDown from '../icons/arrow-down';
 import moreVertical from '../icons/more-vertical';
+import logIn from '../icons/log-in';
+import logOut from '../icons/log-out';
+import undo from '../icons/undo';
+import redo from '../icons/redo';
+import zoomIn from '../icons/zoom-in';
+import zoomOut from '../icons/zoom-out';
+import grip from '../icons/grip';
 
 export { GerakProvider, IconView, reactIcon, type GerakIconProps, type GerakHandle };
 export const Bell = /* @__PURE__ */ reactIcon(bell);
@@ -120,6 +127,13 @@ export const ArrowLeft = /* @__PURE__ */ reactIcon(arrowLeft);
 export const ArrowUp = /* @__PURE__ */ reactIcon(arrowUp);
 export const ArrowDown = /* @__PURE__ */ reactIcon(arrowDown);
 export const MoreVertical = /* @__PURE__ */ reactIcon(moreVertical);
+export const LogIn = /* @__PURE__ */ reactIcon(logIn);
+export const LogOut = /* @__PURE__ */ reactIcon(logOut);
+export const Undo = /* @__PURE__ */ reactIcon(undo);
+export const Redo = /* @__PURE__ */ reactIcon(redo);
+export const ZoomIn = /* @__PURE__ */ reactIcon(zoomIn);
+export const ZoomOut = /* @__PURE__ */ reactIcon(zoomOut);
+export const Grip = /* @__PURE__ */ reactIcon(grip);
 export {
   Bell as BellIcon,
   Bookmark as BookmarkIcon,
@@ -178,6 +192,13 @@ export {
   ArrowUp as ArrowUpIcon,
   ArrowDown as ArrowDownIcon,
   MoreVertical as MoreVerticalIcon,
+  LogIn as LogInIcon,
+  LogOut as LogOutIcon,
+  Undo as UndoIcon,
+  Redo as RedoIcon,
+  ZoomIn as ZoomInIcon,
+  ZoomOut as ZoomOutIcon,
+  Grip as GripIcon,
 };
 export const GerakIcon = /* @__PURE__ */ forwardRef<
   GerakHandle,

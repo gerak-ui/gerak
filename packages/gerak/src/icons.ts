@@ -54,6 +54,13 @@ import { arrowLeft } from './icons/arrow-left';
 import { arrowUp } from './icons/arrow-up';
 import { arrowDown } from './icons/arrow-down';
 import { moreVertical } from './icons/more-vertical';
+import { logIn } from './icons/log-in';
+import { logOut } from './icons/log-out';
+import { undo } from './icons/undo';
+import { redo } from './icons/redo';
+import { zoomIn } from './icons/zoom-in';
+import { zoomOut } from './icons/zoom-out';
+import { grip } from './icons/grip';
 import type { Icon } from './icon';
 export {
   colorTokens,
@@ -122,6 +129,13 @@ export const icons = {
   'arrow-up': arrowUp,
   'arrow-down': arrowDown,
   'more-vertical': moreVertical,
+  'log-in': logIn,
+  'log-out': logOut,
+  undo,
+  redo,
+  'zoom-in': zoomIn,
+  'zoom-out': zoomOut,
+  grip,
 };
 export type IconName = keyof typeof icons;
 export const iconNames = Object.keys(icons) as IconName[];

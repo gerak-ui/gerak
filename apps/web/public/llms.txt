@@ -599,3 +599,73 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Components: `MoreVertical` and `MoreVerticalIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
 - Vanilla: `<gerak-icon name="more-vertical"></gerak-icon>`
 - shadcn: https://gerak.dev/r/more-vertical.json
+
+### Log In (`log-in`)
+
+- Description: An arrow slides into a soft door frame and the frame follows.
+- States: idle, enter
+- Keywords: sign in, enter, account, access
+- Manifest: default import from `gerak/icons/log-in`
+- Components: `LogIn` and `LogInIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="log-in"></gerak-icon>`
+- shadcn: https://gerak.dev/r/log-in.json
+
+### Log Out (`log-out`)
+
+- Description: An arrow slides out of a soft door frame and the frame follows.
+- States: idle, exit
+- Keywords: sign out, exit, account, leave
+- Manifest: default import from `gerak/icons/log-out`
+- Components: `LogOut` and `LogOutIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="log-out"></gerak-icon>`
+- shadcn: https://gerak.dev/r/log-out.json
+
+### Undo (`undo`)
+
+- Description: An arrow winds back and sweeps into place.
+- States: idle, sweep
+- Keywords: reverse, back, history, edit
+- Manifest: default import from `gerak/icons/undo`
+- Components: `Undo` and `UndoIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="undo"></gerak-icon>`
+- shadcn: https://gerak.dev/r/undo.json
+
+### Redo (`redo`)
+
+- Description: An arrow winds back and sweeps forward into place.
+- States: idle, sweep
+- Keywords: forward, restore, history, edit
+- Manifest: default import from `gerak/icons/redo`
+- Components: `Redo` and `RedoIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="redo"></gerak-icon>`
+- shadcn: https://gerak.dev/r/redo.json
+
+### Zoom In (`zoom-in`)
+
+- Description: A magnifier pushes forward as its plus mark grows.
+- States: idle, zoom
+- Keywords: magnify, increase, scale, lens
+- Manifest: default import from `gerak/icons/zoom-in`
+- Components: `ZoomIn` and `ZoomInIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="zoom-in"></gerak-icon>`
+- shadcn: https://gerak.dev/r/zoom-in.json
+
+### Zoom Out (`zoom-out`)
+
+- Description: A magnifier pushes forward as its minus mark shrinks.
+- States: idle, zoom
+- Keywords: reduce, decrease, scale, lens
+- Manifest: default import from `gerak/icons/zoom-out`
+- Components: `ZoomOut` and `ZoomOutIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="zoom-out"></gerak-icon>`
+- shadcn: https://gerak.dev/r/zoom-out.json
+
+### Grip (`grip`)
+
+- Description: Two columns pinch together and lift with a delayed follow-through.
+- States: idle, grab
+- Keywords: drag, handle, reorder, dots
+- Manifest: default import from `gerak/icons/grip`
+- Components: `Grip` and `GripIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="grip"></gerak-icon>`
+- shadcn: https://gerak.dev/r/grip.json
