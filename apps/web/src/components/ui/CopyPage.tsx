@@ -27,11 +27,21 @@ export function CopyPage({ path, prompt }: { path: string; prompt: string }) {
       setStatus('Copy failed. Check your browser’s clipboard permissions and try again.');
     }
   }
+  const itemClass =
+    'block cursor-pointer rounded-[5px] px-2 py-[6px] text-xs data-[highlighted]:bg-soft aria-[checked=true]:bg-soft';
   return (
     <div ref={controls} className="page-copy" data-markdown-ignore>
-      <div className="page-copy-controls">
-        <button className="button compact page-copy-trigger" type="button" onClick={copyMarkdown}>
-          <span className="page-copy-icons" data-copied={copied || undefined} aria-hidden="true">
+      <div className="page-copy-controls flex gap-1">
+        <button
+          className="button compact page-copy-trigger min-w-[100px]"
+          type="button"
+          onClick={copyMarkdown}
+        >
+          <span
+            className="page-copy-icons inline-grid"
+            data-copied={copied || undefined}
+            aria-hidden="true"
+          >
             <GerakIcon ref={copy} name="copy" size={16} trigger="manual" />
             <GerakIcon ref={check} name="check" size={16} trigger="manual" />
           </span>
@@ -48,11 +58,14 @@ export function CopyPage({ path, prompt }: { path: string; prompt: string }) {
             <ChromeIcon name="chevron" size={13} />
           </Menu.Trigger>
           <Menu.Portal>
-            <Menu.Positioner align="end" sideOffset={5} className="color-positioner">
-              <Menu.Popup className="page-menu">
-                <Menu.LinkItem href="/llms.txt">View llms.txt</Menu.LinkItem>
-                <Menu.Separator className="menu-divider" />
+            <Menu.Positioner align="end" sideOffset={5} className="color-positioner z-40">
+              <Menu.Popup className="page-menu min-w-[172px] rounded-[8px] border border-edge bg-raised p-1 shadow-[0_8px_24px_#0002]">
+                <Menu.LinkItem className={itemClass} href="/llms.txt">
+                  View llms.txt
+                </Menu.LinkItem>
+                <Menu.Separator className="menu-divider my-[3px] border-t border-line" />
                 <Menu.LinkItem
+                  className={itemClass}
                   href={`https://chatgpt.com/?q=${query}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -60,6 +73,7 @@ export function CopyPage({ path, prompt }: { path: string; prompt: string }) {
                   Open in ChatGPT ↗
                 </Menu.LinkItem>
                 <Menu.LinkItem
+                  className={itemClass}
                   href={`https://claude.ai/new?q=${query}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -71,7 +85,12 @@ export function CopyPage({ path, prompt }: { path: string; prompt: string }) {
           </Menu.Portal>
         </Menu.Root>
       </div>
-      <span className={status && !copied ? 'page-copy-status' : 'sr-only'} role="status">
+      <span
+        className={
+          status && !copied ? 'page-copy-status mt-[5px] block text-[11px] text-muted' : 'sr-only'
+        }
+        role="status"
+      >
         {status}
       </span>
     </div>

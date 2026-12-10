@@ -5,7 +5,7 @@ import { Colophon } from '../src/components/ui/Colophon';
 
 it('keeps the author credit and project resources together', () => {
   const footer = renderToStaticMarkup(<Colophon sidebar />);
-  expect(footer).toContain('class="colophon colophon-sidebar"');
+  expect(footer).toMatch(/class="colophon colophon-sidebar\b/);
   expect(footer).toMatch(/<\/nav><p[^>]*>Made by .*<button[^>]*>Dendi Anugerah<\/button>/);
   expect(footer).toContain(`src="${avatar}" alt="" width="18" height="18"`);
   expect(footer).not.toContain('https://github.com/dendianugerah.png');
@@ -17,13 +17,13 @@ it('keeps the author credit and project resources together', () => {
 
 it('keeps the centered credit ahead of the project links', () => {
   const footer = renderToStaticMarkup(<Colophon />);
-  expect(footer).toContain('class="colophon colophon-centered"');
+  expect(footer).toMatch(/class="colophon colophon-centered\b/);
   expect(footer).toMatch(/Dendi Anugerah<\/button><\/p><nav/);
 });
 
 it.each([false, true])('includes legal links in the colophon (sidebar=%s)', (sidebar) => {
   const footer = renderToStaticMarkup(<Colophon sidebar={sidebar} />);
   expect(footer).toMatch(
-    /<a href="\/privacy\/">Privacy<\/a><a href="\/terms\/">Terms<\/a><a href="\/license\/">License<\/a>/,
+    /<a[^>]*href="\/privacy\/"[^>]*>Privacy<\/a><a[^>]*href="\/terms\/"[^>]*>Terms<\/a><a[^>]*href="\/license\/"[^>]*>License<\/a>/,
   );
 });

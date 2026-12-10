@@ -21,6 +21,6 @@ it.each([
     expect(page).toContain('aria-label="Main navigation"');
     expect(page).toContain(`<h1 id="legal-title">${title}</h1>`);
     expect(page).toContain(policy);
-    expect(page).toContain('class="colophon colophon-centered"');
+    expect(page).toMatch(/class="colophon colophon-centered\b/);
   }
 });

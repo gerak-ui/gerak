@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { GerakProvider } from 'gerak/react';
-import { registerAllSounds } from 'gerak/sounds';
 import { ColorPopover } from '@/components/ColorPopover';
 import { Colophon, SiteNav } from '@/components/ui';
 import { legalLinks } from '@/data/legalLinks';
@@ -12,8 +11,15 @@ import { LibraryPage } from '@/pages/LibraryPage';
 import { useIconColors } from '@/utils/iconColors';
 
 const soundPreferenceKey = 'gerak-sound';
+let soundsLoaded = false;
 
-registerAllSounds();
+function ensureSoundsLoaded() {
+  if (soundsLoaded) return;
+  soundsLoaded = true;
+  void import('gerak/sounds').then(({ registerAllSounds }) => {
+    registerAllSounds();
+  });
+}
 
 export function App() {
   const [theme, setTheme] = useState<Theme>(() => {
@@ -54,6 +60,9 @@ export function App() {
       /* The toggle still works. */
     }
   }, [theme]);
+  useEffect(() => {
+    if (audible) ensureSoundsLoaded();
+  }, [audible]);
   useEffect(() => {
     if (!docs && !library) document.title = `${legal?.title ?? 'Icons in motion.'} | Gerak`;
   }, [docs, library, legal]);

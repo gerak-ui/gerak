@@ -41,25 +41,31 @@ export function IconDrawer({
   }
   return (
     <Dialog.Portal>
-      <Dialog.Backdrop className="drawer-backdrop" />
-      <Dialog.Popup className="drawer">
-        <div className="drawer-body">
-          <div className="drawer-top">
+      <Dialog.Backdrop className="drawer-backdrop fixed inset-0 z-20 bg-[#05050880]" />
+      <Dialog.Popup className="drawer fixed inset-y-0 right-0 z-[21] w-[min(464px,100%)] overflow-y-auto border-l border-line bg-bg shadow-[-14px_0_48px_#0002]">
+        <div className="drawer-body grid gap-3 p-[25px]">
+          <div className="drawer-top flex items-start justify-between gap-[9px]">
             <div>
-              <div className="eyebrow">ICON DETAILS</div>
-              <Dialog.Title>{icon.name}</Dialog.Title>
+              <div className="eyebrow font-mono text-[11px] leading-[1.4] font-medium tracking-[0.055em] text-muted">
+                ICON DETAILS
+              </div>
+              <Dialog.Title className="text-[34px] leading-[1.06] font-[630] tracking-[-0.055em]">
+                {icon.name}
+              </Dialog.Title>
             </div>
             <Dialog.Close className="button compact square" aria-label="Close icon details">
               <ChromeIcon name="close" />
             </Dialog.Close>
           </div>
-          <Dialog.Description className="drawer-description">{icon.description}</Dialog.Description>
+          <Dialog.Description className="drawer-description text-[14px] text-muted">
+            {icon.description}
+          </Dialog.Description>
           <Variants variant={variant} setVariant={setVariant}>
             {(tabs, panel) => (
               <>
                 {panel(
                   <button
-                    className="drawer-stage"
+                    className="drawer-stage grid min-h-[163px] w-full place-items-center rounded-[12px] border border-line bg-panel p-4 [--gerak-surface:var(--panel)] hover:border-edge"
                     type="button"
                     aria-label={`Replay ${icon.name}`}
                     onClick={() => play(icon.motion[state] ? state : nextPose(name, state))}
@@ -74,21 +80,26 @@ export function IconDrawer({
                       primaryColor={primaryColor}
                       accentColor={accentColor}
                     />
-                    <span>Replay</span>
+                    <span className="text-xs text-muted">Replay</span>
                   </button>,
                 )}
-                <div className="drawer-controls">
+                <div className="drawer-controls mt-[9px] flex flex-wrap items-center gap-[7px]">
                   {tabs}
                   <ColorPopover settings={settings} name={name} />
                 </div>
               </>
             )}
           </Variants>
-          <div className="segments states" role="group" aria-label="Icon state">
+          <div
+            className="segments states inline-flex w-fit flex-wrap items-center gap-[2px] rounded-[7px] bg-soft p-[2px]"
+            role="group"
+            aria-label="Icon state"
+          >
             {icon.states.map((value) => (
               <button
                 key={value}
                 type="button"
+                className="min-h-[27px] whitespace-nowrap rounded-[5px] border border-transparent px-[9px] py-[3px] text-xs font-[540] capitalize text-muted hover:text-ink aria-[pressed=true]:border-line aria-[pressed=true]:bg-raised aria-[pressed=true]:text-ink"
                 aria-pressed={state === value}
                 onClick={() => play(value)}
               >
@@ -96,15 +107,28 @@ export function IconDrawer({
               </button>
             ))}
           </div>
-          <h3 className="code-heading">Code</h3>
-          <Tabs.Root defaultValue="React" className="code-box">
-            <TabList label="Code format" values={formats} className="formats" />
+          <h3 className="code-heading mt-[7px] text-[15px] font-semibold">Code</h3>
+          <Tabs.Root
+            defaultValue="React"
+            className="code-box min-w-0 rounded-[10px] border border-line"
+          >
+            <TabList label="Code format" values={formats} className="formats m-[6px]" />
             {formats.map((format) => (
-              <Tabs.Panel key={format} value={format} className="snippet">
-                <pre aria-label={`${format} code`} tabIndex={0}>
+              <Tabs.Panel
+                key={format}
+                value={format}
+                className="snippet relative rounded-b-[9px] border-t border-line bg-panel"
+              >
+                <pre
+                  className="max-h-[245px] min-w-0 overflow-auto rounded-b-[9px] border-0 bg-panel p-[13px] pr-[42px] font-mono text-xs leading-[1.65]"
+                  aria-label={`${format} code`}
+                  tabIndex={0}
+                >
                   <code>{code(format)}</code>
                 </pre>
-                <CopyCode text={code(format)} label="Copy code" iconOnly />
+                <div className="absolute top-[6px] right-[6px]">
+                  <CopyCode text={code(format)} label="Copy code" iconOnly />
+                </div>
               </Tabs.Panel>
             ))}
           </Tabs.Root>

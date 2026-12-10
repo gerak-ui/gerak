@@ -18,8 +18,14 @@ export function PageSidebar({
   children: ReactNode;
 }) {
   return (
-    <aside className={`page-sidebar ${className}`} aria-label={label}>
-      <ProgressiveBlur className="page-sidebar-scroll" contentClassName="page-sidebar-content">
+    <aside
+      className={`page-sidebar sticky top-[calc(86px+env(safe-area-inset-top,0px))] flex h-[calc(100dvh-98px-env(safe-area-inset-top,0px))] max-h-[calc(100dvh-98px-env(safe-area-inset-top,0px))] min-w-0 flex-col self-start overflow-hidden border-r border-line pt-1 pr-4 pb-[7px] pl-1 max-[580px]:static max-[580px]:h-auto max-[580px]:max-h-none max-[580px]:border-r-0 max-[580px]:p-0 ${className}`}
+      aria-label={label}
+    >
+      <ProgressiveBlur
+        className="page-sidebar-scroll min-h-0 flex-auto"
+        contentClassName="page-sidebar-content h-full overflow-y-auto [scrollbar-width:thin]"
+      >
         {children}
       </ProgressiveBlur>
       {footer}

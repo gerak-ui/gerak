@@ -77,7 +77,11 @@ const content = {
 
 export function LegalPage({ page }: { page: (typeof legalLinks)[number] }) {
   return (
-    <main className="page legal-page" id="main" aria-labelledby="legal-title">
+    <main
+      className="page legal-page mx-auto w-[min(580px,calc(100%-56px))] pt-[clamp(32px,8vh,72px)] pb-12 text-[15px] leading-[1.65] text-muted [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-[3px] [&_h1]:text-[clamp(32px,4.6vw,49px)] [&_h1]:leading-[1.08] [&_h1]:font-[635] [&_h1]:tracking-[-0.05em] [&_h1]:text-ink [&_h2]:mt-6 [&_h2]:text-[17px] [&_h2]:font-[635] [&_h2]:text-ink [&_p]:mt-2"
+      id="main"
+      aria-labelledby="legal-title"
+    >
       <h1 id="legal-title">{page.title}</h1>
       {content[page.title]}
     </main>

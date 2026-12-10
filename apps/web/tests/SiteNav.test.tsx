@@ -15,7 +15,7 @@ it.each([true, false])('renders an icon-only sound button with pressed=%s', (aud
       setTheme={() => {}}
     />,
   );
-  const button = nav.match(/<button[^>]*class="sound-button"[^>]*>(.*?)<\/button>/)?.[0];
+  const button = nav.match(/<button[^>]*class="sound-button\b[^"]*"[^>]*>(.*?)<\/button>/)?.[0];
   expect(button).toContain('aria-label="Sound"');
   expect(button).toContain(`aria-pressed="${audible}"`);
   expect(button).toContain('data-rig-layer="speaker"');
@@ -32,7 +32,7 @@ it.each(['/', '/docs/', '/library/'])(
       getItem: (key: string) => (key === 'gerak-sound' ? 'off' : null),
     });
     const nav = renderToStaticMarkup(<App />);
-    const button = nav.match(/<button[^>]*class="sound-button"[^>]*>(.*?)<\/button>/)?.[0];
+    const button = nav.match(/<button[^>]*class="sound-button\b[^"]*"[^>]*>(.*?)<\/button>/)?.[0];
     expect(button).toContain('aria-pressed="false"');
     expect(button).toContain('opacity:var(--gerak-near-opacity,0)');
     expect(button).toContain('opacity:var(--gerak-far-opacity,0)');
@@ -47,7 +47,7 @@ it.each(['light', 'dark'] as const)(
     const nav = renderToStaticMarkup(
       <SiteNav page="home" audible theme={theme} setAudible={() => {}} setTheme={() => {}} />,
     );
-    const button = nav.match(/<button[^>]*class="theme-button"[^>]*>(.*?)<\/button>/)?.[0];
+    const button = nav.match(/<button[^>]*class="theme-button\b[^"]*"[^>]*>(.*?)<\/button>/)?.[0];
     expect(button).toContain(`aria-label="Switch to ${theme === 'light' ? 'dark' : 'light'} mode"`);
     expect(button).toContain('aria-hidden="true" style="display:none"');
     expect(button).toContain('data-rig-layer="thumb"');
@@ -64,7 +64,7 @@ it.each(['home', 'library', 'docs'] as const)(
       .replace(/<svg\b[\s\S]*?<\/svg>/g, '')
       .replace(/<span\b[^>]*>|<\/span>/g, '');
     expect(plainNav).toMatch(
-      /<nav aria-label="Main navigation"><a href="\/library\/"[^>]*>Library<\/a><a href="\/docs\/"[^>]*>Docs<\/a><\/nav>/,
+      /<nav[^>]*aria-label="Main navigation"[^>]*><a[^>]*href="\/library\/"[^>]*>Library<\/a><a[^>]*href="\/docs\/"[^>]*>Docs<\/a><\/nav>/,
     );
     const current = [...nav.matchAll(/href="(\/[^"]+)" aria-current="page"/g)].map(
       ([, href]) => href,

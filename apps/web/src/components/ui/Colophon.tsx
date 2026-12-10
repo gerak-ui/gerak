@@ -6,17 +6,32 @@ import { ChromeIcon } from './ChromeIcon';
 function AuthorCredit() {
   return (
     <Popover.Root>
-      <Popover.Trigger className="author-trigger" openOnHover delay={120} closeDelay={180}>
+      <Popover.Trigger
+        className="author-trigger inline rounded-[3px] font-semibold text-ink hover:underline hover:underline-offset-[3px] data-[popup-open]:underline data-[popup-open]:underline-offset-[3px]"
+        openOnHover
+        delay={120}
+        closeDelay={180}
+      >
         Dendi Anugerah
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Positioner className="color-positioner" side="top" sideOffset={8}>
-          <Popover.Popup className="author-popup">
+        <Popover.Positioner className="color-positioner z-40" side="top" sideOffset={8}>
+          <Popover.Popup className="author-popup grid min-w-[108px] origin-[var(--transform-origin)] gap-[2px] rounded-[9px] border border-edge bg-raised p-[6px] shadow-[0_8px_24px_#0002] transition-[transform,opacity] duration-150 ease-[var(--ease-out)] data-[ending-style]:scale-[0.96] data-[ending-style]:opacity-0 data-[starting-style]:scale-[0.96] data-[starting-style]:opacity-0">
             <Popover.Title className="sr-only">Dendi Anugerah’s profiles</Popover.Title>
-            <a href="https://github.com/dendianugerah" target="_blank" rel="noreferrer">
+            <a
+              className="flex items-center gap-[7px] rounded-[5px] px-[7px] py-[5px] text-xs hover:bg-soft"
+              href="https://github.com/dendianugerah"
+              target="_blank"
+              rel="noreferrer"
+            >
               <ChromeIcon name="github" size={14} /> GitHub
             </a>
-            <a href="https://x.com/dendianug" target="_blank" rel="noreferrer">
+            <a
+              className="flex items-center gap-[7px] rounded-[5px] px-[7px] py-[5px] text-xs hover:bg-soft"
+              href="https://x.com/dendianug"
+              target="_blank"
+              rel="noreferrer"
+            >
               <ChromeIcon name="x" size={14} /> X
             </a>
           </Popover.Popup>
@@ -26,12 +41,15 @@ function AuthorCredit() {
   );
 }
 
-function Byline() {
+function Byline({ className = '' }: { className?: string }) {
   return (
-    <p className="colophon-credit">
+    <p className={`colophon-credit flex items-center gap-[5px] ${className}`.trim()}>
       Made by{' '}
-      <span className="author-avatar" aria-hidden="true">
-        <img src={avatar} alt="" width={18} height={18} />
+      <span
+        className="author-avatar size-[18px] flex-none overflow-hidden rounded-full bg-soft"
+        aria-hidden="true"
+      >
+        <img className="size-full object-cover" src={avatar} alt="" width={18} height={18} />
       </span>
       <AuthorCredit />
     </p>
@@ -40,17 +58,22 @@ function Byline() {
 
 /** The trailing colophon both pages show below their content on mobile. */
 export function MobileColophon() {
+  const linkClass = 'rounded-[3px] hover:text-ink hover:underline hover:underline-offset-[3px]';
   return (
-    <footer className="colophon colophon-mobile">
+    <footer className="colophon colophon-mobile mt-auto hidden border-t border-line pt-5 pb-[calc(32px+env(safe-area-inset-bottom,0px))] text-[11px] leading-[1.7] text-muted max-[580px]:block">
       <Byline />
-      <nav aria-label="Project resources">
-        <div className="colophon-mobile-row">
-          <a href="https://github.com/gerak-ui/gerak">GitHub</a>
-          <a href="/llms.txt">llms.txt</a>
+      <nav className="mt-2 grid gap-0" aria-label="Project resources">
+        <div className="colophon-mobile-row flex flex-wrap gap-x-4 gap-y-0">
+          <a className={linkClass} href="https://github.com/gerak-ui/gerak">
+            GitHub
+          </a>
+          <a className={linkClass} href="/llms.txt">
+            llms.txt
+          </a>
         </div>
-        <div className="colophon-mobile-row">
+        <div className="colophon-mobile-row flex flex-wrap gap-x-4 gap-y-0">
           {legalLinks.map(({ path, title }) => (
-            <a href={path} key={path}>
+            <a className={linkClass} href={path} key={path}>
               {title}
             </a>
           ))}
@@ -67,27 +90,44 @@ export function Colophon({
   sidebar?: boolean;
   className?: string;
 }) {
+  const linkClass = sidebar
+    ? 'inline-flex items-center gap-[7px] rounded-[3px] px-1 py-[2px] hover:text-ink hover:underline hover:underline-offset-[3px]'
+    : 'rounded-[3px] hover:text-ink hover:underline hover:underline-offset-[3px]';
   const policies = legalLinks.map(({ path, title }) => (
-    <a href={path} key={path}>
+    <a className={linkClass} href={path} key={path}>
       {title}
     </a>
   ));
   const resources = (
-    <nav aria-label="Project resources">
-      <a href="https://github.com/gerak-ui/gerak">
+    <nav
+      className={
+        sidebar
+          ? 'grid justify-items-start gap-[2px]'
+          : 'flex flex-wrap items-center justify-center gap-x-[7px] gap-y-0'
+      }
+      aria-label="Project resources"
+    >
+      <a className={linkClass} href="https://github.com/gerak-ui/gerak">
         {sidebar && <ChromeIcon name="github" size={13} />}GitHub
       </a>
-      <a href="/llms.txt">{sidebar && <ChromeIcon name="file" size={13} />}llms.txt</a>
-      {sidebar ? <div className="colophon-policies">{policies}</div> : policies}
+      <a className={linkClass} href="/llms.txt">
+        {sidebar && <ChromeIcon name="file" size={13} />}llms.txt
+      </a>
+      {sidebar ? (
+        <div className="colophon-policies flex flex-wrap gap-[2px]">{policies}</div>
+      ) : (
+        policies
+      )}
     </nav>
   );
-  const classes = ['colophon', sidebar ? 'colophon-sidebar' : 'colophon-centered', className]
-    .filter(Boolean)
-    .join(' ');
+  const layoutClass = sidebar
+    ? 'colophon colophon-sidebar mt-auto text-[11px] leading-[1.7] text-muted max-[580px]:hidden'
+    : 'colophon colophon-centered mt-auto flex flex-wrap items-center justify-center gap-x-[11px] gap-y-1 px-[15px] py-5 text-center text-[11px] leading-[1.7] text-muted';
+  const classes = [layoutClass, className].filter(Boolean).join(' ');
   return (
     <footer className={classes}>
       {sidebar && resources}
-      <Byline />
+      <Byline className={sidebar ? 'mt-2 border-t border-line pt-[9px]' : ''} />
       {!sidebar && resources}
     </footer>
   );

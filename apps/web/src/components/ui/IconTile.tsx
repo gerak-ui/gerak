@@ -32,7 +32,7 @@ export function IconTile({
   const [primary, accent] = colors;
   return (
     <article
-      className="icon-card"
+      className="icon-card min-w-0 text-center"
       style={{ '--gerak-primary': primary, '--gerak-accent': accent } as CSSProperties}
       onClickCapture={
         previewOnEnter
@@ -56,12 +56,12 @@ export function IconTile({
           : undefined
       }
     >
-      <div className="icon-tile">
+      <div className="icon-tile relative">
         <TryIcon
           name={name}
           size={size}
           variant={variant}
-          className="tile-trigger"
+          className="tile-trigger grid aspect-square w-full place-items-center rounded-[13px] border border-line bg-soft [--gerak-surface:var(--soft)] active:shadow-[inset_0_1px_4px_#0001] [@media(hover:hover)_and_(pointer:fine)]:hover:border-edge [@media(hover:hover)_and_(pointer:fine)]:hover:bg-panel [@media(hover:hover)_and_(pointer:fine)]:hover:[--gerak-surface:var(--panel)]"
           handleRef={previewOnEnter ? preview : undefined}
           onPlay={onPlay}
         />
@@ -69,11 +69,17 @@ export function IconTile({
       </div>
       {showLabel &&
         (labelHref ? (
-          <a className="tile-label tile-label-link" href={labelHref} onClick={onInspect}>
+          <a
+            className="tile-label tile-label-link mt-[6px] block text-xs font-semibold text-inherit no-underline hover:text-accent focus-visible:text-accent"
+            href={labelHref}
+            onClick={onInspect}
+          >
             {getIcon(name).name}
           </a>
         ) : (
-          <strong className="tile-label">{getIcon(name).name}</strong>
+          <strong className="tile-label mt-[6px] block text-xs font-[560]">
+            {getIcon(name).name}
+          </strong>
         ))}
     </article>
   );

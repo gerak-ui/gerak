@@ -87,7 +87,11 @@ export function Variants({
   return (
     <Tabs.Root value={variant} onValueChange={(value) => setVariant(value as IconStyle)}>
       {children(
-        <TabList className="variants" label="Icon style" values={iconStyles} />,
+        <TabList
+          className="variants [&_button]:capitalize"
+          label="Icon style"
+          values={iconStyles}
+        />,
         (content) => (
           <Tabs.Panel value={variant}>{content}</Tabs.Panel>
         ),
@@ -125,9 +129,9 @@ export function CopyCode({
     return () => window.clearTimeout(timer);
   }, [message, result]);
   return (
-    <span className="copy-action">
+    <span className="copy-action relative inline-flex flex-none">
       <button
-        className={`button compact copy-button ${iconOnly ? 'square' : ''}`}
+        className={`button compact copy-button ${iconOnly ? 'square' : ''}`.trim()}
         data-copied={message === 'Copied' || undefined}
         type="button"
         aria-label={label}
@@ -141,16 +145,29 @@ export function CopyCode({
           }
         }}
       >
-        <span className="copy-symbol" aria-hidden="true">
+        <span
+          className="copy-symbol pointer-events-none flex items-center justify-center"
+          aria-hidden="true"
+        >
           <GerakIcon ref={copy} name="copy" size={16} trigger="manual" />
         </span>
         {!iconOnly && (
-          <span className="copy-label" aria-hidden="true">
+          <span
+            className="copy-label pointer-events-none flex min-w-[43px] items-center justify-start text-left"
+            aria-hidden="true"
+          >
             {message === 'Copied' ? 'Copied' : 'Copy'}
           </span>
         )}
       </button>
-      <span role="status" className={message && message !== 'Copied' ? 'copy-error' : 'sr-only'}>
+      <span
+        role="status"
+        className={
+          message && message !== 'Copied'
+            ? 'copy-error absolute top-full right-0 z-[4] w-[165px] rounded-[8px] border border-edge bg-raised p-2 text-xs'
+            : 'sr-only'
+        }
+      >
         {message}
       </span>
     </span>

@@ -1,6 +1,10 @@
 export function GerakBrand() {
   return (
-    <a className="brand" href="/" aria-label="Gerak home">
+    <a
+      className="brand flex flex-none items-center rounded-[4px] text-ink [&_svg]:h-auto [&_svg]:w-[83px]"
+      href="/"
+      aria-label="Gerak home"
+    >
       <svg viewBox="2 10 121 40" fill="currentColor" aria-hidden="true">
         <g transform="translate(0 17.5) scale(.5)">
           <path

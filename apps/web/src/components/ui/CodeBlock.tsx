@@ -21,26 +21,42 @@ export function CodeBlock({
   id?: string;
 }) {
   const contents = (
-    <code data-markdown={markdownLanguage ? 'code' : undefined} data-language={markdownLanguage}>
-      {prompt && <span aria-hidden="true">{prompt}</span>}
+    <code
+      className={inline ? 'min-w-0 [overflow-wrap:anywhere]' : undefined}
+      data-markdown={markdownLanguage ? 'code' : undefined}
+      data-language={markdownLanguage}
+    >
+      {prompt && (
+        <span className="text-muted" aria-hidden="true">
+          {prompt}
+        </span>
+      )}
       {code}
     </code>
   );
   if (inline) {
     return (
-      <div className="code-display code-display-inline">
+      <div className="code-display code-display-inline flex min-w-0 items-center justify-between gap-2 rounded-[8px] border border-line bg-panel py-[5px] pr-[6px] pl-[11px] font-mono text-xs">
         {contents}
         <CopyCode text={code} label={copyLabel} />
       </div>
     );
   }
   return (
-    <section className="code-display code-display-block" id={id} aria-label="Icon code">
-      <div className="code-display-toolbar">
+    <section
+      className="code-display code-display-block min-w-0 overflow-hidden rounded-[8px] border border-line bg-panel text-xs"
+      id={id}
+      aria-label="Icon code"
+    >
+      <div className="code-display-toolbar flex flex-wrap items-center justify-between gap-2 border-b border-line bg-raised px-[10px] py-[6px]">
         {toolbar}
         <CopyCode text={code} label={copyLabel} />
       </div>
-      <pre tabIndex={0} aria-label={codeLabel}>
+      <pre
+        className="m-0 min-w-0 overflow-auto border-0 bg-panel p-[13px] font-mono text-xs leading-[1.65]"
+        tabIndex={0}
+        aria-label={codeLabel}
+      >
         {contents}
       </pre>
     </section>

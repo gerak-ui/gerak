@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, expect, it, vi } from 'vitest';
+import { iconNames } from 'gerak';
 import { App } from '../src/App';
 import { PricingSection } from '../src/components/PricingSection';
 import { IconTile } from '../src/components/ui/IconTile';
@@ -17,7 +18,7 @@ function tileStyles(pathname: string, theme: Theme) {
     getItem: (key: string) => (key === 'gerak-theme' ? theme : null),
   });
   const html = renderToStaticMarkup(<App />);
-  return [...html.matchAll(/<article class="icon-card" style="([^"]+)"/g)].map(
+  return [...html.matchAll(/<article class="icon-card\b[^"]*" style="([^"]+)"/g)].map(
     ([, style]) => style,
   );
 }
@@ -39,11 +40,11 @@ it('keeps the compact sampler and its click hint without a large showcase', () =
   expect(html).not.toContain('showcase');
   expect(html).not.toContain('aria-label="Play Send"');
   expect(html).toContain('aria-label="Play Gift"');
-  const hint = html.match(/<p class="play-annotation"[^>]*>(.+?)<\/p>/)?.[1];
-  expect(hint?.match(/class="play-letter"/g)).toHaveLength('give one a click'.length);
+  const hint = html.match(/<p class="play-annotation\b[^"]*"[^>]*>(.+?)<\/p>/)?.[1];
+  expect(hint?.match(/class="play-letter\b/g)).toHaveLength('give one a click'.length);
   expect(hint).not.toContain('class="play-scribble"');
-  expect(hint).toContain('class="play-arrow-wide"');
-  expect(hint).toContain('class="play-arrow-mobile"');
+  expect(hint).toMatch(/class="play-arrow-wide\b/);
+  expect(hint).toMatch(/class="play-arrow-mobile\b/);
   expect(html).not.toContain('data-complete');
 });
 
@@ -55,12 +56,13 @@ it('keeps the mobile footer credit and project links together', () => {
   }
 });
 
-it('shows a contextual preview with accessible like and save actions', () => {
+it('shows a contextual preview with accessible like, save, and style actions', () => {
   const html = renderToStaticMarkup(<ProductPreview />);
   expect(html).toContain('Interactive example');
   expect(html.match(/aria-pressed="false"/g)).toHaveLength(2);
   expect(html).toContain('>Like</span>');
   expect(html).toContain('>Save</span>');
+  expect(html).toContain('role="radiogroup"');
   expect(html).toContain('Made for real interfaces.');
 });
 
@@ -69,7 +71,7 @@ it.each([
   ['dark', '#55CBFF'],
 ] as const)('keeps all Library tiles Gerak blue in %s mode', (theme, accent) => {
   expect(tileStyles('/library/', theme)).toEqual(
-    Array(64).fill(`--gerak-primary:#00B2FF;--gerak-accent:${accent}`),
+    Array(48).fill(`--gerak-primary:#00B2FF;--gerak-accent:${accent}`),
   );
 });
 
@@ -77,21 +79,21 @@ it("can omit a tile's visible name without removing its playback control", () =>
   const tile = { name: 'bell' as const, size: 24, colors: ['#123456'] as const, inspect: null };
   const home = renderToStaticMarkup(<IconTile {...tile} showLabel={false} />);
   expect(home).toContain('aria-label="Play Bell"');
-  expect(home).not.toContain('class="tile-label"');
-  expect(renderToStaticMarkup(<IconTile {...tile} />)).toContain('class="tile-label">Bell');
+  expect(home).not.toMatch(/class="tile-label\b/);
+  expect(renderToStaticMarkup(<IconTile {...tile} />)).toMatch(/class="tile-label\b[^"]*">Bell/);
 });
 
 it('introduces the icons before the preview and keeps developer links by installation', () => {
   vi.stubGlobal('location', { pathname: '/', hash: '' });
   vi.stubGlobal('matchMedia', () => ({ matches: false }));
   const html = renderToStaticMarkup(<App />);
-  const intro = html.match(/<p class="intro">(.+?)<\/p>/)?.[1];
+  const intro = html.match(/<p class="intro\b[^"]*">(.+?)<\/p>/)?.[1];
   expect(intro).toMatch(
     /<mark class="highlighter-highlight" style="--highlighter-delay:610ms">optional sound<svg aria-hidden="true" focusable="false"[^>]*><path [^>]+><\/path><\/svg><\/mark>\./,
   );
-  const installSection = html.split('class="home-get-started"')[1]?.split('</section>')[0];
-  expect(html.indexOf('class="product-preview"')).toBeLessThan(
-    html.indexOf('class="home-get-started"'),
+  const installSection = html.split(/class="home-get-started\b[^"]*"/)[1]?.split('</section>')[0];
+  expect(html.search(/class="product-preview\b/)).toBeLessThan(
+    html.search(/class="home-get-started\b/),
   );
   for (const [href, label, delay] of [
     ['/docs/#shadcn', 'shadcn registry', 1040],
@@ -108,9 +110,8 @@ it('introduces the icons before the preview and keeps developer links by install
 });
 
 it('advertises the same number of Core icons as the Library shows', () => {
-  const count = tileStyles('/library/', 'light').length;
   expect(renderToStaticMarkup(<PricingSection />)).toContain(
-    `${count} animated icons in outline, solid, and duotone`,
+    `${iconNames.length} animated icons in outline, solid, and duotone`,
   );
 });
 
@@ -122,7 +123,7 @@ it('keeps only pricing below the homepage install strip', () => {
   expect(html).toContain('MIT licensed · no runtime dependencies');
   expect(html).toContain('>$0</p>');
   expect(html).toContain('>@gerak/pro</h3>');
-  expect(html).toContain('>$19 <span>one time');
+  expect(html).toMatch(/>\$19 <span[^>]*>one time/);
   expect(html).toContain(
     proIcons.length > 0
       ? `${proIcons.length} Pro icons to preview today`

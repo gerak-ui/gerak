@@ -65,6 +65,17 @@ export default defineConfig(({ command, isPreview }) => ({
           resolve(root, page, 'index.html'),
         ),
       ],
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/react-dom') || id.includes('node_modules/react/')) {
+            return 'react';
+          }
+          if (id.includes('node_modules/@base-ui/')) {
+            return 'base-ui';
+          }
+          return undefined;
+        },
+      },
       onwarn(warning, warn) {
         if (
           warning.code === 'MODULE_LEVEL_DIRECTIVE' &&

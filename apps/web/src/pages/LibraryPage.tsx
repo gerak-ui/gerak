@@ -31,7 +31,27 @@ import { isPlainActivation } from '@/utils/events';
 import { docsLocation } from '@/utils/routes';
 
 const sizes = [20, 24, 32, 40];
+const targetPageSize = 48;
 const categories = [...new Set([...freeCategories, ...proIcons.map((icon) => icon.category)])];
+
+function measureColumns(container: HTMLElement | null) {
+  if (!container) return 0;
+  const tracks = getComputedStyle(container).gridTemplateColumns.trim();
+  if (!tracks || tracks === 'none') return 0;
+  return tracks.split(/\s+/).length;
+}
+
+function pageNumbers(current: number, total: number): (number | 'ellipsis')[] {
+  if (total <= 7) return Array.from({ length: total }, (_, index) => index + 1);
+  const pages: (number | 'ellipsis')[] = [1];
+  const start = Math.max(2, current - 1);
+  const end = Math.min(total - 1, current + 1);
+  if (start > 2) pages.push('ellipsis');
+  for (let p = start; p <= end; p++) pages.push(p);
+  if (end < total - 1) pages.push('ellipsis');
+  pages.push(total);
+  return pages;
+}
 const tiers = ['All', 'Free', 'Pro'] as const;
 const getProRoute = () => {
   const match = /^#pro\/([^/]+)/.exec(location.hash);
@@ -67,57 +87,69 @@ function LibraryFilters({
   colors: ReactNode;
 }) {
   const id = useId();
+  const filterButtonClass =
+    'flex min-w-0 items-center gap-2 rounded-[7px] px-2 py-[6px] text-left text-[13px] text-muted hover:bg-soft hover:text-ink aria-[pressed=true]:bg-soft aria-[pressed=true]:text-ink motion-safe:transition-[background-color,color,transform] motion-safe:duration-150 motion-safe:ease-[var(--ease-out)] motion-safe:active:scale-[0.97] motion-safe:active:duration-[80ms]';
   return (
-    <div className="library-filters">
+    <div className="library-filters grid gap-3 max-[580px]:grid-cols-1">
       {hasPro && (
         <div
-          className="library-filter library-collection"
+          className="library-filter library-collection grid min-w-0 gap-[2px]"
           role="group"
           aria-labelledby={`${id}-tier`}
         >
-          <h2 id={`${id}-tier`}>Collection</h2>
-          <div className="library-segmented">
+          <h2 className="px-2 pb-1 text-[11px] font-semibold text-muted" id={`${id}-tier`}>
+            Collection
+          </h2>
+          <div className="library-segmented grid grid-cols-3 gap-[2px] rounded-[8px] bg-soft p-[2px]">
             {tiers.map((value) => (
               <button
                 key={value}
                 type="button"
+                className="flex items-center justify-center gap-1 rounded-[6px] px-1 py-[5px] text-xs text-muted hover:text-ink aria-[pressed=true]:bg-raised aria-[pressed=true]:text-ink aria-[pressed=true]:shadow-[0_1px_2px_color-mix(in_srgb,var(--ink)_8%,transparent)]"
                 aria-pressed={tier === value}
                 onClick={() => setTier(value)}
               >
                 <span>{value}</span>
-                <span className="category-count">{tierCount(value)}</span>
+                <span className="category-count ml-0 shrink-0 whitespace-nowrap font-mono text-[11px] opacity-70">
+                  {tierCount(value)}
+                </span>
               </button>
             ))}
           </div>
         </div>
       )}
       <div
-        className="library-filter library-style-filter"
+        className="library-filter library-style-filter grid min-w-0 gap-[2px]"
         role="group"
         aria-labelledby={`${id}-style`}
       >
-        <h2 id={`${id}-style`}>Style</h2>
+        <h2 className="px-2 pb-1 text-[11px] font-semibold text-muted" id={`${id}-style`}>
+          Style
+        </h2>
         {iconStyles.map((value) => (
           <button
             key={value}
             type="button"
+            className={filterButtonClass}
             aria-pressed={variant === value}
             onClick={() => setVariant(value)}
           >
             <GerakIcon name="bell" size={15} variant={value} trigger="manual" />
-            <span>{value}</span>
+            <span className="capitalize">{value}</span>
           </button>
         ))}
       </div>
       <div
-        className="library-filter library-category-filter"
+        className="library-filter library-category-filter grid min-w-0 gap-[2px] max-[580px]:grid-cols-1"
         role="group"
         aria-labelledby={`${id}-category`}
       >
-        <h2 id={`${id}-category`}>Category</h2>
+        <h2 className="px-2 pb-1 text-[11px] font-semibold text-muted" id={`${id}-category`}>
+          Category
+        </h2>
         <ProgressiveBlur
-          className="library-category-scroll"
-          contentClassName="library-category-list"
+          className="library-category-scroll [--progressive-blur-inset:4px] [--progressive-blur-surface:var(--bg)]"
+          contentClassName="library-category-list grid max-h-[260px] gap-[2px] overflow-y-auto pr-[2px] [scroll-padding-block:20px] [scrollbar-width:thin]"
           contentProps={{ role: 'region', 'aria-label': 'Scrollable categories' }}
           focusable
         >
@@ -125,27 +157,33 @@ function LibraryFilters({
             <button
               key={value}
               type="button"
+              className={filterButtonClass}
               title={value}
               aria-pressed={category === value}
               onClick={() => setCategory(value)}
             >
-              <span className="category-label">{value}</span>
-              <span className="category-count">{categoryCount(value)}</span>
+              <span className="category-label min-w-0 flex-auto truncate">{value}</span>
+              <span className="category-count ml-auto shrink-0 whitespace-nowrap font-mono text-[11px]">
+                {categoryCount(value)}
+              </span>
             </button>
           ))}
         </ProgressiveBlur>
       </div>
       <div
-        className="library-filter mobile-size-filter"
+        className="library-filter mobile-size-filter hidden min-w-0 gap-[2px] max-[580px]:grid"
         role="group"
         aria-labelledby={`${id}-size`}
       >
-        <h2 id={`${id}-size`}>Size</h2>
-        <div>
+        <h2 className="px-2 pb-1 text-[11px] font-semibold text-muted" id={`${id}-size`}>
+          Size
+        </h2>
+        <div className="flex flex-wrap gap-1">
           {sizes.map((value) => (
             <button
               key={value}
               type="button"
+              className={filterButtonClass}
               aria-pressed={size === value}
               onClick={() => setSize(value)}
             >
@@ -154,7 +192,9 @@ function LibraryFilters({
           ))}
         </div>
       </div>
-      <div className="library-colors">{colors}</div>
+      <div className="library-colors [&>.button]:min-h-0 [&>.button]:w-full [&>.button]:justify-start [&>.button]:border-0 [&>.button]:bg-soft [&>.button]:px-2 [&>.button]:py-[6px] [&>.button]:text-[13px] [&>.button]:text-muted [&>.button_svg:last-child]:ml-auto">
+        {colors}
+      </div>
     </div>
   );
 }
@@ -185,7 +225,24 @@ export function LibraryPage({
   const [size, setSize] = useState(32);
   const [tier, setTier] = useState<(typeof tiers)[number]>('All');
   const [category, setCategory] = useState<(typeof categories)[number]>('All');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(targetPageSize);
   const hasPro = proIcons.length > 0;
+  useLayoutEffect(() => {
+    const container = grid.current;
+    if (!container) return;
+    const sync = () => {
+      const columns = measureColumns(container);
+      if (!columns) return;
+      const nextSize = Math.ceil(targetPageSize / columns) * columns;
+      setPageSize((current) => (current === nextSize ? current : nextSize));
+    };
+    sync();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(sync);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
   useLayoutEffect(() => {
     const container = grid.current;
     const tiles = Array.from(container?.children ?? []);
@@ -329,6 +386,29 @@ export function LibraryPage({
     />
   );
   const resultCount = freeNames.length + visiblePro.length;
+  const totalPages = Math.max(1, Math.ceil(resultCount / pageSize));
+  const currentPage = Math.min(page, totalPages);
+  const startIndex = (currentPage - 1) * pageSize;
+  const endIndex = Math.min(resultCount, startIndex + pageSize);
+  const shownFree = freeNames.slice(
+    Math.min(startIndex, freeNames.length),
+    Math.min(endIndex, freeNames.length),
+  );
+  const proStart = Math.max(0, startIndex - freeNames.length);
+  const proEnd = Math.max(0, endIndex - freeNames.length);
+  const shownPro = visiblePro.slice(proStart, proEnd);
+
+  useEffect(() => {
+    setPage(1);
+  }, [query, tier, category]);
+
+  function goToPage(nextPage: number) {
+    const clamped = Math.max(1, Math.min(totalPages, nextPage));
+    if (clamped === currentPage) return;
+    setPage(clamped);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
+  }
   const activeFilters =
     Number(tier !== 'All') +
     Number(category !== 'All') +
@@ -349,22 +429,32 @@ export function LibraryPage({
   );
 
   return (
-    <main ref={browsing} className="page library-page library-browse" id="main" tabIndex={-1}>
+    <main
+      ref={browsing}
+      className="page library-page library-browse mx-auto grid w-[min(1152px,calc(100%-56px))] flex-1 grid-cols-[220px_minmax(0,1fr)] items-start gap-[clamp(16px,2vw,24px)] pt-[29px] max-[580px]:grid-cols-1 max-[580px]:content-start max-[580px]:gap-4 max-[580px]:pt-[25px]"
+      id="main"
+      tabIndex={-1}
+    >
       {!selected && !selectedPro && <CommandPalette context="library" shortcutOnly />}
       <>
-        <PageSidebar className="library-sidebar" label="Icon filters" footer={<Colophon sidebar />}>
+        <PageSidebar
+          className="library-sidebar max-[580px]:hidden [&_.page-sidebar-content]:flex [&_.page-sidebar-content]:flex-col [&_.page-sidebar-content]:gap-5"
+          label="Icon filters"
+          footer={<Colophon sidebar />}
+        >
           {filters()}
         </PageSidebar>
-        <section className="library-content" aria-labelledby="library-title">
+        <section className="library-content pb-[29px]" aria-labelledby="library-title">
           <ContentBlur />
           <h1 className="sr-only" id="library-title">
             Icon library
           </h1>
-          <div className="library-top">
-            <label className="search">
+          <div className="library-top mb-4 flex flex-wrap items-center gap-2">
+            <label className="search flex min-h-8 min-w-0 flex-1 items-center gap-[7px] rounded-[8px] border border-line bg-raised px-[9px] text-muted focus-within:border-accent focus-within:shadow-[0_0_0_3px_rgb(0_178_255/22%)] max-[580px]:min-h-11 motion-safe:transition-[border-color,box-shadow] motion-safe:duration-150 motion-safe:ease-[var(--ease-out)] [&_svg]:flex-none">
               <ChromeIcon name="search" />
               <input
                 ref={searchInput}
+                className="w-full min-w-0 py-[5px] text-[13px] text-ink outline-none"
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
@@ -377,7 +467,11 @@ export function LibraryPage({
               label={filterLabel}
               icon="gear"
               footer={(close) => (
-                <button type="button" className="button strong mobile-sheet-done" onClick={close}>
+                <button
+                  type="button"
+                  className="button strong mobile-sheet-done min-h-11 w-full justify-center"
+                  onClick={close}
+                >
                   Show {resultCount} {resultCount === 1 ? 'icon' : 'icons'}
                 </button>
               )}
@@ -386,20 +480,24 @@ export function LibraryPage({
             </MobileSheet>
             <Menu.Root>
               <Menu.Trigger
-                className="button compact library-size"
+                className="button compact library-size whitespace-nowrap max-[580px]:hidden"
                 aria-label={`Icon size: ${size} px`}
               >
                 {size} px <ChromeIcon name="chevron" size={12} />
               </Menu.Trigger>
               <Menu.Portal>
-                <Menu.Positioner sideOffset={5} align="end" className="color-positioner">
-                  <Menu.Popup className="page-menu">
+                <Menu.Positioner sideOffset={5} align="end" className="color-positioner z-40">
+                  <Menu.Popup className="page-menu min-w-[172px] rounded-[8px] border border-edge bg-raised p-1 shadow-[0_8px_24px_#0002]">
                     <Menu.RadioGroup
                       value={String(size)}
                       onValueChange={(value) => setSize(Number(value))}
                     >
                       {sizes.map((value) => (
-                        <Menu.RadioItem value={String(value)} key={value}>
+                        <Menu.RadioItem
+                          className="block cursor-pointer rounded-[5px] px-2 py-[6px] text-xs data-[highlighted]:bg-soft aria-[checked=true]:bg-soft"
+                          value={String(value)}
+                          key={value}
+                        >
                           {value} px
                         </Menu.RadioItem>
                       ))}
@@ -417,46 +515,108 @@ export function LibraryPage({
               : `${resultCount} ${resultCount === 1 ? 'icon' : 'icons'} shown.`}
           </p>
           {freeNames.length || visiblePro.length ? (
-            <div ref={grid} className="icon-grid">
-              {freeNames.map((name) => (
-                <IconTile
-                  key={name}
-                  name={name}
-                  size={size}
-                  variant={variant}
-                  colors={colorsFor(name)}
-                  labelHref={`${location.pathname}${location.search ?? ''}#${name}`}
-                  onInspect={(event) => inspect(event, name)}
-                  inspect={
-                    <a
-                      className="button compact tile-inspect"
-                      href={`${location.pathname}${location.search ?? ''}#${name}`}
-                      aria-label={`Inspect ${getIcon(name).name}`}
-                      data-inspector-key={name}
-                      onClick={(event) => inspect(event, name)}
+            <>
+              <div
+                ref={grid}
+                className="icon-grid grid grid-cols-[repeat(auto-fill,minmax(90px,1fr))] gap-3 [&_.icon-card]:[contain-intrinsic-size:auto_116px] [&_.icon-card]:[content-visibility:auto] [&_.tile-trigger]:aspect-[1.08]"
+              >
+                {shownFree.map((name) => (
+                  <IconTile
+                    key={name}
+                    name={name}
+                    size={size}
+                    variant={variant}
+                    colors={colorsFor(name)}
+                    labelHref={`${location.pathname}${location.search ?? ''}#${name}`}
+                    onInspect={(event) => inspect(event, name)}
+                    inspect={
+                      <a
+                        className="button compact tile-inspect"
+                        href={`${location.pathname}${location.search ?? ''}#${name}`}
+                        aria-label={`Inspect ${getIcon(name).name}`}
+                        data-inspector-key={name}
+                        onClick={(event) => inspect(event, name)}
+                      >
+                        <CodeMark size={14} />
+                      </a>
+                    }
+                  />
+                ))}
+                {shownPro.map((entry) => (
+                  <ProIconTile
+                    key={`pro-${entry.id}`}
+                    entry={entry}
+                    size={size}
+                    onInspect={(event) => inspect(event, `pro/${entry.id}`)}
+                  />
+                ))}
+              </div>
+              {totalPages > 1 && (
+                <nav
+                  className="library-pagination mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4"
+                  aria-label="Icon pages"
+                >
+                  <span className="font-mono text-xs text-muted">
+                    {startIndex + 1}–{endIndex} of {resultCount}
+                  </span>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      className="button compact disabled:cursor-not-allowed disabled:opacity-40"
+                      disabled={currentPage <= 1}
+                      onClick={() => goToPage(currentPage - 1)}
                     >
-                      <CodeMark size={14} />
-                    </a>
-                  }
-                />
-              ))}
-              {visiblePro.map((entry) => (
-                <ProIconTile
-                  key={`pro-${entry.id}`}
-                  entry={entry}
-                  size={size}
-                  onInspect={(event) => inspect(event, `pro/${entry.id}`)}
-                />
-              ))}
-            </div>
+                      Prev
+                    </button>
+                    {pageNumbers(currentPage, totalPages).map((entry, index) =>
+                      entry === 'ellipsis' ? (
+                        <span
+                          key={`ellipsis-${index}`}
+                          className="px-1.5 text-xs text-muted"
+                          aria-hidden="true"
+                        >
+                          …
+                        </span>
+                      ) : (
+                        <button
+                          key={entry}
+                          type="button"
+                          aria-current={entry === currentPage ? 'page' : undefined}
+                          className={`min-h-8 min-w-8 rounded-[8px] border px-2 text-xs font-medium transition-colors ${
+                            entry === currentPage
+                              ? 'border-line bg-soft font-semibold text-ink'
+                              : 'border-transparent text-muted hover:bg-soft hover:text-ink'
+                          }`}
+                          onClick={() => goToPage(entry)}
+                        >
+                          {entry}
+                        </button>
+                      ),
+                    )}
+                    <button
+                      type="button"
+                      className="button compact disabled:cursor-not-allowed disabled:opacity-40"
+                      disabled={currentPage >= totalPages}
+                      onClick={() => goToPage(currentPage + 1)}
+                    >
+                      Next
+                    </button>
+                  </div>
+                </nav>
+              )}
+            </>
           ) : (
-            <div className="library-empty">
-              <span>
+            <div className="library-empty flex min-w-0 items-center justify-center gap-2 whitespace-nowrap px-3 py-8 text-[13px] text-muted">
+              <span className="min-w-0 truncate">
                 {trimmedQuery
                   ? `No icons matching “${trimmedQuery}”.`
                   : 'No icons in this category.'}
               </span>
-              <button className="empty-clear" type="button" onClick={clearSearch}>
+              <button
+                className="empty-clear min-h-6 flex-none rounded-[4px] text-ink underline underline-offset-[3px]"
+                type="button"
+                onClick={clearSearch}
+              >
                 Clear
               </button>
             </div>

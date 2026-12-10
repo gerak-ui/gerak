@@ -72,17 +72,21 @@ export function GuideContent({ guide, audible }: { guide: Guide; audible: boolea
   const [variant, setVariant] = useState<IconStyle>('duotone');
   return (
     <>
-      <div className="eyebrow">GUIDES</div>
-      <div className="docs-page-heading">
-        <h1>{guides[guide].title}</h1>
+      <div className="eyebrow font-mono text-[11px] leading-[1.4] font-medium tracking-[0.055em] text-muted">
+        GUIDES
+      </div>
+      <div className="docs-page-heading flex flex-wrap items-center justify-between gap-x-[10px] gap-y-1">
+        <h1 className="m-0 text-[clamp(33px,5vw,52px)] leading-[1.08] font-[635] tracking-[-0.06em]">
+          {guides[guide].title}
+        </h1>
         <CopyPage path={`/docs/#${guide}`} prompt="Help me use this Gerak guide." />
       </div>
-      <p className="docs-intro">{guides[guide].summary}</p>
+      <p className="docs-intro mb-[23px]">{guides[guide].summary}</p>
       {guide === 'api' && (
         <>
           <section aria-labelledby="icon-props-heading">
             <h2 id="icon-props-heading">Props</h2>
-            <dl className="icon-props">
+            <dl className="icon-props [&>div]:grid [&>div]:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] [&>div]:gap-2 [&>div]:border-b [&>div]:border-line [&>div]:py-2 [&>div]:text-[13px] [&_dd]:text-muted [&_dt]:font-mono [&_dt]:[overflow-wrap:anywhere]">
               <div>
                 <dt>state</dt>
                 <dd>
@@ -132,7 +136,7 @@ export function GuideContent({ guide, audible }: { guide: Guide; audible: boolea
       )}
       {guide === 'install' && (
         <section aria-label="Install and try Gerak">
-          <div className="install">
+          <div className="install mt-5">
             <CodeBlock
               code="bun add gerak"
               copyLabel="Copy install command"
@@ -140,15 +144,24 @@ export function GuideContent({ guide, audible }: { guide: Guide; audible: boolea
               inline
             />
           </div>
-          <div className="doc-example">
+          <div className="doc-example my-[10px] flex flex-wrap items-center gap-[10px] rounded-[8px] border border-line bg-panel p-[9px] text-[13px] [--gerak-surface:var(--raised)]">
             <TryIcon name="bell" size={34} className="button" label="Try the quick-start bell" />
             <span data-markdown>Try the bell, then copy the example for your framework.</span>
           </div>
-          <Tabs.Root defaultValue="React" className="code-box docs-code">
-            <TabList label="Framework" values={Object.keys(snippets)} />
+          <Tabs.Root
+            defaultValue="React"
+            className="code-box docs-code min-w-0 rounded-[10px] border border-line"
+          >
+            <TabList label="Framework" values={Object.keys(snippets)} className="m-[6px]" />
             {(Object.keys(snippets) as Framework[]).map((framework) => (
-              <Tabs.Panel key={framework} value={framework} className="snippet" keepMounted>
+              <Tabs.Panel
+                key={framework}
+                value={framework}
+                className="snippet relative rounded-b-[9px] border-t border-line bg-panel"
+                keepMounted
+              >
                 <pre
+                  className="min-w-0 overflow-auto rounded-b-[9px] border-0 bg-panel p-[13px] pr-[42px] font-mono text-xs leading-[1.65]"
                   tabIndex={0}
                   aria-label={`${framework} quick start`}
                   data-markdown-heading={framework}
@@ -156,7 +169,9 @@ export function GuideContent({ guide, audible }: { guide: Guide; audible: boolea
                 >
                   <code>{snippets[framework]}</code>
                 </pre>
-                <CopyCode text={snippets[framework]} label="Copy example" iconOnly />
+                <div className="absolute top-[6px] right-[6px]">
+                  <CopyCode text={snippets[framework]} label="Copy example" iconOnly />
+                </div>
               </Tabs.Panel>
             ))}
           </Tabs.Root>
@@ -175,7 +190,7 @@ export function GuideContent({ guide, audible }: { guide: Guide; audible: boolea
             <code>volume</code> from 0 to 1; synthesized cues cover unavailable recordings.
           </p>
           <GerakProvider sound={sound && audible} volume={volume}>
-            <div className="doc-example">
+            <div className="doc-example my-[10px] flex flex-wrap items-center gap-[10px] rounded-[8px] border border-line bg-panel p-[9px] text-[13px] [--gerak-surface:var(--raised)]">
               <TryIcon name="check" size={34} className="button" label="Play sound demo" />
               <button
                 type="button"
@@ -186,9 +201,10 @@ export function GuideContent({ guide, audible }: { guide: Guide; audible: boolea
               >
                 {!audible ? 'Site sound off' : sound ? 'Demo sound on' : 'Demo sound off'}
               </button>
-              <label>
+              <label className="flex items-center gap-[6px]">
                 Volume{' '}
                 <input
+                  className="max-w-[104px]"
                   type="range"
                   min={0}
                   max={1}
@@ -216,7 +232,7 @@ export function GuideContent({ guide, audible }: { guide: Guide; audible: boolea
           </p>
           <Variants variant={variant} setVariant={setVariant}>
             {(tabs, panel) => (
-              <div className="doc-example">
+              <div className="doc-example my-[10px] flex flex-wrap items-center gap-[10px] rounded-[8px] border border-line bg-panel p-[9px] text-[13px] [--gerak-surface:var(--raised)]">
                 {tabs}
                 {panel(
                   <TryIcon
@@ -230,7 +246,11 @@ export function GuideContent({ guide, audible }: { guide: Guide; audible: boolea
               </div>
             )}
           </Variants>
-          <pre tabIndex={0} data-language="tsx">
+          <pre
+            className="min-w-0 overflow-auto rounded-[8px] border border-line bg-panel p-[13px] font-mono text-xs leading-[1.65]"
+            tabIndex={0}
+            data-language="tsx"
+          >
             <code>{`<Bookmark variant="${variant}"\n  className="[--gerak-primary:#00B2FF] [--gerak-accent:#baeaff]" />`}</code>
           </pre>
         </section>
@@ -238,16 +258,21 @@ export function GuideContent({ guide, audible }: { guide: Guide; audible: boolea
       {guide === 'shadcn' && (
         <section aria-label="Registry commands">
           <p>Use shadcn to add each icon to your project as an editable React component.</p>
-          <div className="registry-list">
+          <div className="registry-list grid grid-cols-3 gap-[6px] max-[580px]:grid-cols-1">
             {iconNames.map((name) => (
-              <div key={name}>
+              <div
+                className="flex flex-wrap items-center gap-[5px] rounded-[8px] border border-line p-[6px] text-[13px]"
+                key={name}
+              >
                 <TryIcon name={name} size={20} className="button compact" />
                 <span>{getIcon(name).name}</span>
-                <CopyCode
-                  text={registry(name)}
-                  label={`Copy ${getIcon(name).name} command`}
-                  iconOnly
-                />
+                <div className="ml-auto">
+                  <CopyCode
+                    text={registry(name)}
+                    label={`Copy ${getIcon(name).name} command`}
+                    iconOnly
+                  />
+                </div>
                 <pre hidden data-language="sh" data-markdown-heading={getIcon(name).name}>
                   <code>{registry(name)}</code>
                 </pre>
@@ -258,11 +283,11 @@ export function GuideContent({ guide, audible }: { guide: Guide; audible: boolea
       )}
       {guide === 'custom' && (
         <section aria-label="Build a custom icon">
-          <div className="doc-example">
+          <div className="doc-example my-[10px] flex flex-wrap items-center gap-[10px] rounded-[8px] border border-line bg-panel p-[9px] text-[13px] [--gerak-surface:var(--raised)]">
             <TryIcon name="upload" className="button" label="Play upload example" />
             <span data-markdown>Split the tray and arrow into separate moving layers.</span>
           </div>
-          <ol>
+          <ol className="list-decimal pl-[21px]">
             <li>
               Draw an original 24×24 SVG with a clear silhouette and named{' '}
               <code>data-rig-layer</code> groups.
