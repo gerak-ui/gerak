@@ -62,7 +62,7 @@ it('shows a contextual preview with accessible like, save, and style actions', (
   expect(html.match(/aria-pressed="false"/g)).toHaveLength(2);
   expect(html).toContain('>Like</span>');
   expect(html).toContain('>Save</span>');
-  expect(html).toContain('role="radiogroup"');
+  expect(html).toContain('role="tablist"');
   expect(html).toContain('Made for real interfaces.');
 });
 

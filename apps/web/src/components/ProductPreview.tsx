@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Tabs } from '@base-ui/react/tabs';
 import { iconStyles, type IconStyle } from 'gerak';
 import { GerakIcon, type GerakHandle } from 'gerak/react';
 
@@ -99,6 +100,12 @@ export function ProductPreview() {
                 >
                   {liked ? 'Liked' : 'Like'}
                 </span>
+                <span
+                  key={liked ? 'count-13' : 'count-12'}
+                  className="product-preview-action-label font-mono text-[11px] font-medium tabular-nums opacity-70"
+                >
+                  {liked ? 13 : 12}
+                </span>
               </button>
               <button
                 type="button"
@@ -148,24 +155,26 @@ export function ProductPreview() {
             try these
           </span>
         </div>
-        <div
-          className="product-preview-styles inline-flex gap-[2px] rounded-full border border-line bg-raised p-[3px]"
-          role="radiogroup"
-          aria-label="Preview icon style"
-        >
-          {iconStyles.map((style) => (
-            <button
-              key={style}
-              type="button"
-              role="radio"
-              aria-checked={variant === style}
-              className="min-h-[26px] rounded-full px-[10px] text-[11px] font-[560] capitalize text-muted aria-[checked=true]:bg-soft aria-[checked=true]:text-ink aria-[checked=true]:shadow-[0_1px_2px_color-mix(in_srgb,var(--ink)_8%,transparent)] [@media(hover:hover)_and_(pointer:fine)]:hover:not-[aria-checked=true]:text-ink motion-safe:transition-[transform,background-color,color] motion-safe:duration-150 motion-safe:ease-[var(--ease-detent)] motion-safe:active:scale-95 motion-safe:active:duration-[80ms]"
-              onClick={() => setVariant(style)}
-            >
-              {style}
-            </button>
-          ))}
-        </div>
+        <Tabs.Root value={variant} onValueChange={(value) => setVariant(value as IconStyle)}>
+          <Tabs.List
+            className="product-preview-styles relative isolate inline-flex gap-[2px] rounded-full border border-line bg-raised p-[3px]"
+            aria-label="Preview icon style"
+          >
+            {iconStyles.map((style) => (
+              <Tabs.Tab
+                key={style}
+                value={style}
+                className="min-h-[26px] rounded-full px-[10px] text-[11px] font-[560] capitalize text-muted data-[active]:text-ink [@media(hover:hover)_and_(pointer:fine)]:hover:text-ink motion-safe:transition-[transform,color] motion-safe:duration-150 motion-safe:ease-[var(--ease-detent)] motion-safe:active:scale-95 motion-safe:active:duration-[80ms]"
+              >
+                {style}
+              </Tabs.Tab>
+            ))}
+            <Tabs.Indicator
+              className="pointer-events-none absolute top-0 left-0 -z-10 h-[var(--active-tab-height)] w-[var(--active-tab-width)] translate-x-[var(--active-tab-left)] translate-y-[var(--active-tab-top)] rounded-full bg-soft shadow-[0_1px_2px_color-mix(in_srgb,var(--ink)_8%,transparent)] motion-safe:transition-[transform,width] motion-safe:duration-[220ms] motion-safe:ease-[var(--ease-detent)]"
+              aria-hidden="true"
+            />
+          </Tabs.List>
+        </Tabs.Root>
       </div>
     </section>
   );

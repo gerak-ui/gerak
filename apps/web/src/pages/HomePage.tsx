@@ -6,7 +6,7 @@ import { GerakProvider } from 'gerak/react';
 import { IconDrawer } from '@/components/IconDrawer';
 import { PricingSection } from '@/components/PricingSection';
 import { ProductPreview } from '@/components/ProductPreview';
-import { CodeBlock, CodeMark, Highlighter, IconTile, TabList } from '@/components/ui';
+import { CodeBlock, CodeMark, Highlighter, IconTile, TabList, TryIcon } from '@/components/ui';
 import { registry } from '@/data/library';
 import { signatures } from '@/data/signature';
 import type { ColorSettings } from '@/utils/iconColors';
@@ -277,27 +277,35 @@ export function HomePage({ settings }: { settings: ColorSettings }) {
             copyLabel={`Copy ${usageFramework} example`}
             codeLabel={`${usageFramework} usage example`}
             toolbar={
-              <div
-                className="flex items-center gap-[2px]"
-                role="tablist"
-                aria-label="Usage framework"
-              >
-                {(Object.keys(usageSnippets) as UsageFramework[]).map((framework) => (
-                  <button
-                    key={framework}
-                    type="button"
-                    role="tab"
-                    aria-selected={usageFramework === framework}
-                    className={`min-h-[26px] rounded-[6px] px-2 text-xs transition-colors duration-150 motion-safe:active:scale-95 ${
-                      usageFramework === framework
-                        ? 'bg-soft font-medium text-ink'
-                        : 'text-muted hover:text-ink'
-                    }`}
-                    onClick={() => setUsageFramework(framework)}
-                  >
-                    {framework}
-                  </button>
-                ))}
+              <div className="flex items-center gap-2">
+                <div
+                  className="flex items-center gap-[2px]"
+                  role="tablist"
+                  aria-label="Usage framework"
+                >
+                  {(Object.keys(usageSnippets) as UsageFramework[]).map((framework) => (
+                    <button
+                      key={framework}
+                      type="button"
+                      role="tab"
+                      aria-selected={usageFramework === framework}
+                      className={`min-h-[26px] rounded-[6px] px-2 text-xs transition-colors duration-150 motion-safe:active:scale-95 ${
+                        usageFramework === framework
+                          ? 'bg-soft font-medium text-ink'
+                          : 'text-muted hover:text-ink'
+                      }`}
+                      onClick={() => setUsageFramework(framework)}
+                    >
+                      {framework}
+                    </button>
+                  ))}
+                </div>
+                <TryIcon
+                  name="bell"
+                  size={16}
+                  className="grid size-[26px] place-items-center rounded-[6px] border border-line bg-panel hover:border-edge hover:bg-soft motion-safe:transition-transform motion-safe:duration-150 motion-safe:active:scale-95"
+                  label="Try Bell snippet live"
+                />
               </div>
             }
           />
