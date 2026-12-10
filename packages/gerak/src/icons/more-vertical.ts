@@ -7,7 +7,7 @@ const art = (style: 'duotone' | 'outline' | 'solid', y: number) =>
     : (style === 'duotone' ? duotoneFill(disc(y)) : '') + stroke(disc(y), 1.75);
 
 export const moreVertical: Icon = defineIcon({
-  name: 'More vertical',
+  name: 'More Vertical',
   label: 'Felt pips',
   description: 'Three vertical pips press and spring outward in sequence.',
   states: ['idle', 'menu'],

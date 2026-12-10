@@ -9,7 +9,7 @@ const art = (style: 'duotone' | 'outline' | 'solid', d: string) =>
   style === 'solid' ? silhouette(style, d) + stroke(d, 1.45, primary) : silhouette(style, d);
 
 export const skipNext: Icon = /* @__PURE__ */ defineIcon({
-  name: 'Skip next',
+  name: 'Skip Next',
   label: 'Rubber tok',
   description: 'The wedge pulls back, glides into the bar, and the bar gives.',
   states: ['idle', 'skipped'],

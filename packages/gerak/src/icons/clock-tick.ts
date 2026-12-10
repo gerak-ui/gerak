@@ -8,7 +8,7 @@ const dial = 'M12 3.6a8.4 8.4 0 1 1 0 16.8 8.4 8.4 0 0 1 0-16.8Z';
 const hand = 'M12 12V6.4';
 
 export const clockTick: Icon = /* @__PURE__ */ defineIcon({
-  name: 'Clock tick',
+  name: 'Clock Tick',
   label: 'Tick',
   description: 'The dial breathes in, then the hand ticks forward and settles.',
   states: ['idle', 'ticking'],

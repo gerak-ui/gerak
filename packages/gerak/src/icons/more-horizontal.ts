@@ -18,7 +18,7 @@ const art = (style: 'duotone' | 'outline' | 'solid', x: number) =>
       : stroke(disc(x), 1.75);
 
 export const moreHorizontal: Icon = /* @__PURE__ */ defineIcon({
-  name: 'More horizontal',
+  name: 'More Horizontal',
   label: 'Felt pips',
   description: 'The pips hop in sequence and the last one lands late.',
   states: ['idle', 'menu'],

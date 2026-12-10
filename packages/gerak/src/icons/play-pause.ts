@@ -11,7 +11,7 @@ const art = (style: 'duotone' | 'outline' | 'solid', d: string) =>
   style === 'solid' ? silhouette(style, d) + stroke(d, 1.45, primary) : silhouette(style, d);
 
 export const playPause: Icon = /* @__PURE__ */ defineIcon({
-  name: 'Play and pause',
+  name: 'Play and Pause',
   label: 'Wedged click',
   description: 'The play wedge folds into two bars and unfolds back.',
   states: ['paused', 'playing'],

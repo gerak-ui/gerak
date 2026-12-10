@@ -1,7 +1,7 @@
 import { defineIcon, duotoneFill, part, stroke, type Icon } from '../icon';
 
 export const arrowDown: Icon = defineIcon({
-  name: 'Arrow down',
+  name: 'Arrow Down',
   label: 'Downward flick',
   description: 'The arrowhead pulls back and darts downward as the shaft follows.',
   states: ['idle', 'forward'],

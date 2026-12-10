@@ -3,7 +3,7 @@ import { defineIcon, duotoneFill, part, stroke, type Icon } from '../icon';
 const frame =
   'M18.5 13v4.1a1.9 1.9 0 0 1-1.9 1.9H6.9A1.9 1.9 0 0 1 5 17.1V7.4a1.9 1.9 0 0 1 1.9-1.9H11';
 export const externalLink: Icon = defineIcon({
-  name: 'External link',
+  name: 'External Link',
   label: 'Slip outward',
   description: 'An arrow slips through an open frame and returns.',
   states: ['idle', 'open'],
