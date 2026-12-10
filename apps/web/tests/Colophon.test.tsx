@@ -15,10 +15,14 @@ it('keeps the author credit and project resources together', () => {
   expect(footer).toContain('href="https://github.com/gerak-ui/gerak"');
 });
 
-it('keeps the centered credit ahead of the project links', () => {
+it('renders the structured landing footer with brand, links, and credit', () => {
   const footer = renderToStaticMarkup(<Colophon />);
   expect(footer).toMatch(/class="colophon colophon-centered\b/);
-  expect(footer).toMatch(/Dendi Anugerah<\/button><\/p><nav/);
+  expect(footer).toContain('Icons in motion.');
+  expect(footer).toContain('href="/library/"');
+  expect(footer).toContain('href="/docs/"');
+  expect(footer).toContain('href="https://www.npmjs.com/package/gerak"');
+  expect(footer).toContain('Dendi Anugerah');
 });
 
 it.each([false, true])('includes legal links in the colophon (sidebar=%s)', (sidebar) => {

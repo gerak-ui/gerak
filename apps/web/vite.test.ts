@@ -50,8 +50,8 @@ it('uses the requested docs route rather than the dev fallback HTML path', async
     const entry = await readFile(join(appRoot, 'index.html'), 'utf8');
     const html = await server.transformIndexHtml('/index.html', entry, '/docs/?from=nav');
     expect(html).toContain('<title>Documentation | Gerak</title>');
-    expect(html).toContain('rel="canonical" href="https://gerak.dendiaa.com/docs/"');
-    expect(html).toContain('property="og:url" content="https://gerak.dendiaa.com/docs/"');
+    expect(html).toContain('rel="canonical" href="https://gerak.dev/docs/"');
+    expect(html).toContain('property="og:url" content="https://gerak.dev/docs/"');
     expect(html).not.toContain('Icons in motion. | Gerak');
   } finally {
     await server.close();
@@ -137,7 +137,7 @@ it('emits static homepage, library, docs and legal entries with root-relative as
     expect(html).toMatch(/src="\/assets\//);
     const library = await readFile(join(root, 'dist/library/index.html'), 'utf8');
     expect(library).toContain('<title>Icon library | Gerak</title>');
-    expect(library).toContain('property="og:url" content="https://gerak.dendiaa.com/library/"');
+    expect(library).toContain('property="og:url" content="https://gerak.dev/library/"');
     expect(await readFile(join(root, 'dist/sitemap.xml'), 'utf8')).toBe(renderSitemap());
     expect(await readFile(join(root, 'dist/robots.txt'), 'utf8')).toBe(renderRobots());
     expect(library).toMatch(/src="\/assets\//);

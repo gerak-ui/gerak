@@ -1,5 +1,5 @@
 // Shared by every static entry, including the generated documentation page.
-export const siteUrl = 'https://gerak.dendiaa.com';
+export const siteUrl = 'https://gerak.dev';
 export const siteDescription =
   'Free animated SVG icons for React, Vue, Svelte, and the web. Customize colors, choose from three styles, and add optional sound.';
 export const pages = {

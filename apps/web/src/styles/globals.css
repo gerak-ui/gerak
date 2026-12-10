@@ -290,7 +290,8 @@ a:is(:hover, :focus-visible) .highlighter-underline > svg {
   .home-header:has(~ main[data-home-entrance]) .topbar {
     animation: home-rise 520ms var(--ease-out) backwards;
   }
-  [data-home-entrance] :is(.home-title, .intro, .product-preview, .home-get-started, .pro) {
+  [data-home-entrance]
+    :is(.home-title, .intro, .home-actions, .product-preview, .home-get-started, .pro) {
     animation: home-rise 520ms var(--home-ease) backwards;
   }
   [data-home-entrance] .home-title {
@@ -326,6 +327,9 @@ a:is(:hover, :focus-visible) .highlighter-underline > svg {
   }
   [data-home-entrance] .intro {
     animation-delay: 400ms;
+  }
+  [data-home-entrance] .home-actions {
+    animation-delay: 440ms;
   }
   [data-home-entrance] .product-preview {
     animation-delay: 480ms;
@@ -363,20 +367,28 @@ a:is(:hover, :focus-visible) .highlighter-underline > svg {
 .page-copy-icons[data-copied] > svg + svg {
   opacity: 1;
 }
-.colophon-centered nav::before,
-.colophon-centered nav a + a::before {
-  content: '·';
-  color: var(--muted);
-}
-.colophon-centered nav a + a::before {
-  margin-right: 7px;
-}
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(.pricing-plan .button, .copy-button, .page-copy-trigger, .page-copy-controls .square) {
-    transition: transform 160ms var(--ease-detent);
+  :is(
+    .home-actions .button,
+    .pricing-plan .button,
+    .copy-button,
+    .page-copy-trigger,
+    .page-copy-controls .square
+  ) {
+    transition:
+      transform 160ms var(--ease-detent),
+      background-color 150ms var(--ease-out),
+      border-color 150ms var(--ease-out),
+      opacity 150ms var(--ease-out);
   }
-  :is(.pricing-plan .button, .copy-button, .page-copy-trigger, .page-copy-controls .square):active {
+  :is(
+    .home-actions .button,
+    .pricing-plan .button,
+    .copy-button,
+    .page-copy-trigger,
+    .page-copy-controls .square
+  ):active {
     transform: scale(0.97);
     transition-duration: 80ms;
   }
@@ -391,6 +403,11 @@ a:is(:hover, :focus-visible) .highlighter-underline > svg {
       transform 160ms var(--ease-detent),
       background-color 160ms var(--ease-out),
       border-color 160ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .home-sampler .tile-trigger:hover {
+      border-color: color-mix(in srgb, var(--gerak-primary) 38%, var(--line));
+    }
   }
   .home-sampler .tile-trigger:active {
     transform: scale(0.96);

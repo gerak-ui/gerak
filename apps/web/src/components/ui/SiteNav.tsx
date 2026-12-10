@@ -63,6 +63,15 @@ export function SiteNav({
           </nav>
         </div>
         <div className="header-controls ml-auto flex items-center gap-2">
+          <a
+            className="grid size-7 place-items-center rounded-[7px] text-ink [@media(hover:hover)_and_(pointer:fine)]:hover:bg-soft motion-safe:transition-transform motion-safe:duration-150 motion-safe:active:scale-[0.97] motion-safe:active:duration-[80ms]"
+            href="https://github.com/gerak-ui/gerak"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub repository"
+          >
+            <ChromeIcon name="github" size={16} />
+          </a>
           <Tooltip.Root>
             <Tooltip.Trigger
               className="sound-button grid size-7 place-items-center rounded-[7px] border-0 bg-transparent text-ink [@media(hover:hover)_and_(pointer:fine)]:hover:bg-soft motion-safe:transition-transform motion-safe:duration-150 motion-safe:active:scale-[0.97] motion-safe:active:duration-[80ms]"

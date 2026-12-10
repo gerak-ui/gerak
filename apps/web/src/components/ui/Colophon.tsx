@@ -2,6 +2,7 @@ import { Popover } from '@base-ui/react/popover';
 import avatar from '@/assets/dendi-avatar.png';
 import { legalLinks } from '@/data/legalLinks';
 import { ChromeIcon } from './ChromeIcon';
+import { GerakBrand } from './GerakBrand';
 
 function AuthorCredit() {
   return (
@@ -103,45 +104,110 @@ export function Colophon({
   sidebar?: boolean;
   className?: string;
 }) {
-  const linkClass = sidebar
-    ? 'inline-flex items-center gap-[7px] rounded-[3px] px-1 py-[2px] hover:text-ink hover:underline hover:underline-offset-[3px]'
-    : 'rounded-[3px] hover:text-ink hover:underline hover:underline-offset-[3px]';
-  const policies = legalLinks.map(({ path, title }) => (
-    <a className={linkClass} href={path} key={path}>
-      {title}
-    </a>
-  ));
-  const resources = (
-    <nav
-      className={
-        sidebar
-          ? 'grid justify-items-start gap-[2px]'
-          : 'flex flex-wrap items-center justify-center gap-x-[7px] gap-y-0'
-      }
-      aria-label="Project resources"
-    >
-      <a className={linkClass} href="https://github.com/gerak-ui/gerak">
-        {sidebar && <ChromeIcon name="github" size={13} />}GitHub
+  if (sidebar) {
+    const linkClass =
+      'inline-flex items-center gap-[7px] rounded-[3px] px-1 py-[2px] hover:text-ink hover:underline hover:underline-offset-[3px]';
+    const policies = legalLinks.map(({ path, title }) => (
+      <a className={linkClass} href={path} key={path}>
+        {title}
       </a>
-      <a className={linkClass} href="/llms.txt">
-        {sidebar && <ChromeIcon name="file" size={13} />}llms.txt
-      </a>
-      {sidebar ? (
-        <div className="colophon-policies flex flex-wrap gap-[2px]">{policies}</div>
-      ) : (
-        policies
-      )}
-    </nav>
-  );
-  const layoutClass = sidebar
-    ? 'colophon colophon-sidebar mt-auto text-[11px] leading-[1.7] text-muted max-[580px]:hidden'
-    : 'colophon colophon-centered mt-auto flex flex-wrap items-center justify-center gap-x-[11px] gap-y-1 px-[15px] py-5 text-center text-[11px] leading-[1.7] text-muted';
-  const classes = [layoutClass, className].filter(Boolean).join(' ');
+    ));
+    const classes = [
+      'colophon colophon-sidebar mt-auto text-[11px] leading-[1.7] text-muted max-[580px]:hidden',
+      className,
+    ]
+      .filter(Boolean)
+      .join(' ');
+    return (
+      <footer className={classes}>
+        <nav className="grid justify-items-start gap-[2px]" aria-label="Project resources">
+          <a className={linkClass} href="https://github.com/gerak-ui/gerak">
+            <ChromeIcon name="github" size={13} />
+            GitHub
+          </a>
+          <a className={linkClass} href="/llms.txt">
+            <ChromeIcon name="file" size={13} />
+            llms.txt
+          </a>
+          <div className="colophon-policies flex flex-wrap gap-[2px]">{policies}</div>
+        </nav>
+        <Byline className="mt-2 border-t border-line pt-[9px]" />
+      </footer>
+    );
+  }
+
+  const colHeadingClass = 'mb-2 font-mono text-[11px] font-semibold text-ink';
+  const colLinkClass =
+    'block w-fit rounded-[3px] py-[2px] text-xs text-muted hover:text-ink transition-colors duration-150';
+  const classes = [
+    'colophon colophon-centered mx-auto mt-auto w-[min(680px,calc(100%-40px))] border-t border-line pt-9 pb-8 text-xs text-muted',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
     <footer className={classes}>
-      {sidebar && resources}
-      <Byline className={sidebar ? 'mt-2 border-t border-line pt-[9px]' : ''} />
-      {!sidebar && resources}
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-8 max-[580px]:grid-cols-1 max-[580px]:gap-7">
+        <div className="min-w-0 [&_svg]:w-[68px]">
+          <GerakBrand />
+          <p className="mt-2 text-xs text-muted">Icons in motion.</p>
+        </div>
+        <nav
+          className="grid grid-cols-3 gap-x-8 gap-y-6 max-[580px]:gap-x-6"
+          aria-label="Project resources"
+        >
+          <div>
+            <h2 className={colHeadingClass}>Product</h2>
+            <a className={colLinkClass} href="/library/">
+              Library
+            </a>
+            <a className={colLinkClass} href="/docs/">
+              Docs
+            </a>
+            <a className={colLinkClass} href="/#pricing">
+              Pricing
+            </a>
+          </div>
+          <div>
+            <h2 className={colHeadingClass}>Developers</h2>
+            <a
+              className={colLinkClass}
+              href="https://github.com/gerak-ui/gerak"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+            </a>
+            <a
+              className={colLinkClass}
+              href="https://www.npmjs.com/package/gerak"
+              target="_blank"
+              rel="noreferrer"
+            >
+              npm
+            </a>
+            <a className={colLinkClass} href="/docs/#shadcn">
+              shadcn
+            </a>
+            <a className={colLinkClass} href="/llms.txt">
+              llms.txt
+            </a>
+          </div>
+          <div>
+            <h2 className={colHeadingClass}>Legal</h2>
+            {legalLinks.map(({ path, title }) => (
+              <a className={colLinkClass} href={path} key={path}>
+                {title}
+              </a>
+            ))}
+          </div>
+        </nav>
+      </div>
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line/70 pt-5 text-[11px] max-[580px]:justify-center">
+        <Byline />
+        <span className="font-mono text-[11px] text-muted">MIT License</span>
+      </div>
     </footer>
   );
 }

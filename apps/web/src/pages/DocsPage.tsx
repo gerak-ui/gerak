@@ -2,11 +2,9 @@ import { useEffect, useState } from 'react';
 import { getIcon, iconNames } from 'gerak';
 import { GuideContent } from '@/components/docs/DocsGuides';
 import {
-  Colophon,
   CommandPalette,
   ContentBlur,
   CopyPage,
-  MobileColophon,
   MobileSheet,
   PageSidebar,
   TryIcon,
@@ -135,7 +133,6 @@ export function DocsPage({ audible }: { audible: boolean }) {
       <PageSidebar
         className="docs-sidebar max-[580px]:border-b max-[580px]:border-line max-[580px]:pb-3 [&_.command-trigger]:mb-3 [&_.command-trigger]:w-full [&_.command-trigger]:text-left [&_.docs-navigation]:mb-5 max-[580px]:[&_.docs-navigation]:hidden"
         label="Documentation"
-        footer={<Colophon sidebar />}
       >
         <div className="docs-toolbar max-[580px]:flex max-[580px]:items-center max-[580px]:gap-2 max-[580px]:[&_.command-trigger]:mb-0 max-[580px]:[&_.command-trigger]:min-h-11 max-[580px]:[&_.command-trigger]:flex-1">
           <MobileSheet
@@ -174,7 +171,6 @@ export function DocsPage({ audible }: { audible: boolean }) {
           Agent index <span className="docs-link-arrow">↗</span>
         </a>
       </aside>
-      <MobileColophon />
     </main>
   );
 }

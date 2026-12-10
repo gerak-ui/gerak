@@ -13,12 +13,10 @@ import { GerakIcon } from 'gerak/react';
 import {
   ChromeIcon,
   CodeMark,
-  Colophon,
   CommandPalette,
   ContentBlur,
   IconInspector,
   IconTile,
-  MobileColophon,
   MobileSheet,
   PageSidebar,
   ProgressiveBlur,
@@ -440,7 +438,6 @@ export function LibraryPage({
         <PageSidebar
           className="library-sidebar max-[580px]:hidden [&_.page-sidebar-content]:flex [&_.page-sidebar-content]:flex-col [&_.page-sidebar-content]:gap-5"
           label="Icon filters"
-          footer={<Colophon sidebar />}
         >
           {filters()}
         </PageSidebar>
@@ -635,7 +632,6 @@ export function LibraryPage({
             </div>
           )}
         </section>
-        <MobileColophon />
       </>
       {inspector}
     </main>

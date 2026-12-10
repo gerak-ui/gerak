@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
 import { Tabs } from '@base-ui/react/tabs';
-import { getIcon, type IconName, type IconStyle } from 'gerak';
+import { getIcon, iconNames, type IconName, type IconStyle } from 'gerak';
 import { GerakProvider } from 'gerak/react';
 import { IconDrawer } from '@/components/IconDrawer';
 import { PricingSection } from '@/components/PricingSection';
@@ -29,7 +29,33 @@ const sampler = [
   'toggle',
 ] as const satisfies readonly IconName[];
 
+const usageSnippets = {
+  React: `import { Bell } from "gerak/react";
+
+export default function App() {
+  return <Bell size={24} sound />;
+}`,
+  Vue: `<script setup>
+import { Bell } from "gerak/vue";
+</script>
+
+<template>
+  <Bell :size="24" sound />
+</template>`,
+  Svelte: `<script>
+  import { Bell } from "gerak/svelte";
+</script>
+
+<Bell size={24} sound />`,
+  HTML: `<gerak-icon name="bell" size="24" sound></gerak-icon>
+<script type="module">
+  import { defineGerakElement } from "gerak/element";
+  defineGerakElement();
+</script>`,
+} as const;
+
 type Manager = keyof typeof commands;
+type UsageFramework = keyof typeof usageSnippets;
 
 function Install() {
   return (
@@ -126,6 +152,7 @@ function IconTiles({
 
 export function HomePage({ settings }: { settings: ColorSettings }) {
   const [variant, setVariant] = useState<IconStyle>('duotone');
+  const [usageFramework, setUsageFramework] = useState<UsageFramework>('React');
   const [hasPlayed, setHasPlayed] = useState(false);
   const [entrance, setEntrance] = useState(
     () => matchMedia('(prefers-reduced-motion: no-preference)').matches,
@@ -208,6 +235,17 @@ export function HomePage({ settings }: { settings: ColorSettings }) {
           </Highlighter>
           .
         </p>
+        <div className="home-actions mt-5 flex flex-wrap items-center gap-2">
+          <a className="button strong" href="/library/">
+            Browse {iconNames.length} free icons{' '}
+            <span className="docs-link-arrow" aria-hidden="true">
+              →
+            </span>
+          </a>
+          <a className="button" href="/docs/">
+            Read docs
+          </a>
+        </div>
       </section>
       <ProductPreview />
       <section className="home-get-started mt-12" aria-labelledby="get-started-title">
@@ -233,6 +271,37 @@ export function HomePage({ settings }: { settings: ColorSettings }) {
           .
         </p>
         <Install />
+        <div className="mt-3">
+          <CodeBlock
+            code={usageSnippets[usageFramework]}
+            copyLabel={`Copy ${usageFramework} example`}
+            codeLabel={`${usageFramework} usage example`}
+            toolbar={
+              <div
+                className="flex items-center gap-[2px]"
+                role="tablist"
+                aria-label="Usage framework"
+              >
+                {(Object.keys(usageSnippets) as UsageFramework[]).map((framework) => (
+                  <button
+                    key={framework}
+                    type="button"
+                    role="tab"
+                    aria-selected={usageFramework === framework}
+                    className={`min-h-[26px] rounded-[6px] px-2 text-xs transition-colors duration-150 motion-safe:active:scale-95 ${
+                      usageFramework === framework
+                        ? 'bg-soft font-medium text-ink'
+                        : 'text-muted hover:text-ink'
+                    }`}
+                    onClick={() => setUsageFramework(framework)}
+                  >
+                    {framework}
+                  </button>
+                ))}
+              </div>
+            }
+          />
+        </div>
       </section>
       <PricingSection />
     </main>
