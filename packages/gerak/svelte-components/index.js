@@ -52,3 +52,8 @@ export { default as Pin, default as PinIcon } from './Pin.svelte';
 export { default as Flag, default as FlagIcon } from './Flag.svelte';
 export { default as ExternalLink, default as ExternalLinkIcon } from './ExternalLink.svelte';
 export { default as List, default as ListIcon } from './List.svelte';
+export { default as ArrowRight, default as ArrowRightIcon } from './ArrowRight.svelte';
+export { default as ArrowLeft, default as ArrowLeftIcon } from './ArrowLeft.svelte';
+export { default as ArrowUp, default as ArrowUpIcon } from './ArrowUp.svelte';
+export { default as ArrowDown, default as ArrowDownIcon } from './ArrowDown.svelte';
+export { default as MoreVertical, default as MoreVerticalIcon } from './MoreVertical.svelte';

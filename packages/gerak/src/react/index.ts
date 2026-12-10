@@ -56,6 +56,11 @@ import pin from '../icons/pin';
 import flag from '../icons/flag';
 import externalLink from '../icons/external-link';
 import list from '../icons/list';
+import arrowRight from '../icons/arrow-right';
+import arrowLeft from '../icons/arrow-left';
+import arrowUp from '../icons/arrow-up';
+import arrowDown from '../icons/arrow-down';
+import moreVertical from '../icons/more-vertical';
 
 export { GerakProvider, IconView, reactIcon, type GerakIconProps, type GerakHandle };
 export const Bell = /* @__PURE__ */ reactIcon(bell);
@@ -110,6 +115,11 @@ export const Pin = /* @__PURE__ */ reactIcon(pin);
 export const Flag = /* @__PURE__ */ reactIcon(flag);
 export const ExternalLink = /* @__PURE__ */ reactIcon(externalLink);
 export const List = /* @__PURE__ */ reactIcon(list);
+export const ArrowRight = /* @__PURE__ */ reactIcon(arrowRight);
+export const ArrowLeft = /* @__PURE__ */ reactIcon(arrowLeft);
+export const ArrowUp = /* @__PURE__ */ reactIcon(arrowUp);
+export const ArrowDown = /* @__PURE__ */ reactIcon(arrowDown);
+export const MoreVertical = /* @__PURE__ */ reactIcon(moreVertical);
 export {
   Bell as BellIcon,
   Bookmark as BookmarkIcon,
@@ -163,6 +173,11 @@ export {
   Flag as FlagIcon,
   ExternalLink as ExternalLinkIcon,
   List as ListIcon,
+  ArrowRight as ArrowRightIcon,
+  ArrowLeft as ArrowLeftIcon,
+  ArrowUp as ArrowUpIcon,
+  ArrowDown as ArrowDownIcon,
+  MoreVertical as MoreVerticalIcon,
 };
 export const GerakIcon = /* @__PURE__ */ forwardRef<
   GerakHandle,

@@ -58,6 +58,11 @@ export const iconCategories = {
   flag: 'Interface',
   'external-link': 'Interface',
   list: 'Interface',
+  'arrow-right': 'Interface',
+  'arrow-left': 'Interface',
+  'arrow-up': 'Interface',
+  'arrow-down': 'Interface',
+  'more-vertical': 'Interface',
 } as const satisfies Record<IconName, string>;
 
 export const categories = ['All', ...new Set(Object.values(iconCategories))] as const;
@@ -102,7 +107,10 @@ export function example(
   },
 ) {
   const { name, state, size, variant, primaryColor, accentColor } = options;
-  const component = getIcon(name).name;
+  const component = name
+    .split('-')
+    .map((word) => word[0].toUpperCase() + word.slice(1))
+    .join('');
   if (format === 'React')
     return [
       `import { ${component} } from "gerak/react";`,

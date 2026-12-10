@@ -376,7 +376,7 @@ npx shadcn add https://gerak.dev/r/bell.json
 - States: paused, playing
 - Keywords: play, pause, media, toggle, start, stop
 - Manifest: default import from `gerak/icons/play-pause`
-- Components: `Play and pause` and `Play and pauseIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Components: `PlayPause` and `PlayPauseIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
 - Vanilla: `<gerak-icon name="play-pause"></gerak-icon>`
 - shadcn: https://gerak.dev/r/play-pause.json
 
@@ -396,7 +396,7 @@ npx shadcn add https://gerak.dev/r/bell.json
 - States: idle, skipped
 - Keywords: forward, next, skip, advance, track
 - Manifest: default import from `gerak/icons/skip-next`
-- Components: `Skip next` and `Skip nextIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Components: `SkipNext` and `SkipNextIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
 - Vanilla: `<gerak-icon name="skip-next"></gerak-icon>`
 - shadcn: https://gerak.dev/r/skip-next.json
 
@@ -416,7 +416,7 @@ npx shadcn add https://gerak.dev/r/bell.json
 - States: idle, menu
 - Keywords: ellipsis, options, menu, dots, overflow
 - Manifest: default import from `gerak/icons/more-horizontal`
-- Components: `More horizontal` and `More horizontalIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Components: `MoreHorizontal` and `MoreHorizontalIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
 - Vanilla: `<gerak-icon name="more-horizontal"></gerak-icon>`
 - shadcn: https://gerak.dev/r/more-horizontal.json
 
@@ -426,7 +426,7 @@ npx shadcn add https://gerak.dev/r/bell.json
 - States: idle, ticking
 - Keywords: time, schedule, timer, watch, hour
 - Manifest: default import from `gerak/icons/clock-tick`
-- Components: `Clock tick` and `Clock tickIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Components: `ClockTick` and `ClockTickIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
 - Vanilla: `<gerak-icon name="clock-tick"></gerak-icon>`
 - shadcn: https://gerak.dev/r/clock-tick.json
 
@@ -506,7 +506,7 @@ npx shadcn add https://gerak.dev/r/bell.json
 - States: idle, approve
 - Keywords: approve, like, reaction, positive
 - Manifest: default import from `gerak/icons/thumbs-up`
-- Components: `Thumbs up` and `Thumbs upIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Components: `ThumbsUp` and `ThumbsUpIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
 - Vanilla: `<gerak-icon name="thumbs-up"></gerak-icon>`
 - shadcn: https://gerak.dev/r/thumbs-up.json
 
@@ -530,7 +530,7 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Vanilla: `<gerak-icon name="flag"></gerak-icon>`
 - shadcn: https://gerak.dev/r/flag.json
 
-### ExternalLink (`external-link`)
+### External link (`external-link`)
 
 - Description: An arrow slips through an open frame and returns.
 - States: idle, open
@@ -549,3 +549,53 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Components: `List` and `ListIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
 - Vanilla: `<gerak-icon name="list"></gerak-icon>`
 - shadcn: https://gerak.dev/r/list.json
+
+### Arrow right (`arrow-right`)
+
+- Description: The arrowhead pulls back and darts forward as the shaft follows.
+- States: idle, forward
+- Keywords: forward, next, direction, navigate
+- Manifest: default import from `gerak/icons/arrow-right`
+- Components: `ArrowRight` and `ArrowRightIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="arrow-right"></gerak-icon>`
+- shadcn: https://gerak.dev/r/arrow-right.json
+
+### Arrow left (`arrow-left`)
+
+- Description: The arrowhead pulls back and darts left as the shaft follows.
+- States: idle, forward
+- Keywords: back, previous, direction, navigate
+- Manifest: default import from `gerak/icons/arrow-left`
+- Components: `ArrowLeft` and `ArrowLeftIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="arrow-left"></gerak-icon>`
+- shadcn: https://gerak.dev/r/arrow-left.json
+
+### Arrow up (`arrow-up`)
+
+- Description: The arrowhead pulls back and darts upward as the shaft follows.
+- States: idle, forward
+- Keywords: up, ascend, direction, navigate
+- Manifest: default import from `gerak/icons/arrow-up`
+- Components: `ArrowUp` and `ArrowUpIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="arrow-up"></gerak-icon>`
+- shadcn: https://gerak.dev/r/arrow-up.json
+
+### Arrow down (`arrow-down`)
+
+- Description: The arrowhead pulls back and darts downward as the shaft follows.
+- States: idle, forward
+- Keywords: down, descend, direction, navigate
+- Manifest: default import from `gerak/icons/arrow-down`
+- Components: `ArrowDown` and `ArrowDownIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="arrow-down"></gerak-icon>`
+- shadcn: https://gerak.dev/r/arrow-down.json
+
+### More vertical (`more-vertical`)
+
+- Description: Three vertical pips press and spring outward in sequence.
+- States: idle, menu
+- Keywords: ellipsis, options, menu, dots, overflow
+- Manifest: default import from `gerak/icons/more-vertical`
+- Components: `MoreVertical` and `MoreVerticalIcon` from `gerak/react`, `gerak/vue`, or `gerak/svelte`
+- Vanilla: `<gerak-icon name="more-vertical"></gerak-icon>`
+- shadcn: https://gerak.dev/r/more-vertical.json

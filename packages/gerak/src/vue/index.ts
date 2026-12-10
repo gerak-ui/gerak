@@ -73,6 +73,11 @@ import pin from '../icons/pin';
 import flag from '../icons/flag';
 import externalLink from '../icons/external-link';
 import list from '../icons/list';
+import arrowRight from '../icons/arrow-right';
+import arrowLeft from '../icons/arrow-left';
+import arrowUp from '../icons/arrow-up';
+import arrowDown from '../icons/arrow-down';
+import moreVertical from '../icons/more-vertical';
 
 const scope: InjectionKey<Ref<GerakOptions>> = Symbol('gerak');
 const props = {
@@ -214,6 +219,11 @@ export const Pin = /* @__PURE__ */ vueIcon(pin);
 export const Flag = /* @__PURE__ */ vueIcon(flag);
 export const ExternalLink = /* @__PURE__ */ vueIcon(externalLink);
 export const List = /* @__PURE__ */ vueIcon(list);
+export const ArrowRight = /* @__PURE__ */ vueIcon(arrowRight);
+export const ArrowLeft = /* @__PURE__ */ vueIcon(arrowLeft);
+export const ArrowUp = /* @__PURE__ */ vueIcon(arrowUp);
+export const ArrowDown = /* @__PURE__ */ vueIcon(arrowDown);
+export const MoreVertical = /* @__PURE__ */ vueIcon(moreVertical);
 export {
   Bell as BellIcon,
   Bookmark as BookmarkIcon,
@@ -266,4 +276,9 @@ export {
   Flag as FlagIcon,
   ExternalLink as ExternalLinkIcon,
   List as ListIcon,
+  ArrowRight as ArrowRightIcon,
+  ArrowLeft as ArrowLeftIcon,
+  ArrowUp as ArrowUpIcon,
+  ArrowDown as ArrowDownIcon,
+  MoreVertical as MoreVerticalIcon,
 };

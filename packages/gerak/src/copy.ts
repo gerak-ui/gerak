@@ -66,7 +66,10 @@ export function reactSnippet({
   accentColor,
   variant = 'duotone',
 }: ExportOptions) {
-  const component = getIcon(name).name;
+  const component = name
+    .split('-')
+    .map((word) => word[0].toUpperCase() + word.slice(1))
+    .join('');
   return [
     `import { ${component} } from "gerak/react";`,
     '',

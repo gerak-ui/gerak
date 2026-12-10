@@ -25,13 +25,17 @@ const { icons, keywords } = (await import(
 const index = Object.entries(icons)
   .map(([id, icon]) => {
     if (!keywords[id]?.length) throw new Error(`Add search keywords for ${id}`);
+    const component = id
+      .split('-')
+      .map((word) => word[0].toUpperCase() + word.slice(1))
+      .join('');
     return `### ${icon.name} (\`${id}\`)
 
 - Description: ${icon.description}
 - States: ${icon.states.join(', ')}
 - Keywords: ${keywords[id].join(', ')}
 - Manifest: default import from \`gerak/icons/${id}\`
-- Components: \`${icon.name}\` and \`${icon.name}Icon\` from \`gerak/react\`, \`gerak/vue\`, or \`gerak/svelte\`
+- Components: \`${component}\` and \`${component}Icon\` from \`gerak/react\`, \`gerak/vue\`, or \`gerak/svelte\`
 - Vanilla: \`<gerak-icon name="${id}"></gerak-icon>\`
 - shadcn: https://gerak.dev/r/${id}.json`;
   })

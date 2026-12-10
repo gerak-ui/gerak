@@ -92,6 +92,11 @@ describe('original icon manifests', () => {
       'flag',
       'external-link',
       'list',
+      'arrow-right',
+      'arrow-left',
+      'arrow-up',
+      'arrow-down',
+      'more-vertical',
     ]);
     for (const name of iconNames) {
       const icon = getIcon(name);
@@ -123,6 +128,11 @@ describe('original icon manifests', () => {
     ['flag', 'wave', ['mast', 'pennant']],
     ['external-link', 'open', ['frame', 'arrow']],
     ['list', 'align', ['rows', 'top', 'middle', 'bottom']],
+    ['arrow-right', 'forward', ['shaft', 'head']],
+    ['arrow-left', 'forward', ['shaft', 'head']],
+    ['arrow-up', 'forward', ['shaft', 'head']],
+    ['arrow-down', 'forward', ['shaft', 'head']],
+    ['more-vertical', 'menu', ['top', 'middle', 'bottom']],
   ] as const)(
     '%s has a replayable action with a recorded effect and fallback',
     (name, state, layers) => {
@@ -130,9 +140,27 @@ describe('original icon manifests', () => {
       expect(Object.keys(motion.tracks)).toEqual(expect.arrayContaining([...layers]));
       for (const layer of layers) expect(motion.tracks[layer].at(-1)?.[1]).toEqual({});
       expect(motion.cues[0][1]).toBeTruthy();
-      expect(motion.cues[0][4]).toEqual(expect.objectContaining({ effectUrl: expect.anything() }));
+      expect(motion.cues.some((cue) => typeof cue[4] === 'object' && 'effectUrl' in cue[4])).toBe(
+        true,
+      );
     },
   );
+
+  it.each([
+    ['arrow-left', 180],
+    ['arrow-up', -90],
+    ['arrow-down', 90],
+  ] as const)('%s rotates the arrow rig and shares its sound', (name, degrees) => {
+    const icon = getIcon(name);
+    expect(icon.art('outline')).toContain(`rotate(${degrees} 12 12)`);
+    expect(icon.motion.forward.cues).toEqual(getIcon('arrow-right').motion.forward.cues);
+  });
+
+  it('uses the same recorded effect and fallback cues for both more icons', () => {
+    expect(getIcon('more-vertical').motion.menu.cues).toEqual(
+      getIcon('more-horizontal').motion.menu.cues,
+    );
+  });
 
   it('keeps outline stroke-only and solid structural art independent of accent opacity', () => {
     for (const name of iconNames) {

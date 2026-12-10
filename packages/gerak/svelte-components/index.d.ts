@@ -45,3 +45,8 @@ export { Icon as Pin, Icon as PinIcon };
 export { Icon as Flag, Icon as FlagIcon };
 export { Icon as ExternalLink, Icon as ExternalLinkIcon };
 export { Icon as List, Icon as ListIcon };
+export { Icon as ArrowRight, Icon as ArrowRightIcon };
+export { Icon as ArrowLeft, Icon as ArrowLeftIcon };
+export { Icon as ArrowUp, Icon as ArrowUpIcon };
+export { Icon as ArrowDown, Icon as ArrowDownIcon };
+export { Icon as MoreVertical, Icon as MoreVerticalIcon };

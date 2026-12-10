@@ -51,4 +51,9 @@ export const keywords = {
   flag: ['report', 'mark', 'pennant', 'milestone'],
   'external-link': ['open', 'url', 'outbound', 'new tab'],
   list: ['rows', 'bullets', 'items', 'view'],
+  'arrow-right': ['forward', 'next', 'direction', 'navigate'],
+  'arrow-left': ['back', 'previous', 'direction', 'navigate'],
+  'arrow-up': ['up', 'ascend', 'direction', 'navigate'],
+  'arrow-down': ['down', 'descend', 'direction', 'navigate'],
+  'more-vertical': ['ellipsis', 'options', 'menu', 'dots', 'overflow'],
 };

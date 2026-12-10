@@ -70,4 +70,9 @@ export const signatures = {
   flag: gerakBlueColors,
   'external-link': gerakBlueColors,
   list: gerakBlueColors,
+  'arrow-right': gerakBlueColors,
+  'arrow-left': gerakBlueColors,
+  'arrow-up': gerakBlueColors,
+  'arrow-down': gerakBlueColors,
+  'more-vertical': gerakBlueColors,
 } as const satisfies Record<IconName, Record<Theme, Colors>>;

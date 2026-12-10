@@ -49,6 +49,11 @@ import { pin } from './icons/pin';
 import { flag } from './icons/flag';
 import { externalLink } from './icons/external-link';
 import { list } from './icons/list';
+import { arrowRight } from './icons/arrow-right';
+import { arrowLeft } from './icons/arrow-left';
+import { arrowUp } from './icons/arrow-up';
+import { arrowDown } from './icons/arrow-down';
+import { moreVertical } from './icons/more-vertical';
 import type { Icon } from './icon';
 export {
   colorTokens,
@@ -112,6 +117,11 @@ export const icons = {
   flag,
   'external-link': externalLink,
   list,
+  'arrow-right': arrowRight,
+  'arrow-left': arrowLeft,
+  'arrow-up': arrowUp,
+  'arrow-down': arrowDown,
+  'more-vertical': moreVertical,
 };
 export type IconName = keyof typeof icons;
 export const iconNames = Object.keys(icons) as IconName[];

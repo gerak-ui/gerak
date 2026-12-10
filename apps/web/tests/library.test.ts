@@ -34,6 +34,17 @@ it('keeps formatted framework examples valid with the selected settings', () => 
     ).toBeLessThanOrEqual(48);
 });
 
+it.each([
+  ['external-link', 'ExternalLink'],
+  ['arrow-right', 'ArrowRight'],
+  ['more-vertical', 'MoreVertical'],
+  ['more-horizontal', 'MoreHorizontal'],
+] as const)('uses the %s component export in examples', (name, component) => {
+  for (const format of ['React', 'Vue', 'Svelte'] as const) {
+    expect(example(format, { ...snippetOptions, name })).toContain(`import { ${component} }`);
+  }
+});
+
 it('ships valid shadcn components that match the React exports', () => {
   const directory = new URL('../public/r/', import.meta.url);
   const files = readdirSync(directory).filter((file) => file.endsWith('.json'));
@@ -70,10 +81,10 @@ it('omits an unset accent without emitting undefined into any framework', () => 
 it('keeps catalog category totals when a search returns no matches', () => {
   expect(searchIcons('dsjiao')).toEqual([]);
   expect(Object.fromEntries(categoryTotals)).toEqual({
-    All: 52,
+    All: 57,
     Communication: 8,
     'Files & saving': 6,
-    Interface: 34,
+    Interface: 39,
     Media: 4,
   });
 });
