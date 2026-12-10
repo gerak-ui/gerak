@@ -36,6 +36,7 @@ export function ProIconTile({
               size={size}
               primaryColor={gerakBlueColors.light[0]}
               accentColor={gerakBlueColors.light[1]}
+              soundBaseUrl=""
               trigger="manual"
             />
           </button>
