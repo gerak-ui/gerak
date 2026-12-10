@@ -35,8 +35,7 @@ describe('Pro icon locked preview UI', () => {
       expect(detailMarkup).toContain(`<img src="${src}"`);
       expect(detailMarkup).toContain('>$19<');
       expect(detailMarkup).toContain('>$29<');
-      expect(detailMarkup).toContain('disabled=""');
-      expect(detailMarkup).toContain('Checkout coming soon');
+      expect(detailMarkup).toContain('Get Pro');
       expect(detailMarkup).not.toContain('Use key');
       expect(detailMarkup).not.toContain('aria-label="Icon state"');
       expect(detailMarkup).not.toContain('Copy React code');

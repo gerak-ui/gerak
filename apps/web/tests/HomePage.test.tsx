@@ -137,5 +137,5 @@ it('keeps only pricing below the homepage install strip', () => {
   expect(html).not.toContain('Locked Pro icon previews');
   expect(html).toContain('id="pricing"');
   expect(html).toContain('Launch price');
-  expect(html).toContain('disabled="">Coming soon</button>');
+  expect(html).toContain('Get Gerak Pro');
 });
