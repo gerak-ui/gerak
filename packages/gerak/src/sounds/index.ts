@@ -7,6 +7,8 @@ import bookmarkRemove2 from "./bookmark-remove-2";
 import bookmarkRemove from "./bookmark-remove";
 import bookmarkSave2 from "./bookmark-save-2";
 import bookmarkSave from "./bookmark-save";
+import brackets from "./brackets";
+import briefcase from "./briefcase";
 import calendar from "./calendar";
 import chat from "./chat";
 import check from "./check";
@@ -15,6 +17,7 @@ import chevronDown from "./chevron-down";
 import clockTick from "./clock-tick";
 import close from "./close";
 import copy from "./copy";
+import diamond from "./diamond";
 import download from "./download";
 import edit from "./edit";
 import error from "./error";
@@ -30,6 +33,7 @@ import grip from "./grip";
 import heart from "./heart";
 import help from "./help";
 import home from "./home";
+import infinity from "./infinity";
 import info from "./info";
 import layoutGrid2 from "./layout-grid-2";
 import layoutGrid from "./layout-grid";
@@ -80,7 +84,7 @@ import zap from "./zap";
 import zoomIn2 from "./zoom-in-2";
 import zoomIn from "./zoom-in";
 
-export { arrowRight2, arrowRight, bell, bookmarkRemove2, bookmarkRemove, bookmarkSave2, bookmarkSave, calendar, chat, check, chevronDown2, chevronDown, clockTick, close, copy, download, edit, error, externalLink2, externalLink, file, filter, flag, folder, gear, gift, grip, heart, help, home, info, layoutGrid2, layoutGrid, link2, link, list2, list, loader, lock, logIn2, logIn, mail, megaphone, menu, minus, moon, moreHorizontal, phone, pin, playPause, plus, record, refresh, search, send, share2, share, sidebar, skipNext, sort, star, sun, thumbsUp2, thumbsUp, toggleOff2, toggleOff, toggleOn2, toggleOn, trash, undo2, undo, upload, user, video, volume, warning, zap, zoomIn2, zoomIn };
+export { arrowRight2, arrowRight, bell, bookmarkRemove2, bookmarkRemove, bookmarkSave2, bookmarkSave, brackets, briefcase, calendar, chat, check, chevronDown2, chevronDown, clockTick, close, copy, diamond, download, edit, error, externalLink2, externalLink, file, filter, flag, folder, gear, gift, grip, heart, help, home, infinity, info, layoutGrid2, layoutGrid, link2, link, list2, list, loader, lock, logIn2, logIn, mail, megaphone, menu, minus, moon, moreHorizontal, phone, pin, playPause, plus, record, refresh, search, send, share2, share, sidebar, skipNext, sort, star, sun, thumbsUp2, thumbsUp, toggleOff2, toggleOff, toggleOn2, toggleOn, trash, undo2, undo, upload, user, video, volume, warning, zap, zoomIn2, zoomIn };
 export function registerAllSounds() {
   registerSound("arrow-right-2", arrowRight2);
   registerSound("arrow-right", arrowRight);
@@ -89,6 +93,8 @@ export function registerAllSounds() {
   registerSound("bookmark-remove", bookmarkRemove);
   registerSound("bookmark-save-2", bookmarkSave2);
   registerSound("bookmark-save", bookmarkSave);
+  registerSound("brackets", brackets);
+  registerSound("briefcase", briefcase);
   registerSound("calendar", calendar);
   registerSound("chat", chat);
   registerSound("check", check);
@@ -97,6 +103,7 @@ export function registerAllSounds() {
   registerSound("clock-tick", clockTick);
   registerSound("close", close);
   registerSound("copy", copy);
+  registerSound("diamond", diamond);
   registerSound("download", download);
   registerSound("edit", edit);
   registerSound("error", error);
@@ -112,6 +119,7 @@ export function registerAllSounds() {
   registerSound("heart", heart);
   registerSound("help", help);
   registerSound("home", home);
+  registerSound("infinity", infinity);
   registerSound("info", info);
   registerSound("layout-grid-2", layoutGrid2);
   registerSound("layout-grid", layoutGrid);

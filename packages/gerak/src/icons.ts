@@ -69,6 +69,10 @@ import { sidebar } from './icons/sidebar';
 import { chevronUp } from './icons/chevron-up';
 import { chevronLeft } from './icons/chevron-left';
 import { chevronRight } from './icons/chevron-right';
+import { brackets } from './icons/brackets';
+import { diamond } from './icons/diamond';
+import { briefcase } from './icons/briefcase';
+import { infinity } from './icons/infinity';
 import type { Icon } from './icon';
 export {
   colorTokens,
@@ -152,6 +156,10 @@ export const icons = {
   'chevron-up': chevronUp,
   'chevron-left': chevronLeft,
   'chevron-right': chevronRight,
+  brackets,
+  diamond,
+  briefcase,
+  infinity,
 };
 export type IconName = keyof typeof icons;
 export const iconNames = Object.keys(icons) as IconName[];

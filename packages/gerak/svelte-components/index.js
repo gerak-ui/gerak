@@ -72,3 +72,7 @@ export { default as Sidebar, default as SidebarIcon } from './Sidebar.svelte';
 export { default as ChevronUp, default as ChevronUpIcon } from './ChevronUp.svelte';
 export { default as ChevronLeft, default as ChevronLeftIcon } from './ChevronLeft.svelte';
 export { default as ChevronRight, default as ChevronRightIcon } from './ChevronRight.svelte';
+export { default as Brackets, default as BracketsIcon } from './Brackets.svelte';
+export { default as Diamond, default as DiamondIcon } from './Diamond.svelte';
+export { default as Briefcase, default as BriefcaseIcon } from './Briefcase.svelte';
+export { default as Infinity, default as InfinityIcon } from './Infinity.svelte';

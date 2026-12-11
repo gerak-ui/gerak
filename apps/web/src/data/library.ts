@@ -78,6 +78,10 @@ export const iconCategories = {
   'chevron-up': 'Interface',
   'chevron-left': 'Interface',
   'chevron-right': 'Interface',
+  brackets: 'Interface',
+  diamond: 'Interface',
+  briefcase: 'Interface',
+  infinity: 'Interface',
 } as const satisfies Record<IconName, string>;
 
 export const categories = ['All', ...new Set(Object.values(iconCategories))] as const;

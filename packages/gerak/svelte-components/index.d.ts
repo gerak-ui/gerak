@@ -65,3 +65,7 @@ export { Icon as Sidebar, Icon as SidebarIcon };
 export { Icon as ChevronUp, Icon as ChevronUpIcon };
 export { Icon as ChevronLeft, Icon as ChevronLeftIcon };
 export { Icon as ChevronRight, Icon as ChevronRightIcon };
+export { Icon as Brackets, Icon as BracketsIcon };
+export { Icon as Diamond, Icon as DiamondIcon };
+export { Icon as Briefcase, Icon as BriefcaseIcon };
+export { Icon as Infinity, Icon as InfinityIcon };

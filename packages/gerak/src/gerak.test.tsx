@@ -112,6 +112,10 @@ describe('original icon manifests', () => {
       'chevron-up',
       'chevron-left',
       'chevron-right',
+      'brackets',
+      'diamond',
+      'briefcase',
+      'infinity',
     ]);
     for (const name of iconNames) {
       const icon = getIcon(name);

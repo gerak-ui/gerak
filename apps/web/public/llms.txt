@@ -749,3 +749,43 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Components: `ChevronRight` and `ChevronRightIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="chevron-right"></gerak-icon>`
 - shadcn: https://gerak.dev/r/chevron-right.json
+
+### Brackets (`brackets`)
+
+- Description: The angle brackets kick outward cleanly as the slash tilts in.
+- States: idle, snap
+- Keywords: code, jsx, tsx, html, framework
+- Manifest: default import from `gerak-ui/icons/brackets`
+- Components: `Brackets` and `BracketsIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="brackets"></gerak-icon>`
+- shadcn: https://gerak.dev/r/brackets.json
+
+### Diamond (`diamond`)
+
+- Description: The faceted diamond lifts and sparkles cleanly.
+- States: idle, gleam
+- Keywords: gem, pro, premium, facet, sparkle
+- Manifest: default import from `gerak-ui/icons/diamond`
+- Components: `Diamond` and `DiamondIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="diamond"></gerak-icon>`
+- shadcn: https://gerak.dev/r/diamond.json
+
+### Briefcase (`briefcase`)
+
+- Description: The briefcase settles while the top handle and clasp pop.
+- States: idle, latch
+- Keywords: business, commercial, work, project, client
+- Manifest: default import from `gerak-ui/icons/briefcase`
+- Components: `Briefcase` and `BriefcaseIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="briefcase"></gerak-icon>`
+- shadcn: https://gerak.dev/r/briefcase.json
+
+### Infinity (`infinity`)
+
+- Description: The figure-eight loop stretches gently with a smooth spring rebound.
+- States: idle, loop
+- Keywords: lifetime, forever, endless, loop, unlimited
+- Manifest: default import from `gerak-ui/icons/infinity`
+- Components: `Infinity` and `InfinityIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="infinity"></gerak-icon>`
+- shadcn: https://gerak.dev/r/infinity.json

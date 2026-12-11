@@ -90,4 +90,8 @@ export const signatures = {
   'chevron-up': gerakBlueColors,
   'chevron-left': gerakBlueColors,
   'chevron-right': gerakBlueColors,
+  brackets: gerakBlueColors,
+  diamond: gerakBlueColors,
+  briefcase: gerakBlueColors,
+  infinity: gerakBlueColors,
 } as const satisfies Record<IconName, Record<Theme, Colors>>;

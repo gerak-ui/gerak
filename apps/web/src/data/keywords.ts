@@ -71,4 +71,8 @@ export const keywords = {
   'chevron-up': ['collapse', 'up', 'accordion', 'disclosure', 'caret'],
   'chevron-left': ['back', 'previous', 'left', 'disclosure', 'caret'],
   'chevron-right': ['forward', 'next', 'right', 'disclosure', 'caret'],
+  brackets: ['code', 'jsx', 'tsx', 'html', 'framework'],
+  diamond: ['gem', 'pro', 'premium', 'facet', 'sparkle'],
+  briefcase: ['business', 'commercial', 'work', 'project', 'client'],
+  infinity: ['lifetime', 'forever', 'endless', 'loop', 'unlimited'],
 };

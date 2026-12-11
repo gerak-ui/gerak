@@ -76,6 +76,10 @@ import sidebar from '../icons/sidebar';
 import chevronUp from '../icons/chevron-up';
 import chevronLeft from '../icons/chevron-left';
 import chevronRight from '../icons/chevron-right';
+import brackets from '../icons/brackets';
+import diamond from '../icons/diamond';
+import briefcase from '../icons/briefcase';
+import infinity from '../icons/infinity';
 
 export { GerakProvider, IconView, reactIcon, type GerakIconProps, type GerakHandle };
 export const Bell = /* @__PURE__ */ reactIcon(bell);
@@ -150,6 +154,10 @@ export const Sidebar = /* @__PURE__ */ reactIcon(sidebar);
 export const ChevronUp = /* @__PURE__ */ reactIcon(chevronUp);
 export const ChevronLeft = /* @__PURE__ */ reactIcon(chevronLeft);
 export const ChevronRight = /* @__PURE__ */ reactIcon(chevronRight);
+export const Brackets = /* @__PURE__ */ reactIcon(brackets);
+export const Diamond = /* @__PURE__ */ reactIcon(diamond);
+export const Briefcase = /* @__PURE__ */ reactIcon(briefcase);
+export const Infinity = /* @__PURE__ */ reactIcon(infinity);
 export {
   Bell as BellIcon,
   Bookmark as BookmarkIcon,
@@ -223,6 +231,10 @@ export {
   ChevronUp as ChevronUpIcon,
   ChevronLeft as ChevronLeftIcon,
   ChevronRight as ChevronRightIcon,
+  Brackets as BracketsIcon,
+  Diamond as DiamondIcon,
+  Briefcase as BriefcaseIcon,
+  Infinity as InfinityIcon,
 };
 export const GerakIcon = /* @__PURE__ */ forwardRef<
   GerakHandle,

@@ -93,6 +93,10 @@ import sidebar from '../icons/sidebar';
 import chevronUp from '../icons/chevron-up';
 import chevronLeft from '../icons/chevron-left';
 import chevronRight from '../icons/chevron-right';
+import brackets from '../icons/brackets';
+import diamond from '../icons/diamond';
+import briefcase from '../icons/briefcase';
+import infinity from '../icons/infinity';
 
 const scope: InjectionKey<Ref<GerakOptions>> = Symbol('gerak');
 const props = {
@@ -254,6 +258,10 @@ export const Sidebar = /* @__PURE__ */ vueIcon(sidebar);
 export const ChevronUp = /* @__PURE__ */ vueIcon(chevronUp);
 export const ChevronLeft = /* @__PURE__ */ vueIcon(chevronLeft);
 export const ChevronRight = /* @__PURE__ */ vueIcon(chevronRight);
+export const Brackets = /* @__PURE__ */ vueIcon(brackets);
+export const Diamond = /* @__PURE__ */ vueIcon(diamond);
+export const Briefcase = /* @__PURE__ */ vueIcon(briefcase);
+export const Infinity = /* @__PURE__ */ vueIcon(infinity);
 export {
   Bell as BellIcon,
   Bookmark as BookmarkIcon,
@@ -326,4 +334,8 @@ export {
   ChevronUp as ChevronUpIcon,
   ChevronLeft as ChevronLeftIcon,
   ChevronRight as ChevronRightIcon,
+  Brackets as BracketsIcon,
+  Diamond as DiamondIcon,
+  Briefcase as BriefcaseIcon,
+  Infinity as InfinityIcon,
 };
