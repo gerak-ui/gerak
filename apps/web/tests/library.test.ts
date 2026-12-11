@@ -85,7 +85,7 @@ it('keeps catalog category totals when a search returns no matches', () => {
     Communication: 8,
     'Files & saving': 6,
     Interface: 54,
-    Media: 4,
+    'Media & Audio': 4,
   });
 });
 
