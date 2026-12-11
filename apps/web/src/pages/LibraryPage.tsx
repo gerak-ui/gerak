@@ -70,6 +70,7 @@ function LibraryFilters({
   size,
   setSize,
   colors,
+  showColors = true,
 }: {
   hasPro: boolean;
   tier: (typeof tiers)[number];
@@ -83,16 +84,17 @@ function LibraryFilters({
   size: number;
   setSize: (value: number) => void;
   colors: ReactNode;
+  showColors?: boolean;
 }) {
   const id = useId();
   const styleHandles = useRef<Partial<Record<IconStyle, GerakHandle | null>>>({});
   const filterButtonClass =
     'flex min-w-0 items-center gap-2 rounded-[7px] px-2 py-[6px] text-left text-[13px] text-muted hover:bg-soft hover:text-ink aria-[pressed=true]:bg-soft aria-[pressed=true]:text-ink motion-safe:transition-[background-color,color,transform] motion-safe:duration-150 motion-safe:ease-[var(--ease-out)] motion-safe:active:scale-[0.97] motion-safe:active:duration-[80ms]';
   return (
-    <div className="library-filters grid gap-3 max-[580px]:grid-cols-1">
+    <div className="library-filters grid gap-3 max-[580px]:grid-cols-1 min-[581px]:flex min-[581px]:min-h-0 min-[581px]:flex-1 min-[581px]:flex-col">
       {hasPro && (
         <div
-          className="library-filter library-collection grid min-w-0 gap-[2px]"
+          className="library-filter library-collection grid min-w-0 shrink-0 gap-[2px]"
           role="group"
           aria-labelledby={`${id}-tier`}
         >
@@ -118,7 +120,7 @@ function LibraryFilters({
         </div>
       )}
       <div
-        className="library-filter library-style-filter grid min-w-0 gap-[2px]"
+        className="library-filter library-style-filter grid min-w-0 shrink-0 gap-[2px]"
         role="group"
         aria-labelledby={`${id}-style`}
       >
@@ -150,16 +152,19 @@ function LibraryFilters({
         ))}
       </div>
       <div
-        className="library-filter library-category-filter grid min-w-0 gap-[2px] max-[580px]:grid-cols-1"
+        className="library-filter library-category-filter grid min-w-0 gap-[2px] max-[580px]:grid-cols-1 min-[581px]:flex min-[581px]:min-h-0 min-[581px]:flex-1 min-[581px]:flex-col"
         role="group"
         aria-labelledby={`${id}-category`}
       >
-        <h2 className="px-2 pb-1 text-[11px] font-semibold text-muted" id={`${id}-category`}>
+        <h2
+          className="shrink-0 px-2 pb-1 text-[11px] font-semibold text-muted"
+          id={`${id}-category`}
+        >
           Category
         </h2>
         <ProgressiveBlur
-          className="library-category-scroll [--progressive-blur-inset:4px] [--progressive-blur-surface:var(--bg)]"
-          contentClassName="library-category-list grid max-h-[390px] gap-[2px] overflow-y-auto pr-[2px] [scroll-padding-block:20px] [scrollbar-width:thin]"
+          className="library-category-scroll min-[581px]:flex min-[581px]:min-h-0 min-[581px]:flex-1 min-[581px]:flex-col [--progressive-blur-inset:4px] [--progressive-blur-surface:var(--bg)]"
+          contentClassName="library-category-list grid max-h-[260px] content-start gap-[2px] overflow-y-auto pr-[2px] pb-3 [scroll-padding-block:20px] [scrollbar-width:thin] min-[581px]:min-h-0 min-[581px]:flex-1 min-[581px]:max-h-none"
           contentProps={{ role: 'region', 'aria-label': 'Scrollable categories' }}
           focusable
         >
@@ -202,9 +207,11 @@ function LibraryFilters({
           ))}
         </div>
       </div>
-      <div className="library-colors [&>.button]:min-h-0 [&>.button]:w-full [&>.button]:justify-start [&>.button]:border-0 [&>.button]:bg-soft [&>.button]:px-2 [&>.button]:py-[6px] [&>.button]:text-[13px] [&>.button]:text-muted [&>.button_svg:last-child]:ml-auto">
-        {colors}
-      </div>
+      {showColors && (
+        <div className="library-colors [&>.button]:min-h-0 [&>.button]:w-full [&>.button]:justify-start [&>.button]:border-0 [&>.button]:bg-soft [&>.button]:px-2 [&>.button]:py-[6px] [&>.button]:text-[13px] [&>.button]:text-muted [&>.button_svg:last-child]:ml-auto">
+          {colors}
+        </div>
+      )}
     </div>
   );
 }
@@ -379,7 +386,7 @@ export function LibraryPage({
     searchInput.current?.focus();
   }
 
-  const filters = () => (
+  const filters = (showColors = true) => (
     <LibraryFilters
       hasPro={hasPro}
       tier={tier}
@@ -393,6 +400,7 @@ export function LibraryPage({
       size={size}
       setSize={setSize}
       colors={colors(freeNames[0] ?? 'bell')}
+      showColors={showColors}
     />
   );
   const resultCount = freeNames.length + visiblePro.length;
@@ -475,17 +483,22 @@ export function LibraryPage({
       {!selected && !selectedPro && <CommandPalette context="library" shortcutOnly />}
       <>
         <PageSidebar
-          className="library-sidebar max-[580px]:hidden [&_.page-sidebar-content]:flex [&_.page-sidebar-content]:flex-col [&_.page-sidebar-content]:gap-5"
+          className="library-sidebar max-[580px]:hidden [&_.page-sidebar-content]:flex [&_.page-sidebar-content]:flex-col [&_.page-sidebar-content]:overflow-hidden"
           label="Icon filters"
+          footer={
+            <div className="library-colors shrink-0 border-t border-line pt-3 [&>.button]:min-h-0 [&>.button]:w-full [&>.button]:justify-start [&>.button]:border-0 [&>.button]:bg-soft [&>.button]:px-2 [&>.button]:py-[6px] [&>.button]:text-[13px] [&>.button]:text-muted [&>.button_svg:last-child]:ml-auto">
+              {colors(freeNames[0] ?? 'bell')}
+            </div>
+          }
         >
-          {filters()}
+          {filters(false)}
         </PageSidebar>
-        <section className="library-content pb-[29px]" aria-labelledby="library-title">
+        <section className="library-content min-w-0 pb-[29px]" aria-labelledby="library-title">
           <ContentBlur />
           <h1 className="sr-only" id="library-title">
             Icon library
           </h1>
-          <div className="library-top mb-4 flex flex-wrap items-center gap-2">
+          <div className="library-top sticky top-[calc(64px+env(safe-area-inset-top,0px))] z-10 -mx-1 -mt-2 mb-3 flex flex-wrap items-center gap-2 bg-bg/92 px-1 py-2 backdrop-blur-sm">
             <label className="search flex min-h-8 min-w-0 flex-1 items-center gap-[7px] rounded-[8px] border border-line bg-raised px-[9px] text-muted focus-within:border-accent focus-within:shadow-[0_0_0_3px_rgb(0_178_255/22%)] max-[580px]:min-h-11 motion-safe:transition-[border-color,box-shadow] motion-safe:duration-150 motion-safe:ease-[var(--ease-out)] [&_svg]:flex-none">
               <ChromeIcon name="search" />
               <input
@@ -541,7 +554,7 @@ export function LibraryPage({
                 </button>
               )}
             >
-              {filters}
+              {() => filters(true)}
             </MobileSheet>
             <Menu.Root>
               <Menu.Trigger
