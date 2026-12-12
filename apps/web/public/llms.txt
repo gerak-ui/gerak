@@ -889,3 +889,133 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Components: `Music` and `MusicIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="music"></gerak-icon>`
 - shadcn: https://gerak.dev/r/music.json
+
+### Sliders Vertical (`sliders-v`)
+
+- Description: Three vertical fader knobs slide smoothly along their channels.
+- States: idle, adjust
+- Keywords: mixer, levels, faders, equalizer, controls
+- Manifest: default import from `gerak-ui/icons/sliders-v`
+- Components: `SlidersV` and `SlidersVIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="sliders-v"></gerak-icon>`
+- shadcn: https://gerak.dev/r/sliders-v.json
+
+### Layout Rows (`layout-rows`)
+
+- Description: Three horizontal layout bars stagger into clean alignment.
+- States: idle, stack
+- Keywords: stack, rows, blocks, sections, bands
+- Manifest: default import from `gerak-ui/icons/layout-rows`
+- Components: `LayoutRows` and `LayoutRowsIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="layout-rows"></gerak-icon>`
+- shadcn: https://gerak.dev/r/layout-rows.json
+
+### Layout Columns (`layout-cols`)
+
+- Description: Three vertical columns slide apart and settle into grid alignment.
+- States: idle, split
+- Keywords: columns, split, panels, kanban, grid
+- Manifest: default import from `gerak-ui/icons/layout-cols`
+- Components: `LayoutCols` and `LayoutColsIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="layout-cols"></gerak-icon>`
+- shadcn: https://gerak.dev/r/layout-cols.json
+
+### Corner Up (`corner-up`)
+
+- Description: The curved return arrow hops upward into the corner.
+- States: idle, hop
+- Keywords: return, reply, parent, jump, backtrack
+- Manifest: default import from `gerak-ui/icons/corner-up`
+- Components: `CornerUp` and `CornerUpIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="corner-up"></gerak-icon>`
+- shadcn: https://gerak.dev/r/corner-up.json
+
+### Rotate Clockwise (`rotate-cw`)
+
+- Description: The circular arc spins clockwise with a crisp spring overshoot.
+- States: idle, spin
+- Keywords: turn, spin, clockwise, orient, angle
+- Manifest: default import from `gerak-ui/icons/rotate-cw`
+- Components: `RotateCw` and `RotateCwIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="rotate-cw"></gerak-icon>`
+- shadcn: https://gerak.dev/r/rotate-cw.json
+
+### Rotate Counter (`rotate-ccw`)
+
+- Description: The circular arc spins counter-clockwise with a crisp spring overshoot.
+- States: idle, spin
+- Keywords: spin, counterclockwise, rewind, reset, angle
+- Manifest: default import from `gerak-ui/icons/rotate-ccw`
+- Components: `RotateCcw` and `RotateCcwIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="rotate-ccw"></gerak-icon>`
+- shadcn: https://gerak.dev/r/rotate-ccw.json
+
+### Phone Off (`phone-off`)
+
+- Description: The handset recoils as the diagonal slash snaps across.
+- States: idle, decline
+- Keywords: hangup, disconnect, silent, decline, call
+- Manifest: default import from `gerak-ui/icons/phone-off`
+- Components: `PhoneOff` and `PhoneOffIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="phone-off"></gerak-icon>`
+- shadcn: https://gerak.dev/r/phone-off.json
+
+### Mail Check (`mail-check`)
+
+- Description: The envelope cushions as a crisp checkmark pops at the corner.
+- States: idle, deliver
+- Keywords: delivered, read, verified, email, confirmed
+- Manifest: default import from `gerak-ui/icons/mail-check`
+- Components: `MailCheck` and `MailCheckIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="mail-check"></gerak-icon>`
+- shadcn: https://gerak.dev/r/mail-check.json
+
+### At Sign (`at-sign`)
+
+- Description: The @ spiral cushions and springs outward cleanly.
+- States: idle, mention
+- Keywords: mention, handle, username, tag, address
+- Manifest: default import from `gerak-ui/icons/at-sign`
+- Components: `AtSign` and `AtSignIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="at-sign"></gerak-icon>`
+- shadcn: https://gerak.dev/r/at-sign.json
+
+### File Minus (`file-minus`)
+
+- Description: The document page cushions as the minus bar snaps inside.
+- States: idle, remove
+- Keywords: remove, omit, document, clear, subtract
+- Manifest: default import from `gerak-ui/icons/file-minus`
+- Components: `FileMinus` and `FileMinusIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="file-minus"></gerak-icon>`
+- shadcn: https://gerak.dev/r/file-minus.json
+
+### Folder Minus (`folder-minus`)
+
+- Description: The folder body cushions while the minus bar snaps across.
+- States: idle, remove
+- Keywords: remove, directory, omit, subtract, folder
+- Manifest: default import from `gerak-ui/icons/folder-minus`
+- Components: `FolderMinus` and `FolderMinusIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="folder-minus"></gerak-icon>`
+- shadcn: https://gerak.dev/r/folder-minus.json
+
+### Hard Disk (`hard-disk`)
+
+- Description: The drive enclosure settles while its status indicator blinks.
+- States: idle, active
+- Keywords: storage, drive, ssd, backup, local
+- Manifest: default import from `gerak-ui/icons/hard-disk`
+- Components: `HardDisk` and `HardDiskIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="hard-disk"></gerak-icon>`
+- shadcn: https://gerak.dev/r/hard-disk.json
+
+### Play Circle (`play-circle`)
+
+- Description: The outer ring cushions as the play triangle nudges forward.
+- States: idle, play
+- Keywords: start, watch, listen, stream, playback
+- Manifest: default import from `gerak-ui/icons/play-circle`
+- Components: `PlayCircle` and `PlayCircleIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="play-circle"></gerak-icon>`
+- shadcn: https://gerak.dev/r/play-circle.json

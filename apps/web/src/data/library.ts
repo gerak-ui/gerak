@@ -92,6 +92,19 @@ export const iconCategories = {
   'folder-check': 'Files & saving',
   printer: 'Files & saving',
   music: 'Media & Audio',
+  'sliders-v': 'Interface',
+  'layout-rows': 'Interface',
+  'layout-cols': 'Interface',
+  'corner-up': 'Interface',
+  'rotate-cw': 'Interface',
+  'rotate-ccw': 'Interface',
+  'phone-off': 'Communication',
+  'mail-check': 'Communication',
+  'at-sign': 'Communication',
+  'file-minus': 'Files & saving',
+  'folder-minus': 'Files & saving',
+  'hard-disk': 'Files & saving',
+  'play-circle': 'Media & Audio',
 } as const satisfies Record<IconName, string>;
 
 export const categories = ['All', ...new Set(Object.values(iconCategories))] as const;

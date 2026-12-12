@@ -126,6 +126,19 @@ describe('original icon manifests', () => {
       'folder-check',
       'printer',
       'music',
+      'sliders-v',
+      'layout-rows',
+      'layout-cols',
+      'corner-up',
+      'rotate-cw',
+      'rotate-ccw',
+      'phone-off',
+      'mail-check',
+      'at-sign',
+      'file-minus',
+      'folder-minus',
+      'hard-disk',
+      'play-circle',
     ]);
     for (const name of iconNames) {
       const icon = getIcon(name);

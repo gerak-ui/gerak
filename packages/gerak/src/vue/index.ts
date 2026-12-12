@@ -107,6 +107,19 @@ import bellOff from '../icons/bell-off';
 import folderCheck from '../icons/folder-check';
 import printer from '../icons/printer';
 import music from '../icons/music';
+import slidersV from '../icons/sliders-v';
+import layoutRows from '../icons/layout-rows';
+import layoutCols from '../icons/layout-cols';
+import cornerUp from '../icons/corner-up';
+import rotateCw from '../icons/rotate-cw';
+import rotateCcw from '../icons/rotate-ccw';
+import phoneOff from '../icons/phone-off';
+import mailCheck from '../icons/mail-check';
+import atSign from '../icons/at-sign';
+import fileMinus from '../icons/file-minus';
+import folderMinus from '../icons/folder-minus';
+import hardDisk from '../icons/hard-disk';
+import playCircle from '../icons/play-circle';
 
 const scope: InjectionKey<Ref<GerakOptions>> = Symbol('gerak');
 const props = {
@@ -282,6 +295,19 @@ export const BellOff = /* @__PURE__ */ vueIcon(bellOff);
 export const FolderCheck = /* @__PURE__ */ vueIcon(folderCheck);
 export const Printer = /* @__PURE__ */ vueIcon(printer);
 export const Music = /* @__PURE__ */ vueIcon(music);
+export const SlidersV = /* @__PURE__ */ vueIcon(slidersV);
+export const LayoutRows = /* @__PURE__ */ vueIcon(layoutRows);
+export const LayoutCols = /* @__PURE__ */ vueIcon(layoutCols);
+export const CornerUp = /* @__PURE__ */ vueIcon(cornerUp);
+export const RotateCw = /* @__PURE__ */ vueIcon(rotateCw);
+export const RotateCcw = /* @__PURE__ */ vueIcon(rotateCcw);
+export const PhoneOff = /* @__PURE__ */ vueIcon(phoneOff);
+export const MailCheck = /* @__PURE__ */ vueIcon(mailCheck);
+export const AtSign = /* @__PURE__ */ vueIcon(atSign);
+export const FileMinus = /* @__PURE__ */ vueIcon(fileMinus);
+export const FolderMinus = /* @__PURE__ */ vueIcon(folderMinus);
+export const HardDisk = /* @__PURE__ */ vueIcon(hardDisk);
+export const PlayCircle = /* @__PURE__ */ vueIcon(playCircle);
 export {
   Bell as BellIcon,
   Bookmark as BookmarkIcon,
@@ -368,4 +394,17 @@ export {
   FolderCheck as FolderCheckIcon,
   Printer as PrinterIcon,
   Music as MusicIcon,
+  SlidersV as SlidersVIcon,
+  LayoutRows as LayoutRowsIcon,
+  LayoutCols as LayoutColsIcon,
+  CornerUp as CornerUpIcon,
+  RotateCw as RotateCwIcon,
+  RotateCcw as RotateCcwIcon,
+  PhoneOff as PhoneOffIcon,
+  MailCheck as MailCheckIcon,
+  AtSign as AtSignIcon,
+  FileMinus as FileMinusIcon,
+  FolderMinus as FolderMinusIcon,
+  HardDisk as HardDiskIcon,
+  PlayCircle as PlayCircleIcon,
 };

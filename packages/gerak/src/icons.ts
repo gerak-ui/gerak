@@ -83,6 +83,19 @@ import { bellOff } from './icons/bell-off';
 import { folderCheck } from './icons/folder-check';
 import { printer } from './icons/printer';
 import { music } from './icons/music';
+import { slidersV } from './icons/sliders-v';
+import { layoutRows } from './icons/layout-rows';
+import { layoutCols } from './icons/layout-cols';
+import { cornerUp } from './icons/corner-up';
+import { rotateCw } from './icons/rotate-cw';
+import { rotateCcw } from './icons/rotate-ccw';
+import { phoneOff } from './icons/phone-off';
+import { mailCheck } from './icons/mail-check';
+import { atSign } from './icons/at-sign';
+import { fileMinus } from './icons/file-minus';
+import { folderMinus } from './icons/folder-minus';
+import { hardDisk } from './icons/hard-disk';
+import { playCircle } from './icons/play-circle';
 import type { Icon } from './icon';
 export {
   colorTokens,
@@ -180,6 +193,19 @@ export const icons = {
   'folder-check': folderCheck,
   printer,
   music,
+  'sliders-v': slidersV,
+  'layout-rows': layoutRows,
+  'layout-cols': layoutCols,
+  'corner-up': cornerUp,
+  'rotate-cw': rotateCw,
+  'rotate-ccw': rotateCcw,
+  'phone-off': phoneOff,
+  'mail-check': mailCheck,
+  'at-sign': atSign,
+  'file-minus': fileMinus,
+  'folder-minus': folderMinus,
+  'hard-disk': hardDisk,
+  'play-circle': playCircle,
 };
 export type IconName = keyof typeof icons;
 export const iconNames = Object.keys(icons) as IconName[];

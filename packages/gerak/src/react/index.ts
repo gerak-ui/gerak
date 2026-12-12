@@ -90,6 +90,19 @@ import bellOff from '../icons/bell-off';
 import folderCheck from '../icons/folder-check';
 import printer from '../icons/printer';
 import music from '../icons/music';
+import slidersV from '../icons/sliders-v';
+import layoutRows from '../icons/layout-rows';
+import layoutCols from '../icons/layout-cols';
+import cornerUp from '../icons/corner-up';
+import rotateCw from '../icons/rotate-cw';
+import rotateCcw from '../icons/rotate-ccw';
+import phoneOff from '../icons/phone-off';
+import mailCheck from '../icons/mail-check';
+import atSign from '../icons/at-sign';
+import fileMinus from '../icons/file-minus';
+import folderMinus from '../icons/folder-minus';
+import hardDisk from '../icons/hard-disk';
+import playCircle from '../icons/play-circle';
 
 export { GerakProvider, IconView, reactIcon, type GerakIconProps, type GerakHandle };
 export const Bell = /* @__PURE__ */ reactIcon(bell);
@@ -178,6 +191,19 @@ export const BellOff = /* @__PURE__ */ reactIcon(bellOff);
 export const FolderCheck = /* @__PURE__ */ reactIcon(folderCheck);
 export const Printer = /* @__PURE__ */ reactIcon(printer);
 export const Music = /* @__PURE__ */ reactIcon(music);
+export const SlidersV = /* @__PURE__ */ reactIcon(slidersV);
+export const LayoutRows = /* @__PURE__ */ reactIcon(layoutRows);
+export const LayoutCols = /* @__PURE__ */ reactIcon(layoutCols);
+export const CornerUp = /* @__PURE__ */ reactIcon(cornerUp);
+export const RotateCw = /* @__PURE__ */ reactIcon(rotateCw);
+export const RotateCcw = /* @__PURE__ */ reactIcon(rotateCcw);
+export const PhoneOff = /* @__PURE__ */ reactIcon(phoneOff);
+export const MailCheck = /* @__PURE__ */ reactIcon(mailCheck);
+export const AtSign = /* @__PURE__ */ reactIcon(atSign);
+export const FileMinus = /* @__PURE__ */ reactIcon(fileMinus);
+export const FolderMinus = /* @__PURE__ */ reactIcon(folderMinus);
+export const HardDisk = /* @__PURE__ */ reactIcon(hardDisk);
+export const PlayCircle = /* @__PURE__ */ reactIcon(playCircle);
 export {
   Bell as BellIcon,
   Bookmark as BookmarkIcon,
@@ -265,6 +291,19 @@ export {
   FolderCheck as FolderCheckIcon,
   Printer as PrinterIcon,
   Music as MusicIcon,
+  SlidersV as SlidersVIcon,
+  LayoutRows as LayoutRowsIcon,
+  LayoutCols as LayoutColsIcon,
+  CornerUp as CornerUpIcon,
+  RotateCw as RotateCwIcon,
+  RotateCcw as RotateCcwIcon,
+  PhoneOff as PhoneOffIcon,
+  MailCheck as MailCheckIcon,
+  AtSign as AtSignIcon,
+  FileMinus as FileMinusIcon,
+  FolderMinus as FolderMinusIcon,
+  HardDisk as HardDiskIcon,
+  PlayCircle as PlayCircleIcon,
 };
 export const GerakIcon = /* @__PURE__ */ forwardRef<
   GerakHandle,
