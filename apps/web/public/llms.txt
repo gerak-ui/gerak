@@ -782,7 +782,7 @@ npx shadcn add https://gerak.dev/r/bell.json
 
 ### Infinity (`infinity`)
 
-- Description: The figure-eight loop stretches gently with a smooth spring rebound.
+- Description: A soft highlight ribbon glides continuously around the figure-eight loop.
 - States: idle, loop
 - Keywords: lifetime, forever, endless, loop, unlimited
 - Manifest: default import from `gerak-ui/icons/infinity`
