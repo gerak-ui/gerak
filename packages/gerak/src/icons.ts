@@ -73,6 +73,16 @@ import { brackets } from './icons/brackets';
 import { diamond } from './icons/diamond';
 import { briefcase } from './icons/briefcase';
 import { infinity } from './icons/infinity';
+import { compassRose } from './icons/compass-rose';
+import { slidersBars } from './icons/sliders-bars';
+import { maximize } from './icons/maximize';
+import { minimize } from './icons/minimize';
+import { power } from './icons/power';
+import { messagePlus } from './icons/message-plus';
+import { bellOff } from './icons/bell-off';
+import { folderCheck } from './icons/folder-check';
+import { printer } from './icons/printer';
+import { music } from './icons/music';
 import type { Icon } from './icon';
 export {
   colorTokens,
@@ -160,6 +170,16 @@ export const icons = {
   diamond,
   briefcase,
   infinity,
+  'compass-rose': compassRose,
+  'sliders-bars': slidersBars,
+  maximize,
+  minimize,
+  power,
+  'message-plus': messagePlus,
+  'bell-off': bellOff,
+  'folder-check': folderCheck,
+  printer,
+  music,
 };
 export type IconName = keyof typeof icons;
 export const iconNames = Object.keys(icons) as IconName[];

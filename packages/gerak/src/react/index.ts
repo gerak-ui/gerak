@@ -80,6 +80,16 @@ import brackets from '../icons/brackets';
 import diamond from '../icons/diamond';
 import briefcase from '../icons/briefcase';
 import infinity from '../icons/infinity';
+import compassRose from '../icons/compass-rose';
+import slidersBars from '../icons/sliders-bars';
+import maximize from '../icons/maximize';
+import minimize from '../icons/minimize';
+import power from '../icons/power';
+import messagePlus from '../icons/message-plus';
+import bellOff from '../icons/bell-off';
+import folderCheck from '../icons/folder-check';
+import printer from '../icons/printer';
+import music from '../icons/music';
 
 export { GerakProvider, IconView, reactIcon, type GerakIconProps, type GerakHandle };
 export const Bell = /* @__PURE__ */ reactIcon(bell);
@@ -158,6 +168,16 @@ export const Brackets = /* @__PURE__ */ reactIcon(brackets);
 export const Diamond = /* @__PURE__ */ reactIcon(diamond);
 export const Briefcase = /* @__PURE__ */ reactIcon(briefcase);
 export const Infinity = /* @__PURE__ */ reactIcon(infinity);
+export const CompassRose = /* @__PURE__ */ reactIcon(compassRose);
+export const SlidersBars = /* @__PURE__ */ reactIcon(slidersBars);
+export const Maximize = /* @__PURE__ */ reactIcon(maximize);
+export const Minimize = /* @__PURE__ */ reactIcon(minimize);
+export const Power = /* @__PURE__ */ reactIcon(power);
+export const MessagePlus = /* @__PURE__ */ reactIcon(messagePlus);
+export const BellOff = /* @__PURE__ */ reactIcon(bellOff);
+export const FolderCheck = /* @__PURE__ */ reactIcon(folderCheck);
+export const Printer = /* @__PURE__ */ reactIcon(printer);
+export const Music = /* @__PURE__ */ reactIcon(music);
 export {
   Bell as BellIcon,
   Bookmark as BookmarkIcon,
@@ -235,6 +255,16 @@ export {
   Diamond as DiamondIcon,
   Briefcase as BriefcaseIcon,
   Infinity as InfinityIcon,
+  CompassRose as CompassRoseIcon,
+  SlidersBars as SlidersBarsIcon,
+  Maximize as MaximizeIcon,
+  Minimize as MinimizeIcon,
+  Power as PowerIcon,
+  MessagePlus as MessagePlusIcon,
+  BellOff as BellOffIcon,
+  FolderCheck as FolderCheckIcon,
+  Printer as PrinterIcon,
+  Music as MusicIcon,
 };
 export const GerakIcon = /* @__PURE__ */ forwardRef<
   GerakHandle,

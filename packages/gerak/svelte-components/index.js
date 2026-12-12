@@ -76,3 +76,13 @@ export { default as Brackets, default as BracketsIcon } from './Brackets.svelte'
 export { default as Diamond, default as DiamondIcon } from './Diamond.svelte';
 export { default as Briefcase, default as BriefcaseIcon } from './Briefcase.svelte';
 export { default as Infinity, default as InfinityIcon } from './Infinity.svelte';
+export { default as CompassRose, default as CompassRoseIcon } from './CompassRose.svelte';
+export { default as SlidersBars, default as SlidersBarsIcon } from './SlidersBars.svelte';
+export { default as Maximize, default as MaximizeIcon } from './Maximize.svelte';
+export { default as Minimize, default as MinimizeIcon } from './Minimize.svelte';
+export { default as Power, default as PowerIcon } from './Power.svelte';
+export { default as MessagePlus, default as MessagePlusIcon } from './MessagePlus.svelte';
+export { default as BellOff, default as BellOffIcon } from './BellOff.svelte';
+export { default as FolderCheck, default as FolderCheckIcon } from './FolderCheck.svelte';
+export { default as Printer, default as PrinterIcon } from './Printer.svelte';
+export { default as Music, default as MusicIcon } from './Music.svelte';

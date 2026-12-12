@@ -789,3 +789,103 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Components: `Infinity` and `InfinityIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="infinity"></gerak-icon>`
 - shadcn: https://gerak.dev/r/infinity.json
+
+### Compass Rose (`compass-rose`)
+
+- Description: The compass needle swings past north before settling cleanly.
+- States: idle, orient
+- Keywords: explore, navigate, direction, north, discover
+- Manifest: default import from `gerak-ui/icons/compass-rose`
+- Components: `CompassRose` and `CompassRoseIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="compass-rose"></gerak-icon>`
+- shadcn: https://gerak.dev/r/compass-rose.json
+
+### Sliders Bars (`sliders-bars`)
+
+- Description: Three horizontal slider knobs glide across their tracks and rebound.
+- States: idle, tune
+- Keywords: settings, adjust, tune, controls, sliders
+- Manifest: default import from `gerak-ui/icons/sliders-bars`
+- Components: `SlidersBars` and `SlidersBarsIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="sliders-bars"></gerak-icon>`
+- shadcn: https://gerak.dev/r/sliders-bars.json
+
+### Maximize (`maximize`)
+
+- Description: All four corner brackets spring outward to expand the frame.
+- States: idle, expand
+- Keywords: expand, fullscreen, enlarge, grow, viewport
+- Manifest: default import from `gerak-ui/icons/maximize`
+- Components: `Maximize` and `MaximizeIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="maximize"></gerak-icon>`
+- shadcn: https://gerak.dev/r/maximize.json
+
+### Minimize (`minimize`)
+
+- Description: The four corner brackets tuck inward around the center tile.
+- States: idle, collapse
+- Keywords: collapse, shrink, exit fullscreen, reduce, compact
+- Manifest: default import from `gerak-ui/icons/minimize`
+- Components: `Minimize` and `MinimizeIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="minimize"></gerak-icon>`
+- shadcn: https://gerak.dev/r/minimize.json
+
+### Power (`power`)
+
+- Description: The power stem presses down into the ring before springing awake.
+- States: idle, press
+- Keywords: toggle, shutdown, boot, switch, standby
+- Manifest: default import from `gerak-ui/icons/power`
+- Components: `Power` and `PowerIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="power"></gerak-icon>`
+- shadcn: https://gerak.dev/r/power.json
+
+### Message Plus (`message-plus`)
+
+- Description: The speech bubble cushions as a crisp plus mark pops inside.
+- States: idle, compose
+- Keywords: chat, compose, new message, dm, thread
+- Manifest: default import from `gerak-ui/icons/message-plus`
+- Components: `MessagePlus` and `MessagePlusIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="message-plus"></gerak-icon>`
+- shadcn: https://gerak.dev/r/message-plus.json
+
+### Bell Off (`bell-off`)
+
+- Description: The bell recoils slightly as the diagonal slash snaps across.
+- States: idle, silence
+- Keywords: silent, notifications, quiet, snooze
+- Manifest: default import from `gerak-ui/icons/bell-off`
+- Components: `BellOff` and `BellOffIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="bell-off"></gerak-icon>`
+- shadcn: https://gerak.dev/r/bell-off.json
+
+### Folder Check (`folder-check`)
+
+- Description: The folder body cushions while a crisp checkmark pops into center.
+- States: idle, verify
+- Keywords: saved, verified, directory, done, complete
+- Manifest: default import from `gerak-ui/icons/folder-check`
+- Components: `FolderCheck` and `FolderCheckIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="folder-check"></gerak-icon>`
+- shadcn: https://gerak.dev/r/folder-check.json
+
+### Printer (`printer`)
+
+- Description: The printer body settles as the output sheet slides downward.
+- States: idle, feed
+- Keywords: print, paper, document, export, hardcopy
+- Manifest: default import from `gerak-ui/icons/printer`
+- Components: `Printer` and `PrinterIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="printer"></gerak-icon>`
+- shadcn: https://gerak.dev/r/printer.json
+
+### Music (`music`)
+
+- Description: The beamed eighth notes bounce together in an upbeat cadence.
+- States: idle, play
+- Keywords: audio, song, melody, track, soundtrack
+- Manifest: default import from `gerak-ui/icons/music`
+- Components: `Music` and `MusicIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="music"></gerak-icon>`
+- shadcn: https://gerak.dev/r/music.json

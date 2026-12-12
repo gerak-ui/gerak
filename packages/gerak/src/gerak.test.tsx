@@ -116,6 +116,16 @@ describe('original icon manifests', () => {
       'diamond',
       'briefcase',
       'infinity',
+      'compass-rose',
+      'sliders-bars',
+      'maximize',
+      'minimize',
+      'power',
+      'message-plus',
+      'bell-off',
+      'folder-check',
+      'printer',
+      'music',
     ]);
     for (const name of iconNames) {
       const icon = getIcon(name);

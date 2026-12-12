@@ -82,6 +82,16 @@ export const iconCategories = {
   diamond: 'Interface',
   briefcase: 'Interface',
   infinity: 'Interface',
+  'compass-rose': 'Interface',
+  'sliders-bars': 'Interface',
+  maximize: 'Interface',
+  minimize: 'Interface',
+  power: 'Interface',
+  'message-plus': 'Communication',
+  'bell-off': 'Communication',
+  'folder-check': 'Files & saving',
+  printer: 'Files & saving',
+  music: 'Media & Audio',
 } as const satisfies Record<IconName, string>;
 
 export const categories = ['All', ...new Set(Object.values(iconCategories))] as const;

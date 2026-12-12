@@ -97,6 +97,16 @@ import brackets from '../icons/brackets';
 import diamond from '../icons/diamond';
 import briefcase from '../icons/briefcase';
 import infinity from '../icons/infinity';
+import compassRose from '../icons/compass-rose';
+import slidersBars from '../icons/sliders-bars';
+import maximize from '../icons/maximize';
+import minimize from '../icons/minimize';
+import power from '../icons/power';
+import messagePlus from '../icons/message-plus';
+import bellOff from '../icons/bell-off';
+import folderCheck from '../icons/folder-check';
+import printer from '../icons/printer';
+import music from '../icons/music';
 
 const scope: InjectionKey<Ref<GerakOptions>> = Symbol('gerak');
 const props = {
@@ -262,6 +272,16 @@ export const Brackets = /* @__PURE__ */ vueIcon(brackets);
 export const Diamond = /* @__PURE__ */ vueIcon(diamond);
 export const Briefcase = /* @__PURE__ */ vueIcon(briefcase);
 export const Infinity = /* @__PURE__ */ vueIcon(infinity);
+export const CompassRose = /* @__PURE__ */ vueIcon(compassRose);
+export const SlidersBars = /* @__PURE__ */ vueIcon(slidersBars);
+export const Maximize = /* @__PURE__ */ vueIcon(maximize);
+export const Minimize = /* @__PURE__ */ vueIcon(minimize);
+export const Power = /* @__PURE__ */ vueIcon(power);
+export const MessagePlus = /* @__PURE__ */ vueIcon(messagePlus);
+export const BellOff = /* @__PURE__ */ vueIcon(bellOff);
+export const FolderCheck = /* @__PURE__ */ vueIcon(folderCheck);
+export const Printer = /* @__PURE__ */ vueIcon(printer);
+export const Music = /* @__PURE__ */ vueIcon(music);
 export {
   Bell as BellIcon,
   Bookmark as BookmarkIcon,
@@ -338,4 +358,14 @@ export {
   Diamond as DiamondIcon,
   Briefcase as BriefcaseIcon,
   Infinity as InfinityIcon,
+  CompassRose as CompassRoseIcon,
+  SlidersBars as SlidersBarsIcon,
+  Maximize as MaximizeIcon,
+  Minimize as MinimizeIcon,
+  Power as PowerIcon,
+  MessagePlus as MessagePlusIcon,
+  BellOff as BellOffIcon,
+  FolderCheck as FolderCheckIcon,
+  Printer as PrinterIcon,
+  Music as MusicIcon,
 };
