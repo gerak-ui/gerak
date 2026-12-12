@@ -96,6 +96,36 @@ import { fileMinus } from './icons/file-minus';
 import { folderMinus } from './icons/folder-minus';
 import { hardDisk } from './icons/hard-disk';
 import { playCircle } from './icons/play-circle';
+import { checkCircle } from './icons/check-circle';
+import { xCircle } from './icons/x-circle';
+import { plusCircle } from './icons/plus-circle';
+import { minusCircle } from './icons/minus-circle';
+import { alertCircle } from './icons/alert-circle';
+import { helpCircle } from './icons/help-circle';
+import { infoCircle } from './icons/info-circle';
+import { chevronUpDown } from './icons/chevron-up-down';
+import { chevronsRight } from './icons/chevrons-right';
+import { chevronsLeft } from './icons/chevrons-left';
+import { arrowUpRight } from './icons/arrow-up-right';
+import { arrowDownLeft } from './icons/arrow-down-left';
+import { eyeOpen } from './icons/eye-open';
+import { slidersH } from './icons/sliders-h';
+import { grid2x2 } from './icons/grid-2x2';
+import { chatDots } from './icons/chat-dots';
+import { envelopeOpen } from './icons/envelope-open';
+import { phoneIn } from './icons/phone-in';
+import { phoneOut } from './icons/phone-out';
+import { share2 } from './icons/share-2';
+import { send2 } from './icons/send-2';
+import { fileCopy } from './icons/file-copy';
+import { fileUp } from './icons/file-up';
+import { fileDown } from './icons/file-down';
+import { folderUp } from './icons/folder-up';
+import { folderDown } from './icons/folder-down';
+import { pauseCircle } from './icons/pause-circle';
+import { stopCircle } from './icons/stop-circle';
+import { skipPrev } from './icons/skip-prev';
+import { volume2 } from './icons/volume-2';
 import type { Icon } from './icon';
 export {
   colorTokens,
@@ -206,6 +236,36 @@ export const icons = {
   'folder-minus': folderMinus,
   'hard-disk': hardDisk,
   'play-circle': playCircle,
+  'check-circle': checkCircle,
+  'x-circle': xCircle,
+  'plus-circle': plusCircle,
+  'minus-circle': minusCircle,
+  'alert-circle': alertCircle,
+  'help-circle': helpCircle,
+  'info-circle': infoCircle,
+  'chevron-up-down': chevronUpDown,
+  'chevrons-right': chevronsRight,
+  'chevrons-left': chevronsLeft,
+  'arrow-up-right': arrowUpRight,
+  'arrow-down-left': arrowDownLeft,
+  'eye-open': eyeOpen,
+  'sliders-h': slidersH,
+  'grid-2x2': grid2x2,
+  'chat-dots': chatDots,
+  'envelope-open': envelopeOpen,
+  'phone-in': phoneIn,
+  'phone-out': phoneOut,
+  'share-2': share2,
+  'send-2': send2,
+  'file-copy': fileCopy,
+  'file-up': fileUp,
+  'file-down': fileDown,
+  'folder-up': folderUp,
+  'folder-down': folderDown,
+  'pause-circle': pauseCircle,
+  'stop-circle': stopCircle,
+  'skip-prev': skipPrev,
+  'volume-2': volume2,
 };
 export type IconName = keyof typeof icons;
 export const iconNames = Object.keys(icons) as IconName[];

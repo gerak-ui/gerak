@@ -1019,3 +1019,303 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Components: `PlayCircle` and `PlayCircleIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="play-circle"></gerak-icon>`
 - shadcn: https://gerak.dev/r/play-circle.json
+
+### Check Circle (`check-circle`)
+
+- Description: The circle cushions while the checkmark pops cleanly inside.
+- States: idle, confirm
+- Keywords: done, success, verified, complete, ok
+- Manifest: default import from `gerak-ui/icons/check-circle`
+- Components: `CheckCircle` and `CheckCircleIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="check-circle"></gerak-icon>`
+- shadcn: https://gerak.dev/r/check-circle.json
+
+### X Circle (`x-circle`)
+
+- Description: The circle recoils as the cross snaps tightly inside.
+- States: idle, dismiss
+- Keywords: cancel, dismiss, remove, clear, close
+- Manifest: default import from `gerak-ui/icons/x-circle`
+- Components: `XCircle` and `XCircleIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="x-circle"></gerak-icon>`
+- shadcn: https://gerak.dev/r/x-circle.json
+
+### Plus Circle (`plus-circle`)
+
+- Description: The circle cushions while the plus cross pops outward.
+- States: idle, add
+- Keywords: add, create, new, append, insert
+- Manifest: default import from `gerak-ui/icons/plus-circle`
+- Components: `PlusCircle` and `PlusCircleIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="plus-circle"></gerak-icon>`
+- shadcn: https://gerak.dev/r/plus-circle.json
+
+### Minus Circle (`minus-circle`)
+
+- Description: The circle cushions while the minus bar snaps across.
+- States: idle, subtract
+- Keywords: subtract, remove, decrease, less, omit
+- Manifest: default import from `gerak-ui/icons/minus-circle`
+- Components: `MinusCircle` and `MinusCircleIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="minus-circle"></gerak-icon>`
+- shadcn: https://gerak.dev/r/minus-circle.json
+
+### Alert Circle (`alert-circle`)
+
+- Description: The exclamation mark hops inside the cushioned alert circle.
+- States: idle, alert
+- Keywords: alert, caution, notice, attention, status
+- Manifest: default import from `gerak-ui/icons/alert-circle`
+- Components: `AlertCircle` and `AlertCircleIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="alert-circle"></gerak-icon>`
+- shadcn: https://gerak.dev/r/alert-circle.json
+
+### Help Circle (`help-circle`)
+
+- Description: The question mark tilts playfully inside the cushioned circle.
+- States: idle, ask
+- Keywords: question, support, faq, hint, guide
+- Manifest: default import from `gerak-ui/icons/help-circle`
+- Components: `HelpCircle` and `HelpCircleIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="help-circle"></gerak-icon>`
+- shadcn: https://gerak.dev/r/help-circle.json
+
+### Info Circle (`info-circle`)
+
+- Description: The information stem and dot pop upward inside the circle.
+- States: idle, reveal
+- Keywords: about, details, tooltip, note, info
+- Manifest: default import from `gerak-ui/icons/info-circle`
+- Components: `InfoCircle` and `InfoCircleIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="info-circle"></gerak-icon>`
+- shadcn: https://gerak.dev/r/info-circle.json
+
+### Chevron Up Down (`chevron-up-down`)
+
+- Description: Both carets nudge apart vertically like an opening select menu.
+- States: idle, nudge
+- Keywords: select, combobox, dropdown, picker, reorder
+- Manifest: default import from `gerak-ui/icons/chevron-up-down`
+- Components: `ChevronUpDown` and `ChevronUpDownIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="chevron-up-down"></gerak-icon>`
+- shadcn: https://gerak.dev/r/chevron-up-down.json
+
+### Chevrons Right (`chevrons-right`)
+
+- Description: Both right chevrons march forward in a staggered two-step.
+- States: idle, advance
+- Keywords: next, fast, advance, pagination, step
+- Manifest: default import from `gerak-ui/icons/chevrons-right`
+- Components: `ChevronsRight` and `ChevronsRightIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="chevrons-right"></gerak-icon>`
+- shadcn: https://gerak.dev/r/chevrons-right.json
+
+### Chevrons Left (`chevrons-left`)
+
+- Description: Both left chevrons march backward in a staggered two-step.
+- States: idle, retreat
+- Keywords: back, previous, pagination, step, return
+- Manifest: default import from `gerak-ui/icons/chevrons-left`
+- Components: `ChevronsLeft` and `ChevronsLeftIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="chevrons-left"></gerak-icon>`
+- shadcn: https://gerak.dev/r/chevrons-left.json
+
+### Arrow Up Right (`arrow-up-right`)
+
+- Description: The diagonal arrow launches toward the upper-right corner.
+- States: idle, launch
+- Keywords: diagonal, outbound, launch, grow, diagonal
+- Manifest: default import from `gerak-ui/icons/arrow-up-right`
+- Components: `ArrowUpRight` and `ArrowUpRightIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="arrow-up-right"></gerak-icon>`
+- shadcn: https://gerak.dev/r/arrow-up-right.json
+
+### Arrow Down Left (`arrow-down-left`)
+
+- Description: The diagonal arrow lands cleanly toward the lower-left corner.
+- States: idle, land
+- Keywords: diagonal, inbound, receive, land, return
+- Manifest: default import from `gerak-ui/icons/arrow-down-left`
+- Components: `ArrowDownLeft` and `ArrowDownLeftIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="arrow-down-left"></gerak-icon>`
+- shadcn: https://gerak.dev/r/arrow-down-left.json
+
+### Eye Open (`eye-open`)
+
+- Description: The eyelids blink softly while the iris dot pulses cleanly.
+- States: idle, blink
+- Keywords: visible, show, view, preview, watch
+- Manifest: default import from `gerak-ui/icons/eye-open`
+- Components: `EyeOpen` and `EyeOpenIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="eye-open"></gerak-icon>`
+- shadcn: https://gerak.dev/r/eye-open.json
+
+### Sliders Horizontal (`sliders-h`)
+
+- Description: Two horizontal slider knobs glide in opposite directions.
+- States: idle, slide
+- Keywords: adjust, tune, equalizer, range, controls
+- Manifest: default import from `gerak-ui/icons/sliders-h`
+- Components: `SlidersH` and `SlidersHIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="sliders-h"></gerak-icon>`
+- shadcn: https://gerak.dev/r/sliders-h.json
+
+### Grid 2x2 (`grid-2x2`)
+
+- Description: Four rounded grid tiles spring upward in quick succession.
+- States: idle, pop
+- Keywords: tiles, apps, bento, dashboard, cards
+- Manifest: default import from `gerak-ui/icons/grid-2x2`
+- Components: `Grid2x2` and `Grid2x2Icon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="grid-2x2"></gerak-icon>`
+- shadcn: https://gerak.dev/r/grid-2x2.json
+
+### Chat Dots (`chat-dots`)
+
+- Description: Three dots hop inside the cushioned speech bubble.
+- States: idle, type
+- Keywords: typing, message, comment, reply, live
+- Manifest: default import from `gerak-ui/icons/chat-dots`
+- Components: `ChatDots` and `ChatDotsIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="chat-dots"></gerak-icon>`
+- shadcn: https://gerak.dev/r/chat-dots.json
+
+### Envelope Open (`envelope-open`)
+
+- Description: The open envelope lifts its letter card cleanly upward.
+- States: idle, open
+- Keywords: letter, read, opened, mail, message
+- Manifest: default import from `gerak-ui/icons/envelope-open`
+- Components: `EnvelopeOpen` and `EnvelopeOpenIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="envelope-open"></gerak-icon>`
+- shadcn: https://gerak.dev/r/envelope-open.json
+
+### Phone In (`phone-in`)
+
+- Description: The incoming arrow hops toward the cushioned handset.
+- States: idle, ring
+- Keywords: incoming, receive, call, answer, ring
+- Manifest: default import from `gerak-ui/icons/phone-in`
+- Components: `PhoneIn` and `PhoneInIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="phone-in"></gerak-icon>`
+- shadcn: https://gerak.dev/r/phone-in.json
+
+### Phone Out (`phone-out`)
+
+- Description: The outgoing arrow launches cleanly away from the handset.
+- States: idle, dial
+- Keywords: outgoing, dial, call, place, voice
+- Manifest: default import from `gerak-ui/icons/phone-out`
+- Components: `PhoneOut` and `PhoneOutIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="phone-out"></gerak-icon>`
+- shadcn: https://gerak.dev/r/phone-out.json
+
+### Share Nodes (`share-2`)
+
+- Description: The connected share nodes spring outward before settling.
+- States: idle, spread
+- Keywords: network, publish, distribute, social, connect
+- Manifest: default import from `gerak-ui/icons/share-2`
+- Components: `Share2` and `Share2Icon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="share-2"></gerak-icon>`
+- shadcn: https://gerak.dev/r/share-2.json
+
+### Send Arrow (`send-2`)
+
+- Description: The paper dart pulls back briefly before launching right.
+- States: idle, launch
+- Keywords: dispatch, submit, deliver, post, message
+- Manifest: default import from `gerak-ui/icons/send-2`
+- Components: `Send2` and `Send2Icon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="send-2"></gerak-icon>`
+- shadcn: https://gerak.dev/r/send-2.json
+
+### File Copy (`file-copy`)
+
+- Description: The front document slides cleanly over the backing copy.
+- States: idle, duplicate
+- Keywords: duplicate, clone, backup, document, pages
+- Manifest: default import from `gerak-ui/icons/file-copy`
+- Components: `FileCopy` and `FileCopyIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="file-copy"></gerak-icon>`
+- shadcn: https://gerak.dev/r/file-copy.json
+
+### File Up (`file-up`)
+
+- Description: The document page cushions as the upload arrow lifts upward.
+- States: idle, upload
+- Keywords: export, import, document, send, attach
+- Manifest: default import from `gerak-ui/icons/file-up`
+- Components: `FileUp` and `FileUpIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="file-up"></gerak-icon>`
+- shadcn: https://gerak.dev/r/file-up.json
+
+### File Down (`file-down`)
+
+- Description: The document page cushions as the download arrow drops down.
+- States: idle, download
+- Keywords: save, get, document, fetch, export
+- Manifest: default import from `gerak-ui/icons/file-down`
+- Components: `FileDown` and `FileDownIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="file-down"></gerak-icon>`
+- shadcn: https://gerak.dev/r/file-down.json
+
+### Folder Up (`folder-up`)
+
+- Description: The folder cushions while the upload arrow rises inside.
+- States: idle, upload
+- Keywords: directory, export, archive, send, move
+- Manifest: default import from `gerak-ui/icons/folder-up`
+- Components: `FolderUp` and `FolderUpIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="folder-up"></gerak-icon>`
+- shadcn: https://gerak.dev/r/folder-up.json
+
+### Folder Down (`folder-down`)
+
+- Description: The folder cushions while the download arrow drops inside.
+- States: idle, download
+- Keywords: directory, save, fetch, archive, move
+- Manifest: default import from `gerak-ui/icons/folder-down`
+- Components: `FolderDown` and `FolderDownIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="folder-down"></gerak-icon>`
+- shadcn: https://gerak.dev/r/folder-down.json
+
+### Pause Circle (`pause-circle`)
+
+- Description: Twin pause bars cushion inside the rounded media ring.
+- States: idle, pause
+- Keywords: hold, playback, media, wait, freeze
+- Manifest: default import from `gerak-ui/icons/pause-circle`
+- Components: `PauseCircle` and `PauseCircleIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="pause-circle"></gerak-icon>`
+- shadcn: https://gerak.dev/r/pause-circle.json
+
+### Stop Circle (`stop-circle`)
+
+- Description: The stop block compresses inside the rounded media ring.
+- States: idle, stop
+- Keywords: halt, playback, end, media, finish
+- Manifest: default import from `gerak-ui/icons/stop-circle`
+- Components: `StopCircle` and `StopCircleIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="stop-circle"></gerak-icon>`
+- shadcn: https://gerak.dev/r/stop-circle.json
+
+### Skip Previous (`skip-prev`)
+
+- Description: The previous triangle kicks leftward against the start bar.
+- States: idle, previous
+- Keywords: previous, back, track, rewind, playback
+- Manifest: default import from `gerak-ui/icons/skip-prev`
+- Components: `SkipPrev` and `SkipPrevIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="skip-prev"></gerak-icon>`
+- shadcn: https://gerak.dev/r/skip-prev.json
+
+### Volume High (`volume-2`)
+
+- Description: The speaker cone cushions while twin audio arcs ripple outward.
+- States: idle, boost
+- Keywords: loud, sound, audio, speaker, playback
+- Manifest: default import from `gerak-ui/icons/volume-2`
+- Components: `Volume2` and `Volume2Icon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="volume-2"></gerak-icon>`
+- shadcn: https://gerak.dev/r/volume-2.json

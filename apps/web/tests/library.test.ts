@@ -81,11 +81,11 @@ it('omits an unset accent without emitting undefined into any framework', () => 
 it('keeps catalog category totals when a search returns no matches', () => {
   expect(searchIcons('dsjiao')).toEqual([]);
   expect(Object.fromEntries(categoryTotals)).toEqual({
-    All: 99,
-    Communication: 13,
-    'Files & saving': 11,
-    Interface: 69,
-    'Media & Audio': 6,
+    All: 129,
+    Communication: 19,
+    'Files & saving': 16,
+    Interface: 84,
+    'Media & Audio': 10,
   });
 });
 

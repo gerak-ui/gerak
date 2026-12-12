@@ -120,6 +120,36 @@ import fileMinus from '../icons/file-minus';
 import folderMinus from '../icons/folder-minus';
 import hardDisk from '../icons/hard-disk';
 import playCircle from '../icons/play-circle';
+import checkCircle from '../icons/check-circle';
+import xCircle from '../icons/x-circle';
+import plusCircle from '../icons/plus-circle';
+import minusCircle from '../icons/minus-circle';
+import alertCircle from '../icons/alert-circle';
+import helpCircle from '../icons/help-circle';
+import infoCircle from '../icons/info-circle';
+import chevronUpDown from '../icons/chevron-up-down';
+import chevronsRight from '../icons/chevrons-right';
+import chevronsLeft from '../icons/chevrons-left';
+import arrowUpRight from '../icons/arrow-up-right';
+import arrowDownLeft from '../icons/arrow-down-left';
+import eyeOpen from '../icons/eye-open';
+import slidersH from '../icons/sliders-h';
+import grid2x2 from '../icons/grid-2x2';
+import chatDots from '../icons/chat-dots';
+import envelopeOpen from '../icons/envelope-open';
+import phoneIn from '../icons/phone-in';
+import phoneOut from '../icons/phone-out';
+import share2 from '../icons/share-2';
+import send2 from '../icons/send-2';
+import fileCopy from '../icons/file-copy';
+import fileUp from '../icons/file-up';
+import fileDown from '../icons/file-down';
+import folderUp from '../icons/folder-up';
+import folderDown from '../icons/folder-down';
+import pauseCircle from '../icons/pause-circle';
+import stopCircle from '../icons/stop-circle';
+import skipPrev from '../icons/skip-prev';
+import volume2 from '../icons/volume-2';
 
 const scope: InjectionKey<Ref<GerakOptions>> = Symbol('gerak');
 const props = {
@@ -308,6 +338,36 @@ export const FileMinus = /* @__PURE__ */ vueIcon(fileMinus);
 export const FolderMinus = /* @__PURE__ */ vueIcon(folderMinus);
 export const HardDisk = /* @__PURE__ */ vueIcon(hardDisk);
 export const PlayCircle = /* @__PURE__ */ vueIcon(playCircle);
+export const CheckCircle = /* @__PURE__ */ vueIcon(checkCircle);
+export const XCircle = /* @__PURE__ */ vueIcon(xCircle);
+export const PlusCircle = /* @__PURE__ */ vueIcon(plusCircle);
+export const MinusCircle = /* @__PURE__ */ vueIcon(minusCircle);
+export const AlertCircle = /* @__PURE__ */ vueIcon(alertCircle);
+export const HelpCircle = /* @__PURE__ */ vueIcon(helpCircle);
+export const InfoCircle = /* @__PURE__ */ vueIcon(infoCircle);
+export const ChevronUpDown = /* @__PURE__ */ vueIcon(chevronUpDown);
+export const ChevronsRight = /* @__PURE__ */ vueIcon(chevronsRight);
+export const ChevronsLeft = /* @__PURE__ */ vueIcon(chevronsLeft);
+export const ArrowUpRight = /* @__PURE__ */ vueIcon(arrowUpRight);
+export const ArrowDownLeft = /* @__PURE__ */ vueIcon(arrowDownLeft);
+export const EyeOpen = /* @__PURE__ */ vueIcon(eyeOpen);
+export const SlidersH = /* @__PURE__ */ vueIcon(slidersH);
+export const Grid2x2 = /* @__PURE__ */ vueIcon(grid2x2);
+export const ChatDots = /* @__PURE__ */ vueIcon(chatDots);
+export const EnvelopeOpen = /* @__PURE__ */ vueIcon(envelopeOpen);
+export const PhoneIn = /* @__PURE__ */ vueIcon(phoneIn);
+export const PhoneOut = /* @__PURE__ */ vueIcon(phoneOut);
+export const Share2 = /* @__PURE__ */ vueIcon(share2);
+export const Send2 = /* @__PURE__ */ vueIcon(send2);
+export const FileCopy = /* @__PURE__ */ vueIcon(fileCopy);
+export const FileUp = /* @__PURE__ */ vueIcon(fileUp);
+export const FileDown = /* @__PURE__ */ vueIcon(fileDown);
+export const FolderUp = /* @__PURE__ */ vueIcon(folderUp);
+export const FolderDown = /* @__PURE__ */ vueIcon(folderDown);
+export const PauseCircle = /* @__PURE__ */ vueIcon(pauseCircle);
+export const StopCircle = /* @__PURE__ */ vueIcon(stopCircle);
+export const SkipPrev = /* @__PURE__ */ vueIcon(skipPrev);
+export const Volume2 = /* @__PURE__ */ vueIcon(volume2);
 export {
   Bell as BellIcon,
   Bookmark as BookmarkIcon,
@@ -407,4 +467,34 @@ export {
   FolderMinus as FolderMinusIcon,
   HardDisk as HardDiskIcon,
   PlayCircle as PlayCircleIcon,
+  CheckCircle as CheckCircleIcon,
+  XCircle as XCircleIcon,
+  PlusCircle as PlusCircleIcon,
+  MinusCircle as MinusCircleIcon,
+  AlertCircle as AlertCircleIcon,
+  HelpCircle as HelpCircleIcon,
+  InfoCircle as InfoCircleIcon,
+  ChevronUpDown as ChevronUpDownIcon,
+  ChevronsRight as ChevronsRightIcon,
+  ChevronsLeft as ChevronsLeftIcon,
+  ArrowUpRight as ArrowUpRightIcon,
+  ArrowDownLeft as ArrowDownLeftIcon,
+  EyeOpen as EyeOpenIcon,
+  SlidersH as SlidersHIcon,
+  Grid2x2 as Grid2x2Icon,
+  ChatDots as ChatDotsIcon,
+  EnvelopeOpen as EnvelopeOpenIcon,
+  PhoneIn as PhoneInIcon,
+  PhoneOut as PhoneOutIcon,
+  Share2 as Share2Icon,
+  Send2 as Send2Icon,
+  FileCopy as FileCopyIcon,
+  FileUp as FileUpIcon,
+  FileDown as FileDownIcon,
+  FolderUp as FolderUpIcon,
+  FolderDown as FolderDownIcon,
+  PauseCircle as PauseCircleIcon,
+  StopCircle as StopCircleIcon,
+  SkipPrev as SkipPrevIcon,
+  Volume2 as Volume2Icon,
 };
