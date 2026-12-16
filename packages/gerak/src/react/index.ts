@@ -133,6 +133,27 @@ import pauseCircle from '../icons/pause-circle';
 import stopCircle from '../icons/stop-circle';
 import skipPrev from '../icons/skip-prev';
 import volume2 from '../icons/volume-2';
+import eyeClosed from '../icons/eye-closed';
+import lockUnlocked from '../icons/lock-unlocked';
+import bellDot from '../icons/bell-dot';
+import bookmarkPlus from '../icons/bookmark-plus';
+import calendarPlus from '../icons/calendar-plus';
+import checkDouble from '../icons/check-double';
+import clockAlarm from '../icons/clock-alarm';
+import cloudOff from '../icons/cloud-off';
+import compass2 from '../icons/compass-2';
+import copyCheck from '../icons/copy-check';
+import downloadCloud from '../icons/download-cloud';
+import folderHeart from '../icons/folder-heart';
+import heartCrack from '../icons/heart-crack';
+import layers2 from '../icons/layers-2';
+import link2 from '../icons/link-2';
+import mapPin2 from '../icons/map-pin-2';
+import messageSquare from '../icons/message-square';
+import moonStar from '../icons/moon-star';
+import panelBottom from '../icons/panel-bottom';
+import shieldPlus from '../icons/shield-plus';
+import sparkles2 from '../icons/sparkles-2';
 
 export { GerakProvider, IconView, reactIcon, type GerakIconProps, type GerakHandle };
 export const Bell = /* @__PURE__ */ reactIcon(bell);
@@ -264,6 +285,27 @@ export const PauseCircle = /* @__PURE__ */ reactIcon(pauseCircle);
 export const StopCircle = /* @__PURE__ */ reactIcon(stopCircle);
 export const SkipPrev = /* @__PURE__ */ reactIcon(skipPrev);
 export const Volume2 = /* @__PURE__ */ reactIcon(volume2);
+export const EyeClosed = /* @__PURE__ */ reactIcon(eyeClosed);
+export const LockUnlocked = /* @__PURE__ */ reactIcon(lockUnlocked);
+export const BellDot = /* @__PURE__ */ reactIcon(bellDot);
+export const BookmarkPlus = /* @__PURE__ */ reactIcon(bookmarkPlus);
+export const CalendarPlus = /* @__PURE__ */ reactIcon(calendarPlus);
+export const CheckDouble = /* @__PURE__ */ reactIcon(checkDouble);
+export const ClockAlarm = /* @__PURE__ */ reactIcon(clockAlarm);
+export const CloudOff = /* @__PURE__ */ reactIcon(cloudOff);
+export const Compass2 = /* @__PURE__ */ reactIcon(compass2);
+export const CopyCheck = /* @__PURE__ */ reactIcon(copyCheck);
+export const DownloadCloud = /* @__PURE__ */ reactIcon(downloadCloud);
+export const FolderHeart = /* @__PURE__ */ reactIcon(folderHeart);
+export const HeartCrack = /* @__PURE__ */ reactIcon(heartCrack);
+export const Layers2 = /* @__PURE__ */ reactIcon(layers2);
+export const Link2 = /* @__PURE__ */ reactIcon(link2);
+export const MapPin2 = /* @__PURE__ */ reactIcon(mapPin2);
+export const MessageSquare = /* @__PURE__ */ reactIcon(messageSquare);
+export const MoonStar = /* @__PURE__ */ reactIcon(moonStar);
+export const PanelBottom = /* @__PURE__ */ reactIcon(panelBottom);
+export const ShieldPlus = /* @__PURE__ */ reactIcon(shieldPlus);
+export const Sparkles2 = /* @__PURE__ */ reactIcon(sparkles2);
 export {
   Bell as BellIcon,
   Bookmark as BookmarkIcon,
@@ -394,6 +436,27 @@ export {
   StopCircle as StopCircleIcon,
   SkipPrev as SkipPrevIcon,
   Volume2 as Volume2Icon,
+  EyeClosed as EyeClosedIcon,
+  LockUnlocked as LockUnlockedIcon,
+  BellDot as BellDotIcon,
+  BookmarkPlus as BookmarkPlusIcon,
+  CalendarPlus as CalendarPlusIcon,
+  CheckDouble as CheckDoubleIcon,
+  ClockAlarm as ClockAlarmIcon,
+  CloudOff as CloudOffIcon,
+  Compass2 as Compass2Icon,
+  CopyCheck as CopyCheckIcon,
+  DownloadCloud as DownloadCloudIcon,
+  FolderHeart as FolderHeartIcon,
+  HeartCrack as HeartCrackIcon,
+  Layers2 as Layers2Icon,
+  Link2 as Link2Icon,
+  MapPin2 as MapPin2Icon,
+  MessageSquare as MessageSquareIcon,
+  MoonStar as MoonStarIcon,
+  PanelBottom as PanelBottomIcon,
+  ShieldPlus as ShieldPlusIcon,
+  Sparkles2 as Sparkles2Icon,
 };
 export const GerakIcon = /* @__PURE__ */ forwardRef<
   GerakHandle,

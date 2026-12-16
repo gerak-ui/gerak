@@ -1319,3 +1319,213 @@ npx shadcn add https://gerak.dev/r/bell.json
 - Components: `Volume2` and `Volume2Icon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
 - Vanilla: `<gerak-icon name="volume-2"></gerak-icon>`
 - shadcn: https://gerak.dev/r/volume-2.json
+
+### Eye Closed (`eye-closed`)
+
+- Description: The closed eyelid dips softly while its eyelashes tuck downward.
+- States: idle, pop
+- Keywords: hide, hidden, privacy, eye, closed
+- Manifest: default import from `gerak-ui/icons/eye-closed`
+- Components: `EyeClosed` and `EyeClosedIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="eye-closed"></gerak-icon>`
+- shadcn: https://gerak.dev/r/eye-closed.json
+
+### Unlock (`lock-unlocked`)
+
+- Description: The unlocked padlock shackle pops upward with a light bounce.
+- States: idle, pop
+- Keywords: unlock, open, access, security, padlock
+- Manifest: default import from `gerak-ui/icons/lock-unlocked`
+- Components: `LockUnlocked` and `LockUnlockedIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="lock-unlocked"></gerak-icon>`
+- shadcn: https://gerak.dev/r/lock-unlocked.json
+
+### Notification Dot (`bell-dot`)
+
+- Description: The notification bell rocks gently as the unread dot pops.
+- States: idle, pop
+- Keywords: notification, unread, alert, bell, badge
+- Manifest: default import from `gerak-ui/icons/bell-dot`
+- Components: `BellDot` and `BellDotIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="bell-dot"></gerak-icon>`
+- shadcn: https://gerak.dev/r/bell-dot.json
+
+### Bookmark Add (`bookmark-plus`)
+
+- Description: The bookmark ribbon hops as the plus mark snaps into place.
+- States: idle, pop
+- Keywords: bookmark, save, add, favorite, clip
+- Manifest: default import from `gerak-ui/icons/bookmark-plus`
+- Components: `BookmarkPlus` and `BookmarkPlusIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="bookmark-plus"></gerak-icon>`
+- shadcn: https://gerak.dev/r/bookmark-plus.json
+
+### Calendar Add (`calendar-plus`)
+
+- Description: The calendar sheet bounces while the plus badge pops forward.
+- States: idle, pop
+- Keywords: calendar, event, add, schedule, date
+- Manifest: default import from `gerak-ui/icons/calendar-plus`
+- Components: `CalendarPlus` and `CalendarPlusIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="calendar-plus"></gerak-icon>`
+- shadcn: https://gerak.dev/r/calendar-plus.json
+
+### Double Check (`check-double`)
+
+- Description: Twin checkmarks snap crisply into alignment in sequence.
+- States: idle, pop
+- Keywords: read, seen, verified, double, check
+- Manifest: default import from `gerak-ui/icons/check-double`
+- Components: `CheckDouble` and `CheckDoubleIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="check-double"></gerak-icon>`
+- shadcn: https://gerak.dev/r/check-double.json
+
+### Alarm Ring (`clock-alarm`)
+
+- Description: The alarm clock rocks briskly while its hands jump forward.
+- States: idle, pop
+- Keywords: alarm, clock, reminder, time, ring
+- Manifest: default import from `gerak-ui/icons/clock-alarm`
+- Components: `ClockAlarm` and `ClockAlarmIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="clock-alarm"></gerak-icon>`
+- shadcn: https://gerak.dev/r/clock-alarm.json
+
+### Cloud Offline (`cloud-off`)
+
+- Description: The cloud dips lightly as the offline slash cuts across.
+- States: idle, pop
+- Keywords: cloud, offline, disconnected, pause, network
+- Manifest: default import from `gerak-ui/icons/cloud-off`
+- Components: `CloudOff` and `CloudOffIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="cloud-off"></gerak-icon>`
+- shadcn: https://gerak.dev/r/cloud-off.json
+
+### Compass Dial (`compass-2`)
+
+- Description: The compass needle pivots briskly inside the outer dial ring.
+- States: idle, pop
+- Keywords: compass, north, direction, navigate, explore
+- Manifest: default import from `gerak-ui/icons/compass-2`
+- Components: `Compass2` and `Compass2Icon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="compass-2"></gerak-icon>`
+- shadcn: https://gerak.dev/r/compass-2.json
+
+### Copied (`copy-check`)
+
+- Description: The front sheet pops forward as the copied checkmark settles.
+- States: idle, pop
+- Keywords: copy, copied, done, check, duplicate
+- Manifest: default import from `gerak-ui/icons/copy-check`
+- Components: `CopyCheck` and `CopyCheckIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="copy-check"></gerak-icon>`
+- shadcn: https://gerak.dev/r/copy-check.json
+
+### Cloud Download (`download-cloud`)
+
+- Description: The download arrow drops cleanly downward out of the cloud.
+- States: idle, pop
+- Keywords: download, cloud, fetch, save, pull
+- Manifest: default import from `gerak-ui/icons/download-cloud`
+- Components: `DownloadCloud` and `DownloadCloudIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="download-cloud"></gerak-icon>`
+- shadcn: https://gerak.dev/r/download-cloud.json
+
+### Folder Favorite (`folder-heart`)
+
+- Description: The folder lifts lightly as the heart emblem pulses inside.
+- States: idle, pop
+- Keywords: folder, favorite, heart, love, collection
+- Manifest: default import from `gerak-ui/icons/folder-heart`
+- Components: `FolderHeart` and `FolderHeartIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="folder-heart"></gerak-icon>`
+- shadcn: https://gerak.dev/r/folder-heart.json
+
+### Heartbreak (`heart-crack`)
+
+- Description: The heart dips slightly as the hairline crack snaps down the center.
+- States: idle, pop
+- Keywords: heart, crack, unheart, dislike, break
+- Manifest: default import from `gerak-ui/icons/heart-crack`
+- Components: `HeartCrack` and `HeartCrackIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="heart-crack"></gerak-icon>`
+- shadcn: https://gerak.dev/r/heart-crack.json
+
+### Layers Stack (`layers-2`)
+
+- Description: Two stacked planes separate vertically and settle back neatly.
+- States: idle, pop
+- Keywords: layers, stack, planes, depth, design
+- Manifest: default import from `gerak-ui/icons/layers-2`
+- Components: `Layers2` and `Layers2Icon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="layers-2"></gerak-icon>`
+- shadcn: https://gerak.dev/r/layers-2.json
+
+### Link Chain (`link-2`)
+
+- Description: Both horizontal chain links slide inward and lock onto the center bar.
+- States: idle, pop
+- Keywords: link, chain, url, connect, join
+- Manifest: default import from `gerak-ui/icons/link-2`
+- Components: `Link2` and `Link2Icon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="link-2"></gerak-icon>`
+- shadcn: https://gerak.dev/r/link-2.json
+
+### Location Pin (`map-pin-2`)
+
+- Description: The location pin drops briskly onto the ground ring with a bounce.
+- States: idle, pop
+- Keywords: map, pin, location, place, marker
+- Manifest: default import from `gerak-ui/icons/map-pin-2`
+- Components: `MapPin2` and `MapPin2Icon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="map-pin-2"></gerak-icon>`
+- shadcn: https://gerak.dev/r/map-pin-2.json
+
+### Message Box (`message-square`)
+
+- Description: The square chat bubble pops upward with its text lines.
+- States: idle, pop
+- Keywords: message, chat, comment, bubble, reply
+- Manifest: default import from `gerak-ui/icons/message-square`
+- Components: `MessageSquare` and `MessageSquareIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="message-square"></gerak-icon>`
+- shadcn: https://gerak.dev/r/message-square.json
+
+### Night Mode (`moon-star`)
+
+- Description: The crescent moon rocks lightly as its companion star twinkles.
+- States: idle, pop
+- Keywords: moon, star, dark, night, theme
+- Manifest: default import from `gerak-ui/icons/moon-star`
+- Components: `MoonStar` and `MoonStarIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="moon-star"></gerak-icon>`
+- shadcn: https://gerak.dev/r/moon-star.json
+
+### Panel Bottom (`panel-bottom`)
+
+- Description: The bottom panel divider slides upward and settles cleanly.
+- States: idle, pop
+- Keywords: panel, bottom, drawer, layout, split
+- Manifest: default import from `gerak-ui/icons/panel-bottom`
+- Components: `PanelBottom` and `PanelBottomIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="panel-bottom"></gerak-icon>`
+- shadcn: https://gerak.dev/r/panel-bottom.json
+
+### Shield Add (`shield-plus`)
+
+- Description: The shield firms upward as the protection plus snaps in.
+- States: idle, pop
+- Keywords: shield, protect, add, guard, security
+- Manifest: default import from `gerak-ui/icons/shield-plus`
+- Components: `ShieldPlus` and `ShieldPlusIcon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="shield-plus"></gerak-icon>`
+- shadcn: https://gerak.dev/r/shield-plus.json
+
+### Magic Spark (`sparkles-2`)
+
+- Description: Both four-point stars flare outward in a playful twinkle.
+- States: idle, pop
+- Keywords: sparkles, magic, ai, enhance, glow
+- Manifest: default import from `gerak-ui/icons/sparkles-2`
+- Components: `Sparkles2` and `Sparkles2Icon` from `gerak-ui/react`, `gerak-ui/vue`, or `gerak-ui/svelte`
+- Vanilla: `<gerak-icon name="sparkles-2"></gerak-icon>`
+- shadcn: https://gerak.dev/r/sparkles-2.json

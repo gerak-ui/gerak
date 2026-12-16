@@ -126,6 +126,27 @@ import { pauseCircle } from './icons/pause-circle';
 import { stopCircle } from './icons/stop-circle';
 import { skipPrev } from './icons/skip-prev';
 import { volume2 } from './icons/volume-2';
+import { eyeClosed } from './icons/eye-closed';
+import { lockUnlocked } from './icons/lock-unlocked';
+import { bellDot } from './icons/bell-dot';
+import { bookmarkPlus } from './icons/bookmark-plus';
+import { calendarPlus } from './icons/calendar-plus';
+import { checkDouble } from './icons/check-double';
+import { clockAlarm } from './icons/clock-alarm';
+import { cloudOff } from './icons/cloud-off';
+import { compass2 } from './icons/compass-2';
+import { copyCheck } from './icons/copy-check';
+import { downloadCloud } from './icons/download-cloud';
+import { folderHeart } from './icons/folder-heart';
+import { heartCrack } from './icons/heart-crack';
+import { layers2 } from './icons/layers-2';
+import { link2 } from './icons/link-2';
+import { mapPin2 } from './icons/map-pin-2';
+import { messageSquare } from './icons/message-square';
+import { moonStar } from './icons/moon-star';
+import { panelBottom } from './icons/panel-bottom';
+import { shieldPlus } from './icons/shield-plus';
+import { sparkles2 } from './icons/sparkles-2';
 import type { Icon } from './icon';
 export {
   colorTokens,
@@ -266,6 +287,27 @@ export const icons = {
   'stop-circle': stopCircle,
   'skip-prev': skipPrev,
   'volume-2': volume2,
+  'eye-closed': eyeClosed,
+  'lock-unlocked': lockUnlocked,
+  'bell-dot': bellDot,
+  'bookmark-plus': bookmarkPlus,
+  'calendar-plus': calendarPlus,
+  'check-double': checkDouble,
+  'clock-alarm': clockAlarm,
+  'cloud-off': cloudOff,
+  'compass-2': compass2,
+  'copy-check': copyCheck,
+  'download-cloud': downloadCloud,
+  'folder-heart': folderHeart,
+  'heart-crack': heartCrack,
+  'layers-2': layers2,
+  'link-2': link2,
+  'map-pin-2': mapPin2,
+  'message-square': messageSquare,
+  'moon-star': moonStar,
+  'panel-bottom': panelBottom,
+  'shield-plus': shieldPlus,
+  'sparkles-2': sparkles2,
 };
 export type IconName = keyof typeof icons;
 export const iconNames = Object.keys(icons) as IconName[];
